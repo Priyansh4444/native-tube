@@ -135,3 +135,10 @@ All three apps loaded Home in an offline software smoke run with no render node.
 
 - Software smoke output (local run output: `.cache/iso-test/out/smoke-q0aiXkUY/driver.log`)
 - Software smoke device and socket evidence (local run output: `.cache/iso-test/out/smoke-q0aiXkUY/isolation.txt`)
+
+## Web comparison
+
+`tools/iso-test/web-wheel.sh` scrolls live YouTube in a fresh, signed-out Chromium with the
+same output, virtual pointer and 27-notch wheel sequence as the native wheel suite. It runs a
+traced pass for shown frames and an untraced pass for CPU and PSS, writes
+`.cache/iso-test/out/web-wheel-*`, and prints the summary. Results: [web-wheel.md](../../docs/media/web-wheel.md).

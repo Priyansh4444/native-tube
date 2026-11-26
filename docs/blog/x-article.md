@@ -98,6 +98,8 @@ These are medians of five warm repeats after round 1. Under matched full prewarm
 
 I repeated the open and wheel tests on the same laptop on battery. All 36 attempts completed. The first-frame ranges still overlap with full prewarm. The wheel runs drew about **58–60 fps** across the three apps, with median p95 frame intervals of **17.5–19.3 ms**. Full ranges and the power settings are in [the matched benchmark notes](../media/fair.md).
 
+For comparison, I scrolled live YouTube in Chromium 158 in the same setup, with the same 27 wheel notches. It used the same private 60 Hz output and virtual pointer, with a fresh, signed-out profile. Chromium showed **59.3 fps** with a p95 frame interval of **17.1 ms**, as smooth as the native apps. It used **0.66 cores** for its whole process tree, against 0.19–0.34 for the native apps, at **787 MiB PSS**. Method and ranges are in [the web scroll notes](../media/web-wheel.md).
+
 Under each app's shipped default, iced and GPUI still overlap on click to first frame while Rune takes **224 ms** with prewarm off. With `NT_PREWARM=off`, **GPUI timed out twice in six laptop trials** (rounds 3 and 6 reached Ready and attached the Wayland surface, rendered zero video frames before the 12 s deadline, and then played after the video switched in both trials). Because of those two open timeouts, I left the prewarm-off ranking open.
 
 [MEDIA: .cache/viz/out/matched-results.png — The matched full-prewarm rerun: medians (dots) and observed ranges (lines) across five warm repeats per app for laptop and Fly click-to-first-frame, plus laptop Home idle and playback-scenario peak PSS.]
