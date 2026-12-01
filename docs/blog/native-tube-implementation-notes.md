@@ -95,4 +95,4 @@ The software-only container already ran a cache A/B on the laptop with Mesa lava
 - **Memory.** Compare Home idle proportional RAM with the peak over Home, play, and switch. The standalone player runs help estimate the shared playback contribution. The live cost chart includes process-tree RAM and Intel driver-reported resident GPU memory, which can overlap.
 - **Bugs.** GPUI needed deferred dispatch to avoid borrowing the player entity twice, a Wayland fling-end fix, and static fonts. iced’s focus loss was tied to widget identity. Rune needed a fixed live-text box and a wakeup when the first decoded frame arrived.
 
-[Paired runs and timeouts](../media/fair.md) · [Memory attribution](../media/README.md) · [Upstream reproductions](../upstream/) · [Full benchmark notes](x-article.md)
+[Paired runs and timeouts](../media/fair.md) · [Memory attribution](../media/README.md) · [Upstream reproductions](../upstream/) · [Older detailed notes](x-article.md)

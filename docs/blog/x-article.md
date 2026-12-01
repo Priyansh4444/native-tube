@@ -1,4 +1,6 @@
-# I Rebuilt YouTube in iced, GPUI, and Rune. Here’s What I Measured.
+# Detailed benchmark notes (older test-rig runs)
+
+> This is the long, detailed write-up from the earlier rounds, measured mostly on the private 60 Hz test screen. The published post is [x-post.md](x-post.md). Its current numbers (ten runs on the real 165 Hz panel) are in [article-numbers.md](../media/article-numbers.md). Where the two disagree, trust the newer numbers.
 
 ![Observed results and implementation trade-offs across the three NativeTube builds](../media/charts/framework-observations.png)
 
