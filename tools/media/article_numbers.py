@@ -189,6 +189,8 @@ def flat(numbers):
     for app in APPS:
         keys[f"footprint.binary_mib.{app}"] = foot["stripped_mib"][app]
         keys[f"footprint.packages.{app}"] = foot["cargo_lock_packages"][app]
+        keys[f"footprint.lines.{app}"] = foot["app_rust_lines"][app]
+    keys["footprint.core_lines"] = foot["shared_core_rust_lines"]
     keys["runs.timeouts"] = len(numbers["timeouts"])
     keys["runs.n_min"] = min(c[a]["n"] for c in real.values() for a in APPS)
     keys["runs.n_max"] = max(c[a]["n"] for c in real.values() for a in APPS)
