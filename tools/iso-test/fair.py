@@ -15,6 +15,7 @@ boundaries, so no window includes the harness).
 import argparse
 from contextlib import ExitStack, contextmanager
 import csv
+import gzip
 import json
 import os
 from pathlib import Path
@@ -294,6 +295,56 @@ class Perf:
                          "windows": len(self.windows)}
 
 
+class PerfRecord(Perf):
+    """perf record on one pid, toggled like Perf, for a CPU profile of one window
+    (NT_PERF_RECORD=<window>, e.g. wheel). Samples user-space on-CPU time (task-clock), flat by default; NT_PERF_CALLGRAPH=1 adds DWARF
+    call stacks, which need perf_event_paranoid 1 or lower on the host."""
+
+    def __init__(self, resources, pid, run, name, enabled=False):
+        self.name = name
+        self.data = run / f"perf-{name}.data"
+        self.errors = run / f"perf-record-{name}.stderr"
+        control_read, self.control = os.pipe()
+        self.ack, ack_write = os.pipe()
+        lifetime_read, self.lifetime = os.pipe()
+        resources.callback(os.close, self.control)
+        resources.callback(os.close, self.ack)
+        self.windows = []
+        try:
+            stderr = resources.enter_context(self.errors.open("wb"))
+            self.process = subprocess.Popen([
+                "perf", "record", "-q", "-e", "task-clock:u",
+                *(["-F", "999", "--call-graph", "dwarf,16384"] if os.environ.get("NT_PERF_CALLGRAPH")
+                  else ["-F", "3999"]),
+                *([] if enabled else ["-D", "-1"]), "--control", f"fd:{control_read},{ack_write}",
+                "-o", str(self.data),
+                "-p", str(pid), "--", "sh", "-c", 'IFS= read -r done < "/proc/self/fd/$1" || :',
+                "perf-lifetime", str(lifetime_read),
+            ], pass_fds=(control_read, ack_write, lifetime_read), stdout=subprocess.DEVNULL,
+                stderr=stderr, env=dict(os.environ, LC_ALL="C"))
+        except BaseException:
+            os.close(self.lifetime)
+            raise
+        finally:
+            os.close(control_read)
+            os.close(ack_write)
+            os.close(lifetime_read)
+        resources.callback(self.close)
+        if enabled:
+            self.windows.append([time.monotonic()])
+
+    def result(self):
+        self.close()
+        if not self.data.is_file() or self.data.stat().st_size == 0:
+            return {"error": f"perf record exited {self.process.returncode}"}
+        script = self.data.with_suffix(".stacks.gz")
+        with gzip.open(script, "wb") as out:
+            subprocess.run(["perf", "script", "-i", str(self.data), "-F", "comm,period,ip,sym,dso"],
+                           stdout=out, stderr=subprocess.DEVNULL, check=False)
+        self.data.unlink()
+        return {"stacks": script.name, "window_s": sum(end - start for start, end in self.windows if end)}
+
+
 @contextmanager
 def boundaries():
     """A fake `grim` that turns autopilot snapshots into synchronous FIFO handshakes."""
@@ -453,6 +504,9 @@ def app_run(args, app, suite, condition, run, watcher):
         if args.perf:
             for name in WINDOWS[suite]:
                 perf[name] = Perf(stack, child.pid, run, name, enabled=name == "home")
+            profiled = os.environ.get("NT_PERF_RECORD")
+            if profiled in WINDOWS[suite]:
+                perf[f"{profiled}-profile"] = PerfRecord(stack, child.pid, run, profiled, enabled=profiled == "home")
             for session in perf.values():
                 session.wait_attached()
         started_ns = time.monotonic_ns()
@@ -469,8 +523,9 @@ def app_run(args, app, suite, condition, run, watcher):
                 if name == "home-end":
                     home_seen = time.monotonic() - started
                 try:
-                    if window in perf:
-                        perf[window].enable() if edge == "begin" else perf[window].disable()
+                    for key in (window, f"{window}-profile"):
+                        if key in perf:
+                            perf[key].enable() if edge == "begin" else perf[key].disable()
                 except (OSError, RuntimeError) as error:
                     errors.append(str(error))
                 os.write(fifo["ack"], b"ok\n")

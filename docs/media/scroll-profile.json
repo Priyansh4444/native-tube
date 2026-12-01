@@ -1,0 +1,90 @@
+{
+ "method": "Where each app spends CPU while scrolling: a flat perf profile of the 27-notch wheel window,\ngrouped into toolkit layers. The rig samples user-space on-CPU time (perf record -e task-clock:u, 3999 Hz) only inside the\nwheel window. Call stacks need a lower perf_event_paranoid than the rig runs with, so this is\nself time: the function that was running, not who called it. Round 1 (the cold proxy) is left\nout. Writes docs/media/scroll-profile.json.",
+ "run": ".cache/iso-test/out/fair-outkl8GW",
+ "apps": {
+  "iced": {
+   "rounds": 2,
+   "cpu_ms_sampled": 821.2,
+   "frames": 315,
+   "cpu_ms_per_frame": 2.61,
+   "layers_pct": {
+    "Thumbnails (shared core)": 34.2,
+    "Text (shaping, glyphs)": 18.1,
+    "GPU API (wgpu)": 12.0,
+    "GPU driver (Mesa)": 10.4,
+    "libc (copies, allocation)": 9.9,
+    "Other UI-thread work": 8.6,
+    "Wayland and event loop": 2.7,
+    "Layout": 1.6,
+    "Toolkit (view, paint, scene)": 1.0,
+    "NativeTube code": 0.9,
+    "Other threads": 0.6
+   },
+   "threads_pct": {
+    "nt-iced": 63.0,
+    "nt-core": 34.2,
+    "smithay-clipboa": 1.4,
+    "grim": 1.0,
+    "nt-metrics": 0.2,
+    "nt-autopilot": 0.2
+   },
+   "top_symbols": []
+  },
+  "gpui": {
+   "rounds": 2,
+   "cpu_ms_sampled": 1297.1,
+   "frames": 315,
+   "cpu_ms_per_frame": 4.12,
+   "layers_pct": {
+    "Toolkit (view, paint, scene)": 23.8,
+    "Thumbnails (shared core)": 21.7,
+    "libc (copies, allocation)": 14.4,
+    "Text (shaping, glyphs)": 12.4,
+    "GPU API (wgpu)": 7.5,
+    "GPU driver (Mesa)": 6.0,
+    "Layout": 5.8,
+    "Other UI-thread work": 4.8,
+    "NativeTube code": 2.1,
+    "Wayland and event loop": 1.2,
+    "Other threads": 0.3
+   },
+   "threads_pct": {
+    "nt-gpui": 76.8,
+    "nt-core": 21.7,
+    "grim": 0.7,
+    "nt-metrics": 0.2,
+    "Worker-0": 0.2,
+    "nt-autopilot": 0.1
+   },
+   "top_symbols": []
+  },
+  "rune": {
+   "rounds": 2,
+   "cpu_ms_sampled": 936.5,
+   "frames": 320,
+   "cpu_ms_per_frame": 2.93,
+   "layers_pct": {
+    "Toolkit (view, paint, scene)": 38.0,
+    "Thumbnails (shared core)": 23.3,
+    "libc (copies, allocation)": 12.8,
+    "GPU driver (Mesa)": 7.2,
+    "GPU API (wgpu)": 6.0,
+    "Other UI-thread work": 3.6,
+    "Text (shaping, glyphs)": 3.6,
+    "Wayland and event loop": 3.0,
+    "Layout": 1.2,
+    "NativeTube code": 0.8,
+    "Other threads": 0.6
+   },
+   "threads_pct": {
+    "nt-rune": 75.2,
+    "nt-core": 23.3,
+    "grim": 0.9,
+    "nt-metrics": 0.2,
+    "rune-font-fallb": 0.2,
+    "nt-autopilot": 0.1
+   },
+   "top_symbols": []
+  }
+ }
+}

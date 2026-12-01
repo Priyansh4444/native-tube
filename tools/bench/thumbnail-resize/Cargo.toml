@@ -1,0 +1,9 @@
+[package]
+name = "thumbbench"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+image = { version = "=0.25.10", default-features = false, features = ["jpeg"] }
+fast_image_resize = { version = "5", features = ["image"] }
+[profile.release]
+debug = false

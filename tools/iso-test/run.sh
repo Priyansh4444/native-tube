@@ -104,4 +104,6 @@ nice -n 19 ionice -c3 podman run --rm --network "$network" --userns=keep-id \
     --env "NT_ISO_WLR_RENDERER=${NT_ISO_WLR_RENDERER:-}" \
     --env "NT_ISO_LIVE_VIDEO_ID=${NT_ISO_LIVE_VIDEO_ID:-5C_HPTJg5ek}" \
     --env "NT_FIXTURE_DELAY_MS=${NT_FIXTURE_DELAY_MS:-0}" \
+    --env "NT_PERF_RECORD=${NT_PERF_RECORD:-}" \
+    --env "NT_PERF_CALLGRAPH=${NT_PERF_CALLGRAPH:-}" \
     "${security[@]}" "${devices[@]}" "${driver_mounts[@]}" "${driver_env[@]}" "${mounts[@]}" nt-iso "$mode" "$@" 2>&1 | tee "$run_dir/driver.log"

@@ -1,0 +1,29 @@
+{
+ "method": "tools/bench/thumbnail-resize: 60 fixture hqdefault JPEGs (480x360), 5 passes each, 5 runs pinned to CPU 2 (taskset). Per-thumbnail time; single-threaded.",
+ "results": {
+  "decode only (480x360 JPEG)": {
+   "median_ms": 0.65,
+   "min_ms": 0.37,
+   "max_ms": 0.66,
+   "runs": 5
+  },
+  "current: crop + resize 384 (image)": {
+   "median_ms": 3.35,
+   "min_ms": 1.63,
+   "max_ms": 3.36,
+   "runs": 5
+  },
+  "crop, no resize (GPU scales)": {
+   "median_ms": 1.0,
+   "min_ms": 0.99,
+   "max_ms": 1.0,
+   "runs": 5
+  },
+  "crop + resize 384 (fast_image_resize)": {
+   "median_ms": 1.09,
+   "min_ms": 1.08,
+   "max_ms": 1.09,
+   "runs": 5
+  }
+ }
+}
