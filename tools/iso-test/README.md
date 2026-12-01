@@ -43,6 +43,31 @@ Set `NT_ISO_BIN_ICED`, `NT_ISO_BIN_GPUI` or `NT_ISO_BIN_RUNE` to use an alternat
 Set `NT_ISO_FIXTURES` or `NT_ISO_CLIP` to override the default local inputs. For a replay
 without a working Intel render node, set `NT_ISO_RENDER=software`.
 
+For offline replay at a repeatable response latency, set `NT_FIXTURE_DELAY_MS`.
+The delay is applied asynchronously to each fixture hit, including when several
+requests are in flight. The local video file stays local. The `fair` setup
+receipt records the selected delay. Use `fair --rounds 6 --slots startup:full --no-perf`
+to stop each trial after the first rendered Home. Startup receipts record launcher release,
+Rust main, compositor window map, first UI and Home on the same monotonic clock.
+They also record nested intervals, such as GPUI's renderer constructor and iced's
+font worker, on the app's clock from Rust main.
+
+On the benchmark laptop, `NT_ISO_RENDER=nvidia` selects the verified NVIDIA
+render node at `/dev/dri/renderD129`. Set `NT_ISO_NVIDIA_LIBS` to an absolute
+directory with the host driver's matching NVIDIA userspace libraries. The
+isolated runner binds the NVIDIA Vulkan, EGL, and GBM manifests and limits
+GPU access to that device. Vulkan selects NVIDIA, while both EGL vendors are
+available to GPUI's GLES capability probe. The `fair` runner renders 30 frames
+on NVIDIA before each measured launch and records the adapter in `gpu-prewarm.log`.
+This warms the GPU separately from libmpv player prewarm. GPUI additionally logs
+the adapter it uses in `app.log`.
+
+Use `NT_ISO_WLR_RENDERER=vulkan` with the Intel render node to run the same
+compositor backend as the NVIDIA series. The setup receipt records the
+compositor backend, and `sway.log` identifies its Vulkan device. Pass
+`--env WAYLAND_DEBUG=client` to capture the submit, configure and buffer
+messages in each app log. Treat this logging run as a separate diagnostic.
+
 Pass one or more app names to limit a run. For example, `tools/iso-test/run.sh batch rune:rune-20-35`
 runs the related-and-history stress case only. The driver logs the actual input coordinates,
 wall-clock timestamps, probe states and screenshot names in `events.jsonl`. Inspect these and

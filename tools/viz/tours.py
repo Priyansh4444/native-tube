@@ -140,7 +140,7 @@ class Overlay:
     def text(self, content, x, y, start, end, *, size=MIN_FS, color=INK, align=4, mono=False, bold=False, layer=1):
         if size < MIN_FS:
             raise ValueError(f"Overlay text below {MIN_FS}: {content!r}")
-        font = r"\fnRoboto" if mono else ""
+        font = r"\fnGoogle Sans" if mono else ""
         weight = r"\b1" if bold else ""
         safe = str(content).replace("\\", "/").replace("{", "(").replace("}", ")").replace("\n", r"\N")
         self.event(start, end, fr"\an{align}\pos({x},{y})\fs{size}\1c{rgb(color)}{font}{weight}", safe, layer=layer)
@@ -151,10 +151,11 @@ class Overlay:
                    f"m 0 0 l {w} 0 {w} {h} 0 {h}", layer=layer)
 
     def rounded(self, x, y, w, h, start, end, color, *, layer=0, outline=False, alpha=0, rim=None, width=3):
-        r = 12
-        path = (f"m {r} 0 l {w-r} 0 b {w-5} 0 {w} 5 {w} {r} l {w} {h-r} "
-                f"b {w} {h-5} {w-5} {h} {w-r} {h} l {r} {h} b 5 {h} 0 {h-5} 0 {h-r} "
-                f"l 0 {r} b 0 5 5 0 {r} 0")
+        r = min(12, w // 2, h // 2)
+        c = max(1, round(r * 0.45))
+        path = (f"m {r} 0 l {w-r} 0 b {w-c} 0 {w} {c} {w} {r} l {w} {h-r} "
+                f"b {w} {h-c} {w-c} {h} {w-r} {h} l {r} {h} b {c} {h} 0 {h-c} 0 {h-r} "
+                f"l 0 {r} b 0 {c} {c} 0 {r} 0")
         if outline:
             style = fr"\bord{width}\3c{rgb(color)}\1a&HFF&"
         elif rim:
@@ -177,7 +178,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Base,Roboto,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1
+Style: Base,Google Sans,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -189,7 +190,16 @@ def tiles():
         yield app, X0 + (i % 2) * (TILE_W + GAP_X), Y0 + (i // 2) * (TILE_H + GAP_Y)
 
 
-STEP_NAMES = {"scroll": "Wheel scroll", "search": "Search", "open": "Click → first frame", "related": "Related video"}
+STEP_NAMES = {"scroll": "Wheel scroll", "search": "Search results", "open": "Click → first frame", "related": "Related video"}
+STEP_SUBS = {
+    "scroll": "Same 27 wheel notches on Home · checking smoothness",
+    "search": "Command sent → search results rendered",
+    "open": "Video clicked → first decoded frame on screen",
+    "related": "Related card clicked → next video playing",
+}
+MINT = "4FE3B0"
+CARD_BG = "0D0D0D"
+ROW_BG = "171717"
 LEAD, TAIL, OPEN_TAIL = .6, 1.6, 2.8
 
 
@@ -262,13 +272,6 @@ def render(tours, *, replay, platform, web_reason, encode=True):
         graph.append(f"[{current}][t{index}]overlay={x}:{y}:eof_action=repeat[m{index}]")
         current = f"m{index}"
         annotate_tile(overlay, tour, x, y, cut, lengths, frozen, speed)
-    note = "Timers start at each app's own command • clocks aligned approximately • open stops at the first visible frame"
-    if fly_cut:
-        note = "Native timers start at each app's own command • approximate clock alignment • YouTube web: live"
-    # One small footnote, on the seam between the two rows of tiles.
-    seam = Y0 + TILE_H + GAP_Y // 2
-    overlay.rounded(W // 2 - 800, seam - 22, 1600, 44, 0, total, BG, layer=5, alpha=0x30, rim=RIM)
-    overlay.text(note, W // 2, seam, 0, total, size=MIN_FS, color=MUTED, align=5, layer=6)
     ass = WORK / f"{name}.ass"
     overlay.write(ass)
     graph.append(f"[{current}]ass={ass.relative_to(data.ROOT)}:fontsdir=assets/fonts,"
@@ -292,67 +295,141 @@ def annotate_tile(overlay, tour, x, y, cut, lengths, frozen, speed):
     """Overlays stay minimal: the app name, a big running timer, and the step label."""
     color = data.APP_COLORS[tour.app]
     total = sum(lengths)
-    top = y + (14 if y == Y0 else 32)  # clear of the footnote on the seam
-    frosted(overlay, x + 16, top, 260, 64, 0, total)
-    overlay.rect(x + 30, top + 54, 232, 4, 0, total, color, layer=3)
-    overlay.text(data.NAMES[tour.app], x + 32, top + 30, 0, total, size=46, bold=True, layer=3)
+    top = y + 14
+    frosted(overlay, x + 16, top, 250, 62, 0, total)
+    overlay.rect(x + 30, top + 52, 222, 4, 0, total, color, layer=3)
+    overlay.text(data.NAMES[tour.app], x + 32, top + 28, 0, total, size=44, bold=True, layer=3)
     at = 0.0
     for (step, lead, span), length in zip(cut, lengths):
         cmd, mark, _ = tour.steps[step]
         live = tour.app == "youtube"
-        words = STEP_NAMES[step] + ("  •  live, not raced" if live else "")
-        width = 30 + 23 * len(words)
-        bottom = y + TILE_H - (90 if y == Y0 else 74)
-        frosted(overlay, x + 16, bottom, width, 58, at, at + length)
-        overlay.text(words, x + 34, bottom + 29, at, at + length, size=40, bold=True, layer=3)
+        words = STEP_NAMES[step] + ("  ·  live, not raced" if live else "")
+        width = 44 + 21 * len(words)
+        bottom = y + TILE_H - 72
+        frosted(overlay, x + 16, bottom, width, 56, at, at + length)
+        overlay.text(words, x + 36, bottom + 28, at, at + length, size=38, bold=True, layer=3)
         value = frozen.get(step, {}).get(tour.app)
         if value is not None:
             src0 = anchor(tour, step) - lead
             stop = at + (lead + value) * speed
-            frosted(overlay, x + TILE_W - 330, top, 314, 92, at, min(stop, at + length))
+            frosted(overlay, x + TILE_W - 324, top, 308, 88, at, min(stop, at + length))
             ticks = math.ceil(length * 30)
             for tick in range(ticks):
                 t0, t1 = at + tick / 30, min(at + (tick + 1) / 30, at + length)
                 if t0 >= stop:
                     break
                 elapsed = max(0.0, src0 + (t0 - at) / speed - cmd)
-                overlay.text(f"{elapsed * 1000:,.0f} ms", x + TILE_W - 36, top + 46, t0, min(t1, stop),
-                             size=72, color=color, mono=True, bold=True, align=6, layer=3)
+                overlay.text(f"{elapsed * 1000:,.0f} ms", x + TILE_W - 36, top + 44, t0, min(t1, stop),
+                             size=68, color=color, mono=True, bold=True, align=6, layer=3)
             if stop < at + length:
                 # Frozen and highlighted: the pill turns the app's colour and the tile rim flashes white.
-                overlay.rounded(x + TILE_W - 330, top, 314, 92, stop, at + length, color, layer=2)
-                overlay.text(f"{value * 1000:,.0f} ms", x + TILE_W - 36, top + 46, stop, at + length, size=72,
+                overlay.rounded(x + TILE_W - 324, top, 308, 88, stop, at + length, color, layer=2)
+                overlay.text(f"{value * 1000:,.0f} ms", x + TILE_W - 36, top + 44, stop, at + length, size=68,
                              color=BG, mono=True, bold=True, align=6, layer=3)
                 overlay.rounded(x, y, TILE_W, TILE_H, stop, min(stop + .45, at + length), INK, layer=4,
-                                outline=True, width=6)
+                                outline=True, width=5)
         at += length
 
 
 def summary_panel(overlay, cut, frozen, lengths, x, y, replay, web_reason):
-    """The empty quadrant: the step in big type and each app's stopped time as it lands."""
+    """The 4th quadrant: clean live scoreboard card with step progress, description, and ranked rows."""
+    total = sum(lengths)
+    pad = 36
+    card_w, card_h = TILE_W, TILE_H
+    # Card shell aligned cleanly with the 3 app video tiles.
+    overlay.rounded(x, y, card_w, card_h, 0, total, CARD_BG, layer=0, rim=RIM)
+    overlay.rect(x + 14, y + 1, card_w - 28, 1, 0, total, "333333", layer=1)
+
+    n_steps = len(cut)
+    seg_gap = 10
+    seg_w = 54
+    seg_total_w = n_steps * seg_w + (n_steps - 1) * seg_gap
+    seg_x0 = x + card_w - pad - seg_total_w
+
     at = 0.0
-    for (step, lead, span), length in zip(cut, lengths):
+    for step_idx, ((step, lead, span), length) in enumerate(zip(cut, lengths)):
         speed = REPLAY_FACTOR if replay else 1
-        overlay.text(STEP_NAMES[step], x + 40, y + 70, at, at + length, size=64, bold=True)
+        end = at + length
+
+        # Top row: STEP X OF N + progress segments
+        step_label = f"STEP {step_idx + 1} OF {n_steps}" if n_steps > 1 else "4× SLOW-MOTION REPLAY"
+        overlay.text(step_label, x + pad, y + 40, at, end, size=34, color=MINT, bold=True, layer=2)
+        for s_i in range(n_steps):
+            sx = seg_x0 + s_i * (seg_w + seg_gap)
+            seg_color = MINT if s_i == step_idx else ("555555" if s_i < step_idx else "222222")
+            overlay.rounded(sx, y + 34, seg_w, 10, at, end, seg_color, layer=2)
+
+        # Big crisp step heading + plain-English 1-line subtitle
+        overlay.text(STEP_NAMES[step], x + pad, y + 96, at, end, size=58, color=INK, bold=True, layer=2)
+        overlay.text(STEP_SUBS.get(step, ""), x + pad, y + 148, at, end, size=38, color="BDBDBD", layer=2)
+
+        # Horizontal divider under header
+        overlay.rect(x + pad, y + 180, card_w - 2 * pad, 2, at, end, "262626", layer=1)
+
         values = frozen.get(step, {})
+        row_x = x + pad
+        row_w = card_w - 2 * pad
+        row_h = 74
+        row_gap = 14
+        row_y0 = y + 202
+
         if not values:
-            overlay.text("no stop mark for this step", x + 40, y + 140, at, at + length, size=40, color=MUTED)
-        best = min(values.values()) if values else None
-        for i, app in enumerate(sorted(values, key=values.get)):
-            land = at + (lead + values[app]) * speed
-            if land >= at + length:
-                continue
-            gap = round(values[app] * 1000) - round(best * 1000)
-            row = y + 170 + i * 96
-            overlay.text(data.NAMES[app], x + 40, row, land, at + length, size=56, color=data.APP_COLORS[app], bold=True)
-            overlay.text(f"{values[app] * 1000:,.0f} ms", x + 470, row, land, at + length, size=56,
-                         color=data.APP_COLORS[app], mono=True, bold=True, align=6)
-            if gap > 0:
-                frosted(overlay, x + 500, row - 30, 220, 60, land, at + length)
-                overlay.text(f"+{gap} ms", x + 610, row, land, at + length, size=44, bold=True, align=5, layer=3)
+            # Untimed scroll step: show clean live status rows instead of debug jargon
+            status_notes = {
+                "iced": "Custom scroller · reuses layout",
+                "gpui": "PageView notify() · Taffy layout",
+                "rune": "Live bindings · GPU-only shift",
+            }
+            for i, app in enumerate(data.APPS):
+                ry = row_y0 + i * (row_h + row_gap)
+                cy = ry + row_h // 2
+                color = data.APP_COLORS[app]
+                overlay.rounded(row_x, ry, row_w, row_h, at, end, ROW_BG, layer=1, rim="262626")
+                overlay.rect(row_x, ry + 10, 6, row_h - 20, at, end, color, layer=2)
+                overlay.text(data.NAMES[app], row_x + 28, cy, at, end, size=44, color=color, bold=True, layer=3)
+                overlay.text(status_notes[app], row_x + row_w - 26, cy, at, end, size=38, color="D4D4D4",
+                             align=6, layer=3)
+        else:
+            best = min(values.values())
+            ranked = sorted(values, key=values.get)
+            n_best = sum(1 for v in values.values() if round(v * 1000) == round(best * 1000))
+            for i, app in enumerate(ranked):
+                ry = row_y0 + i * (row_h + row_gap)
+                cy = ry + row_h // 2
+                color = data.APP_COLORS[app]
+                land = at + (lead + values[app]) * speed
+                rank_num = 1 if round(values[app] * 1000) == round(best * 1000) else (i + 1)
+                # Subtle waiting slot before this app finishes
+                if land > at:
+                    overlay.rounded(row_x, ry, row_w, row_h, at, min(land, end), "111111", layer=1, rim="1E1E1E")
+                    overlay.text(f"#{i + 1}", row_x + 28, cy, at, min(land, end), size=38, color="444444",
+                                 bold=True, layer=2)
+                    overlay.text("Running...", row_x + 96, cy, at, min(land, end), size=34,
+                                 color="555555", layer=2)
+                if land >= end:
+                    continue
+                gap = round(values[app] * 1000) - round(best * 1000)
+                # Landed leaderboard row
+                overlay.rounded(row_x, ry, row_w, row_h, land, end, ROW_BG, layer=1,
+                                rim=color if gap == 0 else "2B2B2B")
+                overlay.rect(row_x, ry + 8, 7, row_h - 16, land, end, color, layer=2)
+                overlay.text(f"#{rank_num}", row_x + 26, cy, land, end, size=38, color=MUTED, bold=True, layer=3)
+                overlay.text(data.NAMES[app], row_x + 96, cy, land, end, size=46, color=color, bold=True, layer=3)
+                overlay.text(f"{values[app] * 1000:,.0f} ms", row_x + row_w - 226, cy, land, end,
+                             size=48, color=INK, mono=True, bold=True, align=6, layer=3)
+                if gap == 0:
+                    badge_txt = "TIED #1" if n_best > 1 else "FASTEST"
+                    overlay.rounded(row_x + row_w - 192, ry + 14, 170, 46, land, end, MINT, layer=2)
+                    overlay.text(badge_txt, row_x + row_w - 107, cy, land, end, size=34, color=BG,
+                                 bold=True, align=5, layer=3)
+                else:
+                    overlay.rounded(row_x + row_w - 192, ry + 14, 170, 46, land, end, "222222", layer=2, rim="3A3A3A")
+                    overlay.text(f"+{gap} ms", row_x + row_w - 107, cy, land, end, size=36, color=INK,
+                                 bold=True, align=5, layer=3)
         at += length
-    if web_reason:
-        overlay.text(web_reason, x + 40, y + TILE_H - 34, 0, at, size=MIN_FS, color=MUTED)
+
+    footer = web_reason or "Archived run · local fixtures (no network) · shipped defaults"
+    overlay.text(footer, x + pad, y + card_h - 32, 0, total, size=MIN_FS, color="999999", layer=2)
 
 
 def variant_name(replay, fly_cut):

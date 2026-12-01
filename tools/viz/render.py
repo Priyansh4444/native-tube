@@ -219,7 +219,7 @@ def source_map(fly, recordings):
     catalog = data.read(data.HICCUPS)["incidents"]
     raced = ("open_ms",) if "youtube" in timing else ("home_ms", "open_ms")
     result = {
-        "FramePath": frame | playback | {"10 seconds; ≈19× fewer per frame": [data.METHOD, data.COUNTERS, data.REVIEW]},
+        "FramePath": frame | playback | {"~19× fewer instructions over 10 seconds": [data.METHOD, data.COUNTERS, data.REVIEW]},
         "FirstFrame": rows_by_metric(timing, raced, lambda n: f"{n:,.0f} ms") | {
             "ms axis and elapsed clock (visual scale fitted to measured maxima)": sorted({
                 path for row in timing.values() for path in row["sources"]
@@ -277,21 +277,6 @@ def source_map(fly, recordings):
         scroll["No-GPU act: laptop instructions per wheel second vs Fly wheel CPU; order flip; 4 vCPUs"] = [
             *normalized_sources(),
             data.COUNTERS, data.FLY_METHOD, ".cache/fly-bench/out/summary.json"]
-    coda = {}
-    for machine, workload, title in (("laptop", "playback-gpu", "laptop GPU subsurface path"),
-                                     ("laptop", "playback-software", "laptop software path"),
-                                     ("fly", "playback-egl", "Fly GPU/EGL path, emulated by llvmpipe"),
-                                     ("fly", "playback-software", "Fly software path")):
-        cores = normalized.across_apps(machine, workload, "cores_busy")
-        share = normalized.across_apps(machine, workload, "machine_percent")
-        if cores and share:
-            coda[f"No-GPU coda: {title} {cores[0]:.3f}–{cores[1]:.3f} cores; "
-                 f"{share[0]:.2f}–{share[1]:.2f}% of machine"] = normalized_sources()
-    if coda:
-        result["FramePath"].update(coda)
-        result["FramePath"]["16 laptop and 4 Fly logical CPUs; medians of three; range across apps"] = normalized_sources()
-        result["FramePath"]["coda footer: laptop CPU from resource runs on battery, power profile"] = [
-            data.RESOURCES, data.METHOD, *normalized_sources()]
     for app in data.APPS:
         if (per_frame := normalized.wheel_rate(app, "instructions_per_drawn_frame")) is not None:
             result["ScrollCost"][f"{app} {per_frame / 1e6:.1f} M instructions per drawn frame"] = normalized_sources()

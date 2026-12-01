@@ -58,8 +58,8 @@ def endings(fly):
     fly_note = (f"Laptop tour, local fixtures. On the Fly VM, {data.NAMES[fly_mem[1]]} peaked lowest."
                 if fly_mem else "Laptop tour, local fixtures.")
     return {
-        "FramePath": (19, 0, "×", "About 19× fewer instructions per rendered frame.", "mint",
-                      "Software → GPU subsurface • laptop", "Laptop • AC counters • same clip in all three apps"),
+        "FramePath": (19, 0, "×", "~19× fewer instructions over 10 seconds.", "mint",
+                      "Software output → Wayland EGL", "Skips app upload • independent video frames • supports direct GPU decode"),
         "FirstFrame": (round(laptop[fast]["open_ms"]), 0, "ms",
                        f"{data.NAMES[fast]} • laptop click → first video frame", fast,
                        f"+{gap} ms • {data.NAMES[slow]} vs {data.NAMES[fast]}, laptop",

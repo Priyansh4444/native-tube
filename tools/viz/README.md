@@ -42,7 +42,14 @@ Everything renders on pure black. Glass (#121212 with sheen and an 8 % rim) is l
 The side-by-sides use archived footage. A 2 × 2 grid shows the recordings, cut per step and aligned on each tile's own command. Native tiles have the app name, a running timer for timed steps, and the step label. The timer stops and the tile flashes when the app reaches its mark. The open step stops at the first visible video frame. The live-network YouTube web tile plays alongside the native race with a step label.
 
 The article uses four short exports. `Demo.mp4` has one shot per feature.
-`FrameworkUpdates.mp4` uses Manim to show what the NativeTube clients reuse across scroll events.
+`NativeTube-Scroll-Trace.mp4` is the article's annotated slow-motion capture of the three real clients. [One scroll, three UI trees](framework-updates/index.html) lets readers try those inputs in a browser.
+
+On Linux, launch a client with `NT_TRACE_UPDATES=1` to log `NT_UPDATE` events on `CLOCK_MONOTONIC`. The [Rune trace patch](framework-updates/rune-layout-trace.patch) applies to Rune `07bf8c5` and adds the layout hook in a separate build. GPUI reports the scrolling page and Home topic bar separately. The captures under `.cache/viz/update-trace/runs-vld-clean/` combine those logs with Wayland screencopy and use the wheel request as the common time origin. Yellow follows View, purple follows Layout, and green follows Draw. Each card outline marks the affected feed region. The counters measure the hooked feed or frame, so the recordings carry no event counts for individual cards. Leave the trace flag unset when benchmarking.
+
+```sh
+uv run --with pillow --no-project python tools/viz/framework-updates/render_trace.py .cache/viz/update-trace/runs-vld-clean .cache/viz/out/NativeTube-Scroll-Trace.mp4
+```
+
 `FirstFrameRealTime.mp4` shows one archived open per app at normal speed and labels the footage as predating the matched benchmark.
 `ScrollRealTime.mp4` uses a continuous 60 fps recording from a private Sway output. Its source
 and unretimed trim are in `.cache/viz/scroll-capture/`. The [matched benchmark](../../docs/media/fair.md)

@@ -10,10 +10,24 @@ case "$mode" in
 esac
 render=${NT_ISO_RENDER:-intel}
 devices=()
+driver_mounts=()
+driver_env=()
 case "$render" in
     intel)
         [[ $(</sys/class/drm/renderD128/device/vendor) == 0x8086 ]]
         devices+=(--device /dev/dri/renderD128)
+        ;;
+    nvidia)
+        [[ $(</sys/class/drm/renderD129/device/vendor) == 0x10de ]]
+        driver_dir=${NT_ISO_NVIDIA_LIBS:?set to a directory of NVIDIA userspace libraries matching the host driver}
+        devices+=(--device /dev/dri/renderD129 --device /dev/nvidia0 --device /dev/nvidiactl
+                  --device /dev/nvidia-modeset --device /dev/nvidia-uvm)
+        driver_mounts+=(--volume "$driver_dir:/nt-nvidia:ro"
+            --volume "$(realpath /usr/lib/gbm/nvidia-drm_gbm.so):/usr/lib/gbm/nvidia-drm_gbm.so:ro"
+            --volume /usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd.json:ro
+            --volume /usr/share/glvnd/egl_vendor.d/10_nvidia.json:/usr/share/glvnd/egl_vendor.d/10_nvidia.json:ro
+            --volume /usr/share/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d:ro)
+        driver_env+=(--env LD_LIBRARY_PATH=/nt-nvidia --env GBM_BACKEND=nvidia-drm)
         ;;
     software) ;;
     *) exit 2 ;;
@@ -22,7 +36,7 @@ esac
 out="$PWD/.cache/iso-test/out"
 mkdir -p "$out"
 run_dir=$(mktemp -d "$out/$mode-XXXXXXXX")
-mounts=(--volume "$out:/out:rw")
+mounts=(--volume "$out:/out:rw" --volume "$PWD/tools/iso-test/start.sh:/iso/start.sh:ro")
 case "$mode" in
     smoke|batch|live) mounts+=(--volume "$PWD/tools/iso-test/batch.py:/iso/batch.py:ro") ;;
 esac
@@ -43,6 +57,11 @@ if [[ "$mode" != live ]]; then
     clip=$(realpath "${NT_ISO_CLIP:-.cache/test-clip-720p30.mp4}")
     [[ -d "$fixtures" && -f "$clip" ]]
     mounts+=(--volume "$fixtures:/fixtures:ro" --volume "$clip:/clip.mp4:ro")
+fi
+
+# Optional compositor config, e.g. a 165 Hz output to match a laptop panel.
+if [[ -n "${NT_ISO_SWAY_CONF:-}" ]]; then
+    mounts+=(--volume "$(realpath "$NT_ISO_SWAY_CONF"):/iso/sway.conf:ro")
 fi
 
 security=()
@@ -82,5 +101,7 @@ nice -n 19 ionice -c3 podman run --rm --network "$network" --userns=keep-id \
     --security-opt no-new-privileges --cap-drop=ALL --cpus 4 --memory 6g --pids-limit 512 \
     --read-only --tmpfs /tmp:rw,nodev,nosuid,size=512m --http-proxy=false \
     --env "NT_ISO_OUT=/out/${run_dir##*/}" --env "NT_ISO_RENDER=$render" \
+    --env "NT_ISO_WLR_RENDERER=${NT_ISO_WLR_RENDERER:-}" \
     --env "NT_ISO_LIVE_VIDEO_ID=${NT_ISO_LIVE_VIDEO_ID:-5C_HPTJg5ek}" \
-    "${security[@]}" "${devices[@]}" "${mounts[@]}" nt-iso "$mode" "$@" 2>&1 | tee "$run_dir/driver.log"
+    --env "NT_FIXTURE_DELAY_MS=${NT_FIXTURE_DELAY_MS:-0}" \
+    "${security[@]}" "${devices[@]}" "${driver_mounts[@]}" "${driver_env[@]}" "${mounts[@]}" nt-iso "$mode" "$@" 2>&1 | tee "$run_dir/driver.log"

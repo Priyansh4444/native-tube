@@ -8,7 +8,6 @@ from collections import Counter
 from datetime import date, timedelta
 from itertools import combinations
 import json
-import math
 import os
 import random
 import re
@@ -25,7 +24,8 @@ import callouts
 import data
 import normalized
 
-for font in ("Roboto-Regular.ttf", "Roboto-Medium.ttf", "Roboto-Bold.ttf"):
+for font in ("GoogleSans-Regular.ttf", "GoogleSans-Medium.ttf", "GoogleSans-Bold.ttf",
+             "Roboto-Regular.ttf", "Roboto-Medium.ttf", "Roboto-Bold.ttf"):
     register_font(str(data.ROOT / "assets/fonts" / font))
 
 config.frame_width = 16
@@ -43,10 +43,10 @@ GOLD = "#FFB547"
 SKY = "#4FD1FF"
 ROSE = "#FF4B4B"
 LILAC = "#B98CFF"
-FONT = "Roboto"
+FONT = "Google Sans"
 FRAMEWORK_FONT = "Google Sans"
-TEX_FONT = "CMU Serif"
-MONO = "Roboto"
+TEX_FONT = "Google Sans"
+MONO = "Google Sans"
 APPS, ALL, COLOR, NAME = data.APPS, data.ALL_APPS, data.APP_COLORS, data.NAMES
 SOFT, GPU = GOLD, MINT  # software-path and GPU-path series
 
@@ -157,9 +157,9 @@ def right_arrow(x, y, a, b, color=MUTED):
 
 
 class Readout(VGroup):
-    def __init__(self, x, y, value, size=VALUE, color=INK, decimals=0, *, align="left", role="value"):
+    def __init__(self, x, y, value, size=VALUE, color=INK, decimals=0, *, align="left", role="value", prefix=""):
         self.x, self.y, self.align, self.role = x, y, align, role
-        self.size, self.ink, self.fmt = size, color, "{:,.%df}" % decimals
+        self.size, self.ink, self.fmt = size, color, prefix + ("{:,.%df}" % decimals)
         self.previous = self.fmt.format(value)
         super().__init__(label(self.previous, x, y, size, color, mono=True, bold=True, align=align, role=role))
 
@@ -207,8 +207,10 @@ class Page(MovingCameraScene):
         if self.heading is None:
             self.play(FadeIn(new, shift=point(0, -.12)), run_time=run_time, rate_func=rate_functions.ease_out_cubic)
         else:
-            self.play(ReplacementTransform(self.heading, new), run_time=run_time,
-                      rate_func=rate_functions.ease_in_out_cubic)
+            self.play(FadeOut(self.heading, shift=point(0, .10)), run_time=run_time * .45,
+                      rate_func=rate_functions.ease_in_cubic)
+            self.play(FadeIn(new, shift=point(0, -.10)), run_time=run_time * .55,
+                      rate_func=rate_functions.ease_out_cubic)
         self.heading = new
 
     def foot(self, text):
@@ -309,8 +311,9 @@ class Page(MovingCameraScene):
         old = [m for m in self.mobjects if isinstance(m, VMobject) and m is not self.camera.frame]
         self.play(*(FadeOut(m, scale=.97) for m in old), run_time=.3)
         hero_x = -SAFE_X + .36
-        counter = Readout(hero_x, 1.05, 0, 120, color, digits, role="hero")
-        final = label(f"{value:,.{digits}f}", hero_x, 1.05, 120, color, mono=True, bold=True)
+        prefix = "~" if type(self).__name__ == "FramePath" else ""
+        counter = Readout(hero_x, 1.05, 0, 120, color, digits, role="hero", prefix=prefix)
+        final = label(f"{prefix}{value:,.{digits}f}", hero_x, 1.05, 120, color, mono=True, bold=True)
         units = VGroup()
         if unit:
             units = label(unit, 0, 0, 44, color, bold=True, role="value")
@@ -417,34 +420,6 @@ class Page(MovingCameraScene):
                 yield from cls.visible_text(mob.submobjects, seen)
 
 
-# ------------------------------------------------------------------ shared drawing for stills
-def flow(y, names, color):
-    xs = (-5.5, -1.83, 1.83, 5.5)
-    nodes = [chip(name, x, y, 2.9, color) for name, x in zip(names, xs, strict=True)]
-    links = [right_arrow(x + 1.52, y, a - 1.52, y, color) for x, a in zip(xs, xs[1:])]
-    return nodes, links, xs
-
-
-def window_hole(y):
-    strips = VGroup(
-        box(-3.75, y, 5.2, 2.5),
-        bar(-6.05, y + .86, 4.6, GRID, .18),
-        bar(-3.1, y + .38, 1.46, GRID, .17),
-        bar(-3.1, y + .02, 1.25, GRID, .17),
-        bar(-3.1, y - .35, 1.36, GRID, .17),
-        bar(-6.05, y - .91, 2.65, GRID, .17),
-    )
-    hole = box(-4.72, y - .07, 2.69, 1.2, "#16463E", MINT)
-    surface = box(-4.36, y - .31, 2.69, 1.2, "#225950", MINT)
-    video = VGroup(surface, label("mpv video", -4.36, y - .31, 25, MINT, align="center"))
-    descriptions = VGroup(
-        label("Transparent region in the UI surface", -.1, y + .82, 32, INK),
-        label("mpv draws to a subsurface below the UI", -.1, y + .12, 31, MINT),
-        label("Wayland composites the surfaces", -.1, y - .58, 28, MUTED),
-    )
-    return VGroup(strips, hole, video, descriptions), video
-
-
 # ------------------------------------------------------------------ FramePath
 FIXTURE_BARS = ("#FF1700", "#00D700", "#FFEE00", "#000DFF", "#FF26FF", "#00E6FF")
 
@@ -458,100 +433,54 @@ def frame_tile(x, y, w):
     return VGroup(stripes, edge)
 
 
-def packet(x, y, color):
-    return RoundedRectangle(corner_radius=.05, width=.42, height=.26, stroke_width=0, fill_color=color,
-                            fill_opacity=1).move_to(point(x, y))
+def frame_path_row(y, color, name, steps):
+    xs = (-5.54, -1.85, 1.85, 5.54)
+    nodes = VGroup()
+    for x, (title, detail, thumbnail) in zip(xs, steps, strict=True):
+        nodes.add(box(x, y, 3.25, 1.27, border=color),
+                  label(title, x, y + .24, 26, align="center", limit=3.01, bold=True))
+        nodes.add(label(detail, x - (.48 if thumbnail else 0), y - .23, 22, MUTED,
+                        align="center", limit=2.04 if thumbnail else 3.01, role="foot"))
+        if thumbnail:
+            nodes.add(frame_tile(x + 1.10, y - .22, .75))
+    links = VGroup(*(right_arrow(a + 1.65, y, b - 1.65, y, color) for a, b in zip(xs, xs[1:])))
+    heading = label(name, -7.17, y + .91, 24, color, bold=True)
+    return VGroup(heading, nodes, links)
+
+
+def frame_paths():
+    software = frame_path_row(1.18, SOFT, "VIDEO INSIDE THE APP DRAW", (
+        ("Decode", "CPU or GPU", False),
+        ("libmpv", "Pixels to RAM", True),
+        ("App upload", "Uploads to GPU", True),
+        ("Desktop", "Shows the app window", False),
+    ))
+    wayland = frame_path_row(-1.02, GPU, "SEPARATE WAYLAND VIDEO LAYER", (
+        ("Decode", "CPU or GPU", False),
+        ("libmpv", "Draws with the GPU", True),
+        ("Video layer", "Updates alone", True),
+        ("Desktop", "Combines video and controls", False),
+    ))
+    sizes = label("App upload at 848 × 476 · ~1.6 MB of pixels per frame · ~48 MB/s at 30 fps",
+                  -7.17, -2.13, 26, INK, limit=14.2, role="foot")
+    note = label("With a separate layer, the app skips its video upload and can keep its controls still.",
+                 -7.17, -2.68, 26, MUTED, limit=14.2, role="foot")
+    return software, wayland, sizes, note
 
 
 class FramePath(Page):
     def construct(self):
-        self.open("Laptop fixture clip • 30 fps • one packet = one frame • animation slowed for clarity")
-        self.software_beat()
-        self.hole_beat()
+        self.foot("Laptop fixture · one frame shown at successive handoffs")
+        self.path_beat()
         self.instructions_beat()
-        rows = [(machine, title, normalized.across_apps(machine, workload, "cores_busy"), color)
-                for machine, workload, title, color in (
-                    ("laptop", "playback-software", "Software", SOFT), ("laptop", "playback-gpu", "GPU", GPU),
-                    ("fly", "playback-software", "Software", SOFT), ("fly", "playback-egl", "GPU", GPU))]
-        if all(cores for _, _, cores, _ in rows):
-            self.no_gpu_beat(rows)
 
-    def software_beat(self):
-        self.title("Every video frame is 1.6 MB")
-        tile = frame_tile(-4.55, 1.1, 5.2)
-        size = label("848 × 476 px", -SAFE_X + .05, -.72, LABEL, MUTED)
-        xs = (-5.55, -1.85, 1.85, 5.55)
-        y = -1.75
-        self.chips = [chip(name, x, y, 3.1, SOFT, 24, .9) for name, x in
-                      zip(("Decode", "Copy to RAM", "Upload to UI", "Composite"), xs, strict=True)]
-        self.links = [right_arrow(a + 1.6, y, b - 1.6, y, MUTED) for a, b in zip(xs, xs[1:])]
-        rate = Readout(-.6, 1.4, 0, HERO, SOFT, 1, role="hero")
-        unit = label("MB/s", 3.0, 1.1, 40, SOFT, bold=True, role="value")
-        self.play(FadeIn(tile, scale=.94), FadeIn(size), run_time=.6, rate_func=rate_functions.ease_out_cubic)
-        self.play(AnimationGroup(*(FadeIn(c, shift=point(0, .15)) for c in self.chips),
-                                 *(Create(a) for a in self.links), lag_ratio=.12),
-                  FadeIn(rate), FadeIn(unit), run_time=.9)
-        clock = ValueTracker(0)
-        count, frame_mb = 30, 848 * 476 * 4 / 1e6
-        lane, start, end = -2.75, xs[0] - 1.38, xs[-1] + 1.38
-        packets = VGroup(*(packet(start, lane, SOFT) for _ in range(count)))
-
-        def flow_packets(train):
-            progress = clock.get_value()
-            for index, item in enumerate(train):
-                along = float(np.clip((progress * (count + 8) - index) / 8, 0, 1))
-                item.move_to(point(start + along * (end - start), lane))
-                item.set_opacity(1 if 0 < along < 1 else 0)
-
-        packets.add_updater(flow_packets, call_updater=True)
-        rate.add_updater(lambda n: n.set_value(
-            min(count, max(0, math.floor(clock.get_value() * (count + 8) - 8 + 1e-9))) * frame_mb))
-        self.add(packets)
-        self.play(clock.animate.set_value(1), run_time=5.2, rate_func=linear)
-        rate.clear_updaters()
-        rate.set_value(count * frame_mb)
-        packets.clear_updaters()
-        self.remove(packets)
-        self.play(pulse(rate, 1.05), run_time=.5)
+    def path_beat(self):
+        self.title("Video frame path")
+        software, wayland, sizes, note = frame_paths()
+        self.play(FadeIn(software, shift=point(0, -.1)), run_time=.65)
         self.wait(1.0)
-        self.play(FadeOut(VGroup(tile, size, rate, unit)), run_time=.4)
-
-    def hole_beat(self):
-        self.title("Leave a hole for video")
-        _, copy, upload, composite = self.chips
-        window = VGroup(box(2.1, .95, 6.6, 3.5), bar(-.95, 2.4, 6.1, GRID, .2))
-        for i in range(3):
-            window.add(bar(2.3, 1.55 - .5 * i, 2.6 - .4 * i, GRID, .2))
-        hole_at = point(.45, .7)
-        surface = frame_tile(hole_at[0], hole_at[1], 2.9)
-        hole = RoundedRectangle(corner_radius=.06, width=2.9, height=2.9 * 476 / 848, stroke_color=GPU,
-                                stroke_width=4, fill_opacity=0).move_to(hole_at)
-        caption = label("UI chrome", 2.3, -.32, LABEL, MUTED)
-        self.play(copy.animate.set_opacity(.18), upload.animate.set_opacity(.18),
-                  *(link.animate.set_opacity(.18) for link in self.links), run_time=.5)
-        self.play(FadeIn(window, scale=.96), run_time=.55, rate_func=rate_functions.ease_out_cubic)
-        self.play(FadeIn(hole), FadeIn(caption), run_time=.4)
-        track = ValueTracker(0)
-        path = VMobject().set_points_smoothly([point(-5.55, -1.25), point(-4.6, 1.0), point(-2.0, 1.4), hole_at])
-        packets = VGroup(*(packet(-5.55, -1.25, GPU) for _ in range(12)))
-
-        def drop(train):
-            for index, item in enumerate(train):
-                along = float(np.clip((track.get_value() * 18 - index) / 6, 0, 1))
-                item.move_to(path.point_from_proportion(along))
-                item.set_opacity(1 if 0 < along < 1 else 0)
-
-        packets.add_updater(drop, call_updater=True)
-        self.add(packets)
-        self.play(track.animate.set_value(.4), run_time=1.4, rate_func=linear)
-        self.add(surface)
-        self.bring_to_front(hole, packets)
-        self.play(track.animate.set_value(1), FadeIn(surface), composite[0].animate.set_stroke(GPU, 3),
-                  run_time=2.2, rate_func=linear)
-        packets.clear_updaters()
-        self.remove(packets)
-        self.foot("mpv draws into a Wayland subsurface below the UI • the compositor stacks the two")
-        self.wait(1.2)
+        self.play(FadeIn(wayland, shift=point(0, -.1)), FadeIn(sizes), FadeIn(note), run_time=.7)
+        self.wait(2.7)
         self.clear_stage()
 
     def instructions_beat(self):
@@ -560,10 +489,10 @@ class FramePath(Page):
         ctr = data.laptop_counters()
         soft = {app: ctr[app]["playback-software"]["cpu"]["instructions"] / 1e9 for app in APPS}
         gpu = {app: ctr[app]["playback-gpu"]["cpu"]["instructions"] / 1e9 for app in APPS}
-        span = lambda values: f"{min(values):.2f}–{max(values):.2f} B"
+        span = lambda values: f"~{min(values):.2f}–{max(values):.2f} B"
         hero = label(span([round(v, 2) for v in soft.values()]), -SAFE_X, 1.85, 88, SOFT, mono=True, bold=True,
                      role="hero")
-        path_name = label("Software path", -SAFE_X, .85, 26, MUTED)
+        path_name = label("Software output", -SAFE_X, .85, 26, MUTED)
         left, scale = -4.7, 9.6 / max(soft.values())
         ys = (0.0, -.85, -1.7)
         names, bars, values, ghosts = VGroup(), VGroup(), VGroup(), VGroup()
@@ -571,7 +500,7 @@ class FramePath(Page):
             names.add(label(NAME[app], -SAFE_X, y, 28, COLOR[app], bold=True))
             bars.add(bar(left, y, soft[app] * scale, SOFT))
             ghosts.add(ghost(left, y, soft[app] * scale))
-            values.add(label(f"{soft[app]:.2f} B", left + soft[app] * scale + .18, y, VALUE, SOFT, bold=True,
+            values.add(label(f"~{soft[app]:.2f} B", left + soft[app] * scale + .18, y, VALUE, SOFT, bold=True,
                              role="value"))
         self.play(FadeIn(hero, shift=point(0, .15)), FadeIn(path_name), FadeIn(names), run_time=.5)
         self.play(AnimationGroup(*(GrowFromEdge(b, LEFT) for b in bars), lag_ratio=.12), run_time=.9,
@@ -580,63 +509,21 @@ class FramePath(Page):
         self.wait(1.0)
         self.add(ghosts)
         self.bring_to_front(bars)
-        new_values = VGroup(*(label(f"{gpu[app]:.2f} B", left + gpu[app] * scale + .18, y, VALUE, GPU, bold=True,
+        new_values = VGroup(*(label(f"~{gpu[app]:.2f} B", left + gpu[app] * scale + .18, y, VALUE, GPU, bold=True,
                                     role="value") for app, y in zip(APPS, ys, strict=True)))
         self.play(*(Transform(b, bar(left, y, gpu[app] * scale, GPU)) for b, app, y in zip(bars, APPS, ys)),
                   *(ReplacementTransform(a, b) for a, b in zip(values, new_values)),
                   ReplacementTransform(hero, label(span([round(v, 2) for v in gpu.values()]), -SAFE_X, 1.85, 88, GPU,
                                                    mono=True, bold=True, role="hero")),
-                  ReplacementTransform(path_name, label("GPU subsurface path", -SAFE_X, .85, 26, MUTED)),
+                  ReplacementTransform(path_name, label("Wayland EGL", -SAFE_X, .85, 26, MUTED)),
                   run_time=1.6, rate_func=rate_functions.ease_in_out_cubic)
         y0 = ys[-1]
         gpu_end, soft_end = left + gpu["rune"] * scale, left + soft["rune"] * scale
         mark = bracket([(gpu_end + 1.45, y0 - .34), (gpu_end + 1.45, y0 - .45), (soft_end, y0 - .45),
                         (soft_end, y0 - .34)])
-        tag = badge("≈19× fewer per frame", (gpu_end + 1.45 + soft_end) / 2, y0 - .98, INK, VALUE)
+        tag = badge("~19× fewer over 10 s", (gpu_end + 1.45 + soft_end) / 2, y0 - .98, INK, VALUE)
         self.difference([mark], [tag], (0, -1.2), worse=[ghosts], hold=1.2)
         self.clear_stage()
-
-    def no_gpu_beat(self, rows):
-        self.title("And without a GPU?")
-        self.foot("Cores busy • medians of three • laptop on battery • Fly VM 4 vCPUs, llvmpipe • scaled per machine")
-        span = lambda lo, hi: f"{lo:.2f}" if f"{lo:.2f}" == f"{hi:.2f}" else f"{lo:.2f}–{hi:.2f}"
-        left, width = -3.9, 6.0
-        groups = (("Laptop", 2.2, rows[:2]), ("Fly VM", -.35, rows[2:]))
-        slots, items, heads = {}, {}, VGroup()
-        for name, top, pair in groups:
-            heads.add(label(name, -SAFE_X, top, 30, INK, bold=True))
-            peak = max(cores[1] for _, _, cores, _ in pair)
-            for i, (machine, title, cores, color) in enumerate(pair):
-                y = top - .8 - .85 * i
-                slots[(machine, i)] = y
-                w = width * cores[1] / peak
-                items[(machine, title)] = VGroup(
-                    label(title, -SAFE_X, y, 26, MUTED),
-                    bar(left, y, w, color, .55),
-                    label(f"{span(*cores)} cores", left + w + .18, y, 28, color, bold=True, role="value"))
-        self.play(FadeIn(heads), run_time=.4)
-        for machine in ("laptop", "fly"):
-            group = [items[key] for key in items if key[0] == machine]
-            self.play(AnimationGroup(*(AnimationGroup(FadeIn(g[0]), GrowFromEdge(g[1], LEFT), FadeIn(g[2]))
-                                       for g in group), lag_ratio=.25), run_time=1.1,
-                      rate_func=rate_functions.ease_out_cubic)
-            self.wait(.6)
-        # The order flips: the emulated GPU path's bar rises above the software bar.
-        egl, soft = items[("fly", "GPU")], items[("fly", "Software")]
-        top_y, low_y = slots[("fly", 0)], slots[("fly", 1)]
-        self.play(*(FadeOut(m) for m in (egl[0], egl[2], soft[0], soft[2])), run_time=.25)
-        for m in (egl[0], egl[2]):
-            m.shift(point(0, top_y - low_y))
-        for m in (soft[0], soft[2]):
-            m.shift(point(0, low_y - top_y))
-        self.play(egl[1].animate(path_arc=-1.4).shift(point(0, top_y - low_y)),
-                  soft[1].animate(path_arc=-1.4).shift(point(0, low_y - top_y)),
-                  run_time=1.1, rate_func=rate_functions.ease_in_out_cubic)
-        self.play(*(FadeIn(m, shift=point(.1, 0)) for m in (egl[0], egl[2], soft[0], soft[2])), run_time=.3)
-        mark = bracket([(left - .12, top_y + .2), (left - .28, top_y + .2), (left - .28, low_y - .2),
-                        (left - .12, low_y - .2)])
-        tag = badge("Order flips", 2.6, -2.75, INK, 34)
-        self.difference([mark], [tag], (0, -1.0), worse=[egl[1]], hold=1.4)
 
 
 # ------------------------------------------------------------------ FirstFrame
@@ -1150,14 +1037,14 @@ class Hiccups(Page):
 class FrameworkUpdates(Page):
     """Beginner-friendly walkthrough of iced, GPUI, and Rune scroll updates on a YouTube wireframe."""
 
-    title_font = TEX_FONT
+    title_font = FRAMEWORK_FONT
     foot_font = FRAMEWORK_FONT
 
     def construct(self):
-        for font_file in ("GoogleSans-Variable.ttf", "CMUSerif-Roman.ttf", "CMUSerif-Bold.ttf"):
+        for font_file in ("GoogleSans-Regular.ttf", "GoogleSans-Medium.ttf", "GoogleSans-Bold.ttf"):
             register_font(str(data.ROOT / "assets/fonts" / font_file))
         ui = FRAMEWORK_FONT
-        tex = TEX_FONT
+        tex = FRAMEWORK_FONT
 
         # Shared YouTube feed wireframe on the right (area 43.68 = 30.3% of frame, well under 35%).
         window = box(2.50, -.10, 8.40, 5.20, TRACK, RING)
@@ -1183,21 +1070,21 @@ class FrameworkUpdates(Page):
 
         # -------------------------------------------------- Beat 1: View / Layout / Draw (~10.5 s)
         self.title("How one YouTube frame is drawn")
-        self.foot("Search and the sidebar are the chrome. The cards and scrollbar make up the feed.")
+        self.foot("1. View (like React JSX) -> 2. Layout (Flexbox) -> 3. Draw (GPU pixels).")
         self.play(FadeIn(window), FadeIn(chrome), FadeIn(track_line), run_time=.65)
 
-        p_view = self.stage_node("1. View", -4.60, 1.55, 3.55, SKY, active=True)
-        p_lay = self.stage_node("2. Layout", -4.60, .10, 3.55, GOLD, active=False)
-        p_draw = self.stage_node("3. Draw", -4.60, -1.35, 3.55, LILAC, active=False)
+        p_view = self.stage_node("1. View", -4.60, 1.55, 3.65, SKY, active=True)
+        p_lay = self.stage_node("2. Layout", -4.60, .10, 3.65, GOLD, active=False)
+        p_draw = self.stage_node("3. Draw", -4.60, -1.35, 3.65, LILAC, active=False)
         pa1 = right_arrow(-4.60, 1.14, -4.60, .52, GRID)
         pa2 = right_arrow(-4.60, -.31, -4.60, -.93, GRID)
-        note = label("Pick visible cards", -4.60, -2.35, LABEL, SKY, align="center", font=ui)
+        note = label("Build card tree", -4.60, -2.35, LABEL, SKY, align="center", font=ui)
         self.play(
             FadeIn(p_view), FadeIn(p_lay), FadeIn(p_draw), FadeIn(pa1), FadeIn(pa2),
             FadeIn(note), FadeIn(top), FadeIn(bottom),
             run_time=.85,
         )
-        self.wait(1.2)
+        self.wait(1.1)
 
         note_lay = label("Size & place boxes", -4.60, -2.35, LABEL, GOLD, align="center", font=ui)
         bounds = self.layout_boxes((*top, *bottom), GOLD)
@@ -1209,9 +1096,9 @@ class FrameworkUpdates(Page):
             Create(bounds),
             run_time=.85,
         )
-        self.wait(1.2)
+        self.wait(1.1)
 
-        note_draw = label("Paint visible pixels", -4.60, -2.35, LABEL, LILAC, align="center", font=ui)
+        note_draw = label("Paint GPU pixels", -4.60, -2.35, LABEL, LILAC, align="center", font=ui)
         self.play(FadeOut(note_lay), FadeOut(bounds), run_time=.25)
         self.play(
             *self.activate_node(p_draw, LILAC),
@@ -1221,19 +1108,19 @@ class FrameworkUpdates(Page):
             *(card[0].animate.set_fill(opacity=.45) for card in (*top, *bottom)),
             run_time=.85,
         )
-        self.wait(1.1)
+        self.wait(1.0)
         intro_pipe = VGroup(p_view, p_lay, p_draw, pa1, pa2, note_draw)
 
         # -------------------------------------------------- Beat 2: Before & after input (~6.5 s)
         self.play(FadeOut(intro_pipe), run_time=.35)
-        self.title("Before & after one scroll tick")
-        self.foot("The feed moves up and the scrollbar moves down. Search and the sidebar stay put.")
+        self.title("One scroll tick: only Y moves")
+        self.foot("Same 4 cards stay on screen — only their vertical offset changes; chrome stays cached.")
 
-        wheel_pill = self.stage_node("Wheel input", -4.60, 1.35, 3.55, INK, active=True)
-        in_arrow = right_arrow(-2.78, 1.35, -1.78, 1.35, INK)
-        before_lbl = label("Before: 4 cards", -4.60, .25, LABEL, MUTED, align="center", font=ui)
+        wheel_pill = self.stage_node("Wheel input", -4.60, 1.35, 3.65, INK, active=True)
+        in_arrow = right_arrow(-2.72, 1.35, -1.78, 1.35, INK)
+        before_lbl = label("Same 4 cards", -4.60, .25, LABEL, MUTED, align="center", font=ui)
         ba_arrow = right_arrow(-4.60, -.05, -4.60, -.52, MINT)
-        after_lbl = label("After: same cards", -4.60, -.88, LABEL, MINT, align="center", bold=True, font=ui)
+        after_lbl = label("Offset Δy", -4.60, -.88, LABEL, MINT, align="center", bold=True, font=ui)
         ghost_cards = VGroup(*(
             RoundedRectangle(
                 width=c[0].width, height=c[0].height, corner_radius=.10,
@@ -1257,7 +1144,7 @@ class FrameworkUpdates(Page):
             run_time=.95,
             rate_func=rate_functions.ease_out_cubic,
         )
-        self.wait(1.3)
+        self.wait(1.2)
         self.play(
             FadeOut(VGroup(wheel_pill, in_arrow, before_lbl, ba_arrow, after_lbl, ghost_cards)),
             top.animate.shift(-.28 * UP),
@@ -1268,21 +1155,28 @@ class FrameworkUpdates(Page):
 
         # -------------------------------------------------- Beat 3: iced (~11.0 s)
         self.title("iced: skip to Draw")
-        self.foot("The custom scroller draws the same cards at a new offset using cached geometry.")
+        self.foot("Normal updates rerun view() like React, but our custom scroller shifts cached cards on the GPU.")
         ys4 = (1.92, .70, -.52, -1.74)
-        iced_in = self.stage_node("Input", -4.50, ys4[0], 3.45, SKY, active=True)
-        iced_v = self.stage_node("View", -4.50, ys4[1], 3.45, SKY, active=False)
-        iced_l = self.stage_node("Layout", -4.50, ys4[2], 3.45, SKY, active=False)
-        iced_d = self.stage_node("Draw", -4.50, ys4[3], 3.45, SKY, active=True)
-        ia1 = right_arrow(-4.50, ys4[0] - .40, -4.50, ys4[1] + .40, GRID)
-        ia2 = right_arrow(-4.50, ys4[1] - .40, -4.50, ys4[2] + .40, GRID)
-        ia3 = right_arrow(-4.50, ys4[2] - .40, -4.50, ys4[3] + .40, GRID)
-        bypass = VMobject(stroke_color=SKY, stroke_width=3.5).set_points_smoothly([
-            point(-6.26, ys4[0]), point(-6.78, ys4[1]), point(-6.78, ys4[2]), point(-6.34, ys4[3]),
+        nx, nw = -4.35, 3.40
+        left_edge = nx - nw / 2  # -6.05
+        track_x = -6.80
+        iced_in = self.stage_node("Input", nx, ys4[0], nw, SKY, active=True)
+        iced_v = self.stage_node("View", nx, ys4[1], nw, SKY, active=False)
+        iced_l = self.stage_node("Layout", nx, ys4[2], nw, SKY, active=False)
+        iced_d = self.stage_node("Draw", nx, ys4[3], nw, SKY, active=True)
+        ia1 = right_arrow(nx, ys4[0] - .40, nx, ys4[1] + .40, GRID)
+        ia2 = right_arrow(nx, ys4[1] - .40, nx, ys4[2] + .40, GRID)
+        ia3 = right_arrow(nx, ys4[2] - .40, nx, ys4[3] + .40, GRID)
+        # Clean orthogonal bypass route strictly outside the boxes (even during 1.06x pulse)
+        bypass = VMobject(stroke_color=SKY, stroke_width=3.5).set_points_as_corners([
+            point(left_edge - .12, ys4[0]),
+            point(track_x, ys4[0]),
+            point(track_x, ys4[3]),
+            point(left_edge - .38, ys4[3]),
         ])
-        bypass_tip = Arrow(point(-6.44, ys4[3]), point(-6.24, ys4[3]), buff=0, color=SKY,
-                           stroke_width=3.5, tip_length=.18)
-        iced_tag = label("translate", -4.50, -2.52, LABEL, SKY, align="center", bold=True, font=ui)
+        bypass_tip = Arrow(point(left_edge - .46, ys4[3]), point(left_edge - .14, ys4[3]),
+                           buff=0, color=SKY, stroke_width=3.5, tip_length=.20)
+        iced_tag = label("0 rebuilt · GPU shift", nx, -2.52, LABEL, SKY, align="center", bold=True, font=ui)
         iced_diagram = VGroup(iced_in, iced_v, iced_l, iced_d, ia1, ia2, ia3, bypass, bypass_tip, iced_tag)
         self.play(
             FadeIn(iced_diagram),
@@ -1291,24 +1185,27 @@ class FrameworkUpdates(Page):
         )
 
         for _ in range(2):
-            pkt = Dot(point(-6.26, ys4[0]), radius=.095, color=SKY)
+            pkt = Dot(point(left_edge - .12, ys4[0]), radius=.095, color=SKY)
             self.add(pkt)
-            self.play(MoveAlongPath(pkt, bypass), run_time=.55, rate_func=rate_functions.ease_in_out_cubic)
+            self.play(MoveAlongPath(pkt, bypass), run_time=.52, rate_func=rate_functions.linear)
+            self.play(pkt.animate.move_to(point(left_edge - .14, ys4[3])), run_time=.10, rate_func=rate_functions.linear)
             self.remove(pkt)
             self.play(
                 pulse(iced_d, 1.06),
                 top.animate.shift(.18 * UP),
                 bottom.animate.shift(.18 * UP),
                 thumb.animate.shift(-.16 * UP),
-                run_time=.65,
+                run_time=.60,
                 rate_func=rate_functions.ease_out_cubic,
             )
-            self.wait(.45)
+            self.wait(.4)
 
-        # Band change in iced: Message triggers View -> Layout -> Draw.
-        self.title("iced: new card band")
-        self.foot("Crossing the band threshold sends a Message to rebuild View and Layout")
+        # Band change in iced: Message triggers full View -> Layout -> Draw.
+        self.title("iced: new row rebuilds")
+        self.foot("Crossing the mounted band sends a Message — now View and Layout rerun.")
         self.play(
+            bypass.animate.set_stroke(opacity=.20),
+            bypass_tip.animate.set_opacity(.20),
             *self.activate_node(iced_v, SKY), ia1.animate.set_color(SKY),
             *self.activate_node(iced_l, SKY), ia2.animate.set_color(SKY), ia3.animate.set_color(SKY),
             run_time=.5,
@@ -1326,38 +1223,39 @@ class FrameworkUpdates(Page):
             rate_func=rate_functions.ease_in_out_cubic,
         )
         self.play(FadeOut(arriving_bounds), run_time=.35)
-        self.wait(.85)
+        self.wait(.8)
 
         # -------------------------------------------------- Beat 4: GPUI (~9.5 s)
         fresh_top = self.card_row(.48, SKY, GOLD, filled=True)
         fresh_bottom = self.card_row(-1.38, LILAC, MINT, filled=True)
-        gpui_n = self.stage_node("notify()", -4.55, ys4[0], 3.65, GOLD, active=True)
-        gpui_v = self.stage_node("View: PageView", -4.55, ys4[1], 3.65, GOLD, active=True)
-        gpui_l = self.stage_node("Layout: Taffy", -4.55, ys4[2], 3.65, GOLD, active=True)
-        gpui_d = self.stage_node("Draw", -4.55, ys4[3], 3.65, GOLD, active=True)
-        ga1 = right_arrow(-4.55, ys4[0] - .40, -4.55, ys4[1] + .40, GOLD)
-        ga2 = right_arrow(-4.55, ys4[1] - .40, -4.55, ys4[2] + .40, GOLD)
-        ga3 = right_arrow(-4.55, ys4[2] - .40, -4.55, ys4[3] + .40, GOLD)
-        gpui_diagram = VGroup(gpui_n, gpui_v, gpui_l, gpui_d, ga1, ga2, ga3)
+        gpui_n = self.stage_node("notify()", nx, ys4[0], 3.65, GOLD, active=True)
+        gpui_v = self.stage_node("View: PageView", nx, ys4[1], 3.65, GOLD, active=True)
+        gpui_l = self.stage_node("Layout: Taffy", nx, ys4[2], 3.65, GOLD, active=True)
+        gpui_d = self.stage_node("Draw", nx, ys4[3], 3.65, GOLD, active=True)
+        ga1 = right_arrow(nx, ys4[0] - .40, nx, ys4[1] + .40, GOLD)
+        ga2 = right_arrow(nx, ys4[1] - .40, nx, ys4[2] + .40, GOLD)
+        ga3 = right_arrow(nx, ys4[2] - .40, nx, ys4[3] + .40, GOLD)
+        gpui_tag = label("Rebuilds 4 cards!", nx, -2.52, LABEL, GOLD, align="center", bold=True, font=ui)
+        gpui_diagram = VGroup(gpui_n, gpui_v, gpui_l, gpui_d, ga1, ga2, ga3, gpui_tag)
         self.play(
             FadeOut(iced_diagram), FadeOut(bottom), FadeOut(arriving),
             thumb.animate.move_to(point(6.50, thumb_top - .36)),
             viewport_rim.animate.set_stroke(GOLD, 2.5, .85),
             run_time=.35,
         )
-        self.title("GPUI: notify() rebuilds the feed")
-        self.foot("A changed offset notifies PageView. Taffy lays out the feed. Chrome stays cached.")
+        self.title("GPUI: notify() rebuilds feed")
+        self.foot("Like React setState() on the feed — every child card re-renders & re-layouts every tick.")
         self.play(FadeIn(gpui_diagram), FadeIn(fresh_top), FadeIn(fresh_bottom), run_time=.45)
         top, bottom = fresh_top, fresh_bottom
         self.wait(.3)
 
         for _ in range(2):
-            sig = Dot(point(-4.55, ys4[0]), radius=.095, color=GOLD)
+            sig = Dot(point(nx, ys4[0]), radius=.095, color=GOLD)
             self.add(sig)
             self.play(
                 pulse(gpui_n, 1.06),
-                sig.animate.move_to(point(-4.55, ys4[1])),
-                *(card[0].animate.set_fill(opacity=.10) for card in (*top, *bottom)),
+                sig.animate.move_to(point(nx, ys4[1])),
+                *(card[0].animate.set_fill(opacity=.08).set_stroke(GOLD, 2.8) for card in (*top, *bottom)),
                 run_time=.42,
             )
             taffy_boxes = self.layout_boxes((*top, *bottom), GOLD)
@@ -1367,7 +1265,7 @@ class FrameworkUpdates(Page):
                 top.animate.shift(.18 * UP),
                 bottom.animate.shift(.18 * UP),
                 taffy_boxes.animate.shift(.18 * UP),
-                sig.animate.move_to(point(-4.55, ys4[3])),
+                sig.animate.move_to(point(nx, ys4[3])),
                 run_time=.70,
                 rate_func=rate_functions.ease_in_out_cubic,
             )
@@ -1379,21 +1277,22 @@ class FrameworkUpdates(Page):
                 thumb.animate.shift(-.16 * UP),
                 run_time=.50,
             )
-            self.wait(.55)
+            self.wait(.50)
 
         # -------------------------------------------------- Beat 5: Rune (~10.5 s)
         fresh_top = self.card_row(.48, SKY, GOLD, filled=True)
         fresh_bottom = self.card_row(-1.38, LILAC, MINT, filled=True)
-        rune_vl = self.stage_node("View + Layout", -4.60, ys4[0], 3.55, LILAC, active=False)
-        rune_off = self.stage_node("Live offset", -4.60, ys4[1], 3.55, LILAC, active=True)
-        rune_bar = self.stage_node("Live thumb", -4.60, ys4[2], 3.55, LILAC, active=True)
-        rune_draw = self.stage_node("Sample + Draw", -4.60, ys4[3], 3.55, LILAC, active=True)
-        rune_tag = label("live_only()", -4.60, -2.52, LABEL, LILAC, align="center", bold=True, font=ui)
+        rune_vl = self.stage_node("View + Layout", nx, ys4[0], 3.65, LILAC, active=False)
+        rune_off = self.stage_node("Live offset", nx, ys4[1], 3.65, LILAC, active=True)
+        rune_bar = self.stage_node("Live thumb", nx, ys4[2], 3.65, LILAC, active=True)
+        rune_draw = self.stage_node("Draw", nx, ys4[3], 3.65, LILAC, active=True)
+        rune_tag = label("0 rebuilt · signals", nx, -2.52, LABEL, LILAC, align="center", bold=True, font=ui)
+        right_edge = nx + 3.65 / 2  # -2.525
         wire_off = VMobject(stroke_color=LILAC, stroke_width=3).set_points_as_corners([
-            point(-2.80, ys4[1]), point(-2.15, ys4[1]), point(-2.15, .15), point(.10, .15),
+            point(right_edge + .14, ys4[1]), point(-2.05, ys4[1]), point(-2.05, .15), point(.10, .15),
         ])
         wire_bar = VMobject(stroke_color=LILAC, stroke_width=2.5).set_points_as_corners([
-            point(-2.80, ys4[2]), point(-2.15, ys4[2]), point(-2.15, -2.84),
+            point(right_edge + .14, ys4[2]), point(-2.05, ys4[2]), point(-2.05, -2.84),
             point(6.50, -2.84), point(6.50, .58),
         ]).set_stroke(opacity=.78)
         rune_diagram = VGroup(rune_vl, rune_off, rune_bar, rune_draw, rune_tag, wire_off, wire_bar)
@@ -1403,15 +1302,15 @@ class FrameworkUpdates(Page):
             viewport_rim.animate.set_stroke(LILAC, 2.5, .85),
             run_time=.35,
         )
-        self.title("Rune: Live skips View & Layout")
-        self.foot("Rune samples the offset and scrollbar geometry from live bindings when it draws.")
+        self.title("Rune: signals move cards")
+        self.foot("Like SolidJS signals — Live offset updates the GPU position with zero tree rebuild.")
         self.play(FadeIn(rune_diagram), FadeIn(fresh_top), FadeIn(fresh_bottom), run_time=.45)
         top, bottom = fresh_top, fresh_bottom
         self.wait(.3)
 
         for _ in range(2):
-            p_off = Dot(point(-2.80, ys4[1]), radius=.09, color=LILAC)
-            p_bar = Dot(point(-2.80, ys4[2]), radius=.08, color=LILAC)
+            p_off = Dot(point(right_edge + .14, ys4[1]), radius=.09, color=LILAC)
+            p_bar = Dot(point(right_edge + .14, ys4[2]), radius=.08, color=LILAC)
             self.add(p_off, p_bar)
             self.play(
                 pulse(rune_off, 1.05),
@@ -1432,8 +1331,8 @@ class FrameworkUpdates(Page):
             )
             self.wait(.45)
 
-        self.title("Rune: band commit")
-        self.foot("Crossing a band boundary commits View and Layout for the incoming cards")
+        self.title("Rune: new row commits")
+        self.foot("View and Layout only run when a brand-new row crosses the viewport band.")
         arriving = self.card_row(-1.38, ROSE, SKY, filled=True)
         arriving_bounds = self.layout_boxes(arriving, LILAC)
         self.play(
@@ -1452,9 +1351,9 @@ class FrameworkUpdates(Page):
         self.clear_stage(run_time=.4)
 
         # -------------------------------------------------- Beat 6: Recap stage matrix (~8.5 s)
-        self.title("What reruns on a short scroll?")
-        self.foot("NativeTube feed paths · filled circle = stage runs · hollow circle = stage reused")
-        stages = ("View", "Layout", "Draw")
+        self.title("Short scroll: rebuilt vs. moved")
+        self.foot("Filled circle = stage reruns every tick · hollow circle = reused (cached)")
+        stages = ("View (JSX)", "Layout (Flex)", "Draw (GPU)")
         m_xs = (-1.65, 1.60, 4.85)
         m_head = VGroup(*(label(name, x, 1.95, VALUE, INK, align="center", bold=True, font=ui)
                           for name, x in zip(stages, m_xs, strict=True)))

@@ -22,6 +22,15 @@ case "${NT_ISO_RENDER:-intel}" in
     export WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128
     export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json
     ;;
+  nvidia)
+    [[ -c /dev/dri/renderD129 && $(</sys/class/drm/renderD129/device/vendor) == 0x10de ]]
+    export WLR_RENDER_DRM_DEVICE=/dev/dri/renderD129
+    export WLR_RENDERER=vulkan
+    export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json
+    # GPUI probes GLES alongside Vulkan. Mesa can handle the EGL probe in this Sway setup.
+    egl_manifests=/usr/share/glvnd/egl_vendor.d
+    export __EGL_VENDOR_LIBRARY_FILENAMES="$egl_manifests/50_mesa.json:$egl_manifests/10_nvidia.json"
+    ;;
   software)
     export WLR_RENDERER_ALLOW_SOFTWARE=1 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
     export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
@@ -30,6 +39,7 @@ case "${NT_ISO_RENDER:-intel}" in
     ;;
   *) exit 2 ;;
 esac
+export WLR_RENDERER=${NT_ISO_WLR_RENDERER:-$WLR_RENDERER}
 case "$mode" in
   live) export NT_LIVE=1 ;;
   smoke|batch|explore|perf|fair)
@@ -37,7 +47,11 @@ case "$mode" in
     ;;
   *) exit 2 ;;
 esac
-sway -d -c /iso/sway.conf > "$out/sway.log" 2>&1 &
+sway_args=(-d -c /iso/sway.conf)
+if [[ ${NT_ISO_RENDER:-intel} == nvidia ]]; then
+    sway_args+=(--unsupported-gpu)
+fi
+sway "${sway_args[@]}" > "$out/sway.log" 2>&1 &
 compositor=$!
 pointer=
 cleanup() {

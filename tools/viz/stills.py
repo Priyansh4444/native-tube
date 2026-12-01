@@ -2,7 +2,7 @@
 import data
 from scenes import (
     APPS, BG, COLOR, GOLD, GRID, MINT, MUTED, NAME, SKY, Page, bar,
-    chip, flow, label, line, right_arrow, window_hole,
+    chip, frame_paths, label, line, right_arrow,
 )
 
 
@@ -18,13 +18,8 @@ def columns(page, headers, rows, *, x=(-7.25, -2.62, 1.13, 4.7), y=1.7):
 
 class FramePathStill(Page):
     def construct(self):
-        self.header("Two paths for the same frame", "Laptop fixture • software target at the Watch player size", "NATIVETUBE  /  FRAME PATH")
-        nodes, links, _ = flow(.93, ("Decode", "Copy to RAM", "Upload to UI", "Composite"), GOLD)
-        self.add(label("SOFTWARE", -7.25, 1.79, 25, GOLD, mono=True), *nodes, *links)
-        self.add(label("848 × 476 RGBA ≈ 1.6 MB/frame  •  ≈48 MB/s at 30 fps", -7.25, .13, 30))
-        self.add(line(-7.25, -.45, 7.25, -.45))
-        diagram, _ = window_hole(-2.18)
-        self.add(label("WAYLAND SUBSURFACE", -7.25, -.76, 24, MINT, mono=True), diagram)
+        self.header("Where the frame goes", "Laptop fixture · one frame shown at successive handoffs")
+        self.add(*frame_paths())
 
 
 class EGLStill(Page):

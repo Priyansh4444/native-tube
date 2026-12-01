@@ -28,8 +28,9 @@ STEPS = {"search": "Search", "open": "First frame", "related": "Related"}
 
 
 @lru_cache(maxsize=None)
-def face(size, bold=False):
-    return ImageFont.truetype(str(FONT / ("Roboto-Bold.ttf" if bold else "Roboto-Regular.ttf")), size)
+def face(size, bold=False, medium=False):
+    name = "GoogleSans-Bold.ttf" if bold else "GoogleSans-Medium.ttf" if medium else "GoogleSans-Regular.ttf"
+    return ImageFont.truetype(str(FONT / name), size)
 
 
 def ease_out(t):
@@ -291,35 +292,211 @@ def encode(args, output, duration):
     ], check=True)
 
 
-def feature_clip(path, start, seconds, heading, detail, *, picture=False):
-    """Leave the whole app visible and set the two labels outside the capture."""
-    clip = WORK / f"{path.stem}-{start:g}s.mp4"
+def demo_card(title, subtitle, t, seconds, *, kicker=WORDMARK):
+    """Clean Obsidian intro/outro card in Google Sans with three colored toolkit pills."""
+    image = Image.new("RGB", SIZE, "black")
+    draw = ImageDraw.Draw(image)
+    draw.text((160, 210), kicker, font=face(38, medium=True), fill=SECONDARY)
+    rise = ease_back((t - .12) / .48)
+    font = face(88, bold=True)
+    lines, line = [], ""
+    for word in title.split():
+        trial = f"{line} {word}".strip()
+        if draw.textlength(trial, font=font) > 1580 and line:
+            lines.append(line)
+            line = word
+        else:
+            line = trial
+    lines.append(line)
+    y = 330 + round(36 * (1 - rise))
+    for i, text in enumerate(lines):
+        draw.text((160, y + i * 108), text, font=font, fill=WHITE)
+    sub_y = y + len(lines) * 108 + 26
+    draw.text((160, sub_y), subtitle, font=face(40, medium=True), fill="#B8B8B8")
+    # Three labeled toolkit pills along the bottom
+    pill_y = sub_y + 110
+    px = 160
+    for i, app in enumerate(data.APPS):
+        grow = ease_out((t - .28 - i * .10) / .45)
+        if grow <= 0:
+            continue
+        name = data.NAMES[app]
+        color = data.APP_COLORS[app]
+        pw = round(draw.textlength(name, font=face(38, bold=True)) + 68)
+        glass(image, (px, pill_y, px + pw, pill_y + 66), fill=20)
+        d = ImageDraw.Draw(image)
+        d.rounded_rectangle((px, pill_y, px + pw, pill_y + 66), radius=12, outline=color, width=2)
+        d.ellipse((px + 20, pill_y + 24, px + 36, pill_y + 40), fill=color)
+        d.text((px + 50, pill_y + 46), name, font=face(38, bold=True), fill=WHITE, anchor="ls")
+        px += pw + 24
+    fade = min(1, (seconds - t) / .28)
+    return blend(image, min(fade, ease_out(t / .25)))
+
+
+def feature_clip(path, start, seconds, heading, detail, *, picture=False, app=None, step_num=None, step_total=None):
+    """Frame the full app cleanly with a clear feature title, plain-English subtitle, and smooth fades."""
+    tag = f"{app or 'clip'}-{step_num or 0}-{start:g}s"
+    clip = WORK / f"{path.stem}-{tag}.mp4"
     overlay = tours.Overlay()
-    overlay.text(heading, 95, 83, 0, seconds, size=54, bold=True)
-    overlay.text(detail, 1825, 83, 0, seconds, size=36, color=tours.MUTED, align=6)
+    # App window lives at 1376x860 centered horizontally at x=272, y=184 (clean 16:10 native aspect)
+    win_x, win_y, win_w, win_h = 272, 184, 1376, 860
+    overlay.rounded(win_x - 3, win_y - 3, win_w + 6, win_h + 6, 0, seconds, "333333",
+                    layer=1, outline=True, width=2)
+
+    hx = win_x
+    if app is not None:
+        color = data.APP_COLORS[app]
+        label_name = data.NAMES[app]
+        pill_w = 136 if len(label_name) <= 4 else 156
+        overlay.rounded(hx, 44, pill_w, 54, 0, seconds, color, layer=2)
+        overlay.text(label_name, hx + pill_w // 2, 71, 0, seconds, size=38, color="000000", bold=True, align=5, layer=3)
+        title_x = hx + pill_w + 22
+    else:
+        title_x = hx
+    overlay.text(heading, title_x, 71, 0, seconds, size=54, color=tours.INK, bold=True, layer=3)
+    overlay.text(detail, hx, 134, 0, seconds, size=40, color="CCCCCC", layer=3)
+
+    if step_num is not None and step_total is not None:
+        right = win_x + win_w
+        overlay.text(f"{step_num} / {step_total}", right, 71, 0, seconds, size=38, color=tours.MUTED,
+                     bold=True, align=6, layer=3)
+        seg_w, seg_gap = 36, 8
+        seg_x0 = right - (step_total * seg_w + (step_total - 1) * seg_gap)
+        active_color = data.APP_COLORS[app] if app else "4FE3B0"
+        for i in range(step_total):
+            sc = active_color if i + 1 == step_num else ("555555" if i + 1 < step_num else "222222")
+            overlay.rounded(seg_x0 + i * (seg_w + seg_gap), 102, seg_w, 8, 0, seconds, sc, layer=2)
+
     ass = clip.with_suffix(".ass")
     overlay.write(ass)
-    input_args = ["-loop", "1", "-framerate", "60"] if picture else ["-ss", str(start), "-threads", "2"]
-    filter_graph = ("scale=1360:850:force_original_aspect_ratio=decrease:out_range=tv,"
-                    "pad=1920:1080:(ow-iw)/2:142:color=black,setsar=1,"
-                    f"ass={ass.relative_to(data.ROOT)}:fontsdir=assets/fonts")
-    encode([*input_args, "-i", str(path), "-vf", filter_graph], clip, seconds)
+    fade_out_t = max(0.1, seconds - 0.28)
+    if picture:
+        input_args = ["-loop", "1", "-framerate", "60"]
+        frames = round(seconds * FPS)
+        video_chain = (
+            f"scale=2752:1720:flags=lanczos,"
+            f"zoompan=z='1+0.035*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={win_w}x{win_h}:fps={FPS},"
+            f"pad=1920:1080:{win_x}:{win_y}:color=black,setsar=1,"
+            f"ass={ass.relative_to(data.ROOT)}:fontsdir=assets/fonts,"
+            f"fade=t=in:st=0:d=0.25,fade=t=out:st={fade_out_t:.2f}:d=0.28"
+        )
+    else:
+        input_args = ["-ss", str(start), "-threads", "2"]
+        video_chain = (
+            f"scale={win_w}:{win_h}:force_original_aspect_ratio=decrease:out_range=tv,"
+            f"pad=1920:1080:(ow-iw)/2:{win_y}:color=black,setsar=1,"
+            f"ass={ass.relative_to(data.ROOT)}:fontsdir=assets/fonts,"
+            f"fade=t=in:st=0:d=0.25,fade=t=out:st={fade_out_t:.2f}:d=0.28"
+        )
+    encode([*input_args, "-i", str(path), "-vf", video_chain], clip, seconds)
+    return clip
+
+
+def triptych_clip(panels, seconds, heading, detail, *, step_num=None, step_total=None):
+    """Show iced, GPUI, and Rune side by side at real 60 fps, each cleanly labeled."""
+    clip = WORK / "demo-triptych-60fps.mp4"
+    overlay = tours.Overlay()
+    pw, ph = 584, 365  # 16:10 native aspect; 3 * 584 + 2 * 24 = 1800 px centered at x=60
+    gap = 24
+    x0 = (SIZE[0] - (3 * pw + 2 * gap)) // 2
+    top_y = 330
+
+    overlay.text(heading, x0, 88, 0, seconds, size=56, color=tours.INK, bold=True, layer=3)
+    overlay.text(detail, x0, 152, 0, seconds, size=40, color="CCCCCC", layer=3)
+    if step_num is not None and step_total is not None:
+        right = x0 + 3 * pw + 2 * gap
+        overlay.text(f"{step_num} / {step_total}", right, 88, 0, seconds, size=38, color=tours.MUTED,
+                     bold=True, align=6, layer=3)
+        seg_w, seg_gap = 36, 8
+        seg_x0 = right - (step_total * seg_w + (step_total - 1) * seg_gap)
+        for i in range(step_total):
+            sc = "4FE3B0" if i + 1 == step_num else ("555555" if i + 1 < step_num else "222222")
+            overlay.rounded(seg_x0 + i * (seg_w + seg_gap), 118, seg_w, 8, 0, seconds, sc, layer=2)
+
+    args = ["-f", "lavfi", "-i", f"color=black:s={SIZE[0]}x{SIZE[1]}:r={FPS}:d={seconds}"]
+    graph = []
+    current = "0:v"
+    for idx, (app, path, start) in enumerate(panels, 1):
+        px = x0 + (idx - 1) * (pw + gap)
+        color = data.APP_COLORS[app]
+        args += ["-ss", f"{start:.3f}", "-threads", "2", "-i", str(path)]
+        graph.append(f"[{idx}:v]fps={FPS},scale={pw}:{ph}:flags=lanczos,setsar=1[p{idx}]")
+        graph.append(f"[{current}][p{idx}]overlay={px}:{top_y}:eof_action=repeat[m{idx}]")
+        current = f"m{idx}"
+        # Colored header bar + label above each panel + subtle bezel around each panel
+        overlay.rounded(px, top_y - 68, pw, 54, 0, seconds, "111111", layer=1, rim="2B2B2B")
+        overlay.rect(px + 14, top_y - 22, pw - 28, 4, 0, seconds, color, layer=2)
+        overlay.text(data.NAMES[app], px + 24, top_y - 44, 0, seconds, size=42, color=color, bold=True, layer=3)
+        overlay.text("60 fps", px + pw - 22, top_y - 44, 0, seconds, size=34, color="999999", align=6, layer=3)
+        overlay.rounded(px - 2, top_y - 2, pw + 4, ph + 4, 0, seconds, "333333",
+                        layer=2, outline=True, width=2)
+
+    overlay.text("Same recorded Home feed · identical 60 fps scroll gesture across all three apps",
+                 SIZE[0] // 2, top_y + ph + 78, 0, seconds, size=36, color="999999", align=5, layer=3)
+    ass = clip.with_suffix(".ass")
+    overlay.write(ass)
+    fade_out_t = max(0.1, seconds - 0.28)
+    graph.append(f"[{current}]ass={ass.relative_to(data.ROOT)}:fontsdir=assets/fonts,"
+                 f"fade=t=in:st=0:d=0.25,fade=t=out:st={fade_out_t:.2f}:d=0.28[out]")
+    subprocess.run([
+        "nice", "-n", "19", "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-y",
+        "-filter_complex_threads", "2", *args, "-filter_complex", ";".join(graph), "-map", "[out]",
+        "-t", str(seconds), "-r", str(FPS), "-an",
+        "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-profile:v", "high",
+        "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(clip),
+    ], check=True)
     return clip
 
 
 def demo():
-    """A short product tour with one shot per feature."""
+    """Show one styling detail per toolkit in the NativeTube demo."""
     WORK.mkdir(parents=True, exist_ok=True)
-    laptop = tours.lap_entries()
-    shots = [
-        (data.ROOT / laptop["iced"]["video"], .8, 2.4, "Home", "iced"),
-        (data.ROOT / laptop["gpui"]["video"], 5.3, 2.6, "Search", "GPUI"),
-        (data.ROOT / laptop["rune"]["video"], 14.1, 2.8, "Related video", "Rune · fixture playback"),
-        (data.ROOT / CAPTION, 0, 2.6, "Captions", "Rune · live test still"),
+    scroll_dir = data.OUT.parent / "scroll-capture"
+    # The captures begin with a warm-up pass down and back. Start at the
+    # forward gesture after the feed has settled, with a brief stationary lead.
+    scroll_starts = {"iced": 3.35, "rune": 3.62}
+    intro = WORK / "demo-intro.mp4"
+    outro = WORK / "demo-outro.mp4"
+    card_clip(intro, 1.8, lambda t: demo_card(
+        "A native YouTube desktop client, built three ways.",
+        "Pure Rust + libmpv. Zero webview. Zero JavaScript.",
+        t, 1.8, kicker="NativeTube · iced vs GPUI vs Rune",
+    ))
+    track = [
+        intro,
+        feature_clip(
+            scroll_dir / "rune-scroll.mkv", scroll_starts["rune"], 3.0,
+            "Rune · Home and scrolling",
+            "Native YouTube Home grid with category chips and a steady scroll gesture.",
+            step_num=1, step_total=3,
+        ),
+        feature_clip(
+            scroll_dir / "iced-scroll.mkv", scroll_starts["iced"], 2.4,
+            "iced · Cards and type",
+            "The same dark palette, title treatment, and card grid.",
+            step_num=2, step_total=3,
+        ),
+        feature_clip(
+            data.ROOT / "apps/gpui/shots/parity/live-settings.png", 0, 2.8,
+            "GPUI · Playback and native controls",
+            "Real YouTube streams via libmpv on a Wayland GPU subsurface, with floating settings.",
+            picture=True, step_num=3, step_total=3,
+        ),
     ]
-    track = [feature_clip(*shot, picture=shot[0].suffix == ".png") for shot in shots]
+    card_clip(outro, 1.6, lambda t: demo_card(
+        "Same features. Same Rust core.",
+        "The same design spec across three native toolkits.",
+        t, 1.6, kicker="NativeTube · iced vs GPUI vs Rune",
+    ))
+    track.append(outro)
     concat(track, data.OUT / "Demo.mp4")
-    return {"feature captures": [str(shot[0].relative_to(data.ROOT)) for shot in shots]}
+    return {
+        "feature captures": [
+            str((scroll_dir / "iced-scroll.mkv").relative_to(data.ROOT)),
+            str((scroll_dir / "rune-scroll.mkv").relative_to(data.ROOT)),
+            "apps/gpui/shots/parity/live-settings.png",
+        ]
+    }
 
 
 def scroll_clip():

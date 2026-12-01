@@ -48,6 +48,8 @@ EGL_LIBS = ("libEGL_mesa", "libgallium", "iris_dri", "swrast_dri", "kms_swrast")
 
 def scenario(suite):
     home = [{"wait_mark": "home_loaded", "timeout": 12}]
+    if suite == "startup":
+        return home + [{"snapshot": "home-end"}]
     if suite == "latency":
         return home + [
             {"snapshot": "home-end"},
@@ -85,7 +87,7 @@ def scenario(suite):
     raise ValueError(suite)
 
 
-WINDOWS = {"latency": ("home", "open", "playback", "switch"), "software": ("home", "playback"),
+WINDOWS = {"startup": ("home",), "latency": ("home", "open", "playback", "switch"), "software": ("home", "playback"),
            "wheel": ("home", "wheel")}
 
 
@@ -379,6 +381,31 @@ def prewarm_trace(log_text, home_ms):
     return steps
 
 
+def startup_trace(log_text, prefix="NT_STARTUP ", parse=float):
+    steps = {}
+    for line in log_text.splitlines():
+        if line.startswith(prefix):
+            fields = line.removeprefix(prefix).split(maxsplit=2)
+            if len(fields) < 2:
+                continue
+            name, elapsed = fields[:2]
+            try:
+                steps.setdefault(name, parse(elapsed))
+            except ValueError:
+                # WAYLAND_DEBUG can interleave a protocol message with a trace line.
+                continue
+    return steps
+
+
+def warm_nvidia(run):
+    run.mkdir(parents=True, exist_ok=True)
+    with (run / "gpu-prewarm.log").open("w") as log:
+        subprocess.run(["vkcube", "--wsi", "wayland", "--c", "30"], stdout=log,
+                       stderr=subprocess.STDOUT, timeout=20, check=True)
+    if "NVIDIA" not in (run / "gpu-prewarm.log").read_text():
+        raise RuntimeError("GPU prewarm did not identify an NVIDIA adapter")
+
+
 def app_run(args, app, suite, condition, run, watcher):
     run.mkdir(parents=True, exist_ok=True)
     scenario_path = run / "scenario.json"
@@ -396,7 +423,7 @@ def app_run(args, app, suite, condition, run, watcher):
             "NT_AUTOPILOT": str(scenario_path), "NT_REPORT": str(run / "report.json"),
             "NT_APP_ID": f"nttest-{app}",
         }
-        env |= dict(item.split("=", 1) for item in args.env)
+        env |= args.env
         if condition in ("off", "player", "full"):
             env["NT_PREWARM"] = condition
         if suite == "software":
@@ -428,7 +455,8 @@ def app_run(args, app, suite, condition, run, watcher):
                 perf[name] = Perf(stack, child.pid, run, name, enabled=name == "home")
             for session in perf.values():
                 session.wait_attached()
-        started = time.monotonic()
+        started_ns = time.monotonic_ns()
+        started = started_ns / 1e9
         sampler = stack.enter_context(Sampler(child.pid, started))
         child.send_signal(signal.SIGCONT)
         checks, errors = [], []
@@ -469,12 +497,18 @@ def app_run(args, app, suite, condition, run, watcher):
     marks = report.get("marks_ms", {})
     home_mark = marks.get("home_loaded")
     mapped = watcher.mapped.get(child.pid)
+    startup_clock = startup_trace(text, "NT_STARTUP_CLOCK ", int)
+    launch_ms = {name: (stamp - started_ns) / 1e6 for name, stamp in startup_clock.items()}
     result.update({
         "failed_waits": report.get("failed_waits", []),
         "window_ms": None if mapped is None else (mapped - started) * 1000,
         "window_rect": rect,
         "home_ms": None if home_mark is None else exec_ms + home_mark,
         "exec_to_init_ms": exec_ms,
+        "startup_from_main_ms": startup_trace(text),
+        "startup_duration_ms": startup_trace(text, "NT_STARTUP_SPAN "),
+        "startup_from_launch_ms": launch_ms,
+        "first_frame_ms": None if "first_frame" not in marks else exec_ms + marks["first_frame"],
         "frames_total": report.get("frames_total"),
         "peak_pss_mib": peak_pss(samples),
         "perf": counters, "perf_errors": errors,
@@ -533,14 +567,32 @@ def main():
     parser.add_argument("--label", default="")
     parser.add_argument("--env", action="append", default=[], help="extra KEY=VALUE for the apps")
     args = parser.parse_args()
+    try:
+        args.env = dict(item.split("=", 1) for item in args.env)
+    except ValueError:
+        parser.error("--env requires KEY=VALUE")
+    delay = args.env.get("NT_FIXTURE_DELAY_MS", os.environ.get("NT_FIXTURE_DELAY_MS", "0"))
+    try:
+        delay = int(delay)
+        if not 0 <= delay < 2 ** 64:
+            raise ValueError
+    except ValueError:
+        parser.error("NT_FIXTURE_DELAY_MS must be an unsigned integer in milliseconds")
+    args.env["NT_FIXTURE_DELAY_MS"] = str(delay)
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
+    renderer = os.environ.get("NT_ISO_RENDER", "intel")
     probe = subprocess.run(["perf", "stat", "-e", "instructions:u", "--", "true"],
                            capture_output=True, text=True)
     if args.perf and probe.returncode != 0:
         raise SystemExit(f"perf unavailable: {probe.stderr.strip()}")
     write_json(out / "setup.json", {"label": args.label, "rounds": args.rounds, "apps": args.apps,
                                     "slots": args.slots, "max_load": args.max_load,
+                                    "renderer": renderer, "gpu_prewarm": renderer == "nvidia",
+                                    "compositor_renderer": os.environ.get("WLR_RENDERER"),
+                                    "egl_vendor_manifests": args.env.get("__EGL_VENDOR_LIBRARY_FILENAMES",
+                                        os.environ.get("__EGL_VENDOR_LIBRARY_FILENAMES")),
+                                    "fixture_delay_ms": args.env["NT_FIXTURE_DELAY_MS"],
                                     "machine": machine(), "shipped_defaults": SHIPPED,
                                     "nproc": os.cpu_count(),
                                     "cpu": next((line.split(":", 1)[1].strip() for line in
@@ -571,6 +623,8 @@ def main():
                     continue
                 before = machine()
                 try:
+                    if renderer == "nvidia":
+                        warm_nvidia(run)
                     result = app_run(args, app, suite, condition, run, watcher)
                 except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
                     result = {"app": app, "suite": suite, "condition": condition, "error": str(error)}

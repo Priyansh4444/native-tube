@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow the same UI event through iced, GPUI, and Rune in NativeTube.">
+<title>One scroll, three UI trees · NativeTube</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #000;
+    --surface: #0d0d0d;
+    --control: #171717;
+    --border: #303030;
+    --ink: #f5f5f5;
+    --muted: #ababab;
+    --accent: #4fe3b0;
+    --view: #ffb547;
+    --layout: #b98cff;
+    --draw: #4fe3b0;
+    --iced: #4fd1ff;
+    --mono: ui-monospace, "Cascadia Code", "Liberation Mono", monospace;
+    font-family: system-ui, sans-serif;
+    font-synthesis: none;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-width: 300px;
+    background: var(--page);
+    color: var(--ink);
+  }
+  button { font: inherit; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  a { color: var(--draw); }
+  main { width: min(100% - 3rem, 82rem); margin-inline: auto; padding-block: 2.3rem 2rem; }
+  .intro { margin-bottom: 1.3rem; max-width: 58rem; }
+  .eyebrow { margin: 0 0 .7rem; color: var(--accent); font: 650 .78rem var(--mono); letter-spacing: .09em; }
+  h1 { margin: 0; font-size: clamp(2.15rem, 5.1vw, 4.3rem); font-weight: 750; letter-spacing: -.065em; line-height: 1.04; }
+  .intro > p:last-child { margin: 1rem 0 0; max-width: 43rem; text-wrap: pretty; font-size: clamp(1rem, 2vw, 1.17rem); color: var(--muted); line-height: 1.55; }
+  .controls, .reading-key, .event-readout { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+  .controls { padding-block: .85rem; border-block: 1px solid var(--border); }
+  .action {
+    border: 1px solid var(--border);
+    border-radius: .62rem;
+    padding: .62rem .82rem;
+    background: var(--control);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: .91rem;
+    font-weight: 650;
+  }
+  .action:hover:not(:disabled) { border-color: var(--accent); }
+  .action:disabled { opacity: .48; cursor: default; }
+  .primary { background: var(--accent); border-color: var(--accent); color: var(--page); }
+  .secondary { background: transparent; }
+  .reset { margin-inline-start: auto; }
+  .event-readout { justify-content: space-between; min-height: 3.4rem; padding-block: .65rem; font: .81rem var(--mono); }
+  #event { color: var(--ink); }
+  #feed-state { color: var(--muted); }
+  .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .8rem; }
+  .framework {
+    --framework: var(--iced);
+    min-width: 0;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .framework[data-id="gpui"] { --framework: #ffb547; }
+  .framework[data-id="rune"] { --framework: #b98cff; }
+  .framework header { padding: 1rem 1rem .55rem; }
+  .framework h2 { margin: 0; letter-spacing: -.045em; font-size: 1.8rem; color: var(--framework); }
+  .analogy { margin: .2rem 0 0; color: var(--muted); font-size: .82rem; }
+  .flow { margin: .4rem 1rem .9rem; }
+  .flow-step {
+    --signal: var(--framework);
+    padding: .55rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: .55rem;
+    background: linear-gradient(170deg, #1a1a1a, #101010);
+    transition: border-color 200ms, box-shadow 200ms, background 200ms;
+  }
+  .flow-input { --signal: #e8e8e8; }
+  .flow-render { --signal: var(--draw); min-block-size: 6.6rem; }
+  .flow-label {
+    display: block;
+    margin-bottom: .2rem;
+    color: var(--muted);
+    font: 600 .62rem var(--mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .flow-step strong { display: block; color: var(--ink); font-size: .9rem; }
+  .flow-step code { display: block; margin-top: .28rem; color: var(--signal); font: .8rem var(--mono); }
+  .flow-step p { margin: .32rem 0 0; color: var(--muted); font-size: .77rem; line-height: 1.4; }
+  .kept-state code { font-weight: 700; }
+  .flow-arrow {
+    --wire: var(--framework);
+    position: relative;
+    width: 2px;
+    height: 22px;
+    margin-inline: auto;
+    background: #444;
+  }
+  .kept-state + .flow-arrow { --wire: var(--draw); }
+  .flow-arrow::before, .flow-arrow::after { content: ""; position: absolute; }
+  .flow-arrow::before {
+    inset: auto auto 1px 50%;
+    width: 7px;
+    height: 7px;
+    border: solid #555;
+    border-width: 0 2px 2px 0;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .flow-arrow::after {
+    top: -2px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--wire);
+    box-shadow: 0 0 10px var(--wire);
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  .framework[data-active="input"] .flow-input,
+  .framework[data-active="state"] .kept-state,
+  .framework:is([data-active="view"], [data-active="layout"], [data-active="draw"]) .flow-render {
+    border-color: var(--signal);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--signal) 20%, transparent);
+  }
+  .framework[data-active="input"] .flow-input,
+  .framework[data-active="state"] .kept-state {
+    animation: state-pulse 440ms ease-out;
+  }
+  .framework[data-active="input"] .flow-input + .flow-arrow::after,
+  .framework[data-active="state"] .kept-state + .flow-arrow::after {
+    animation: carry-signal 440ms ease-in-out both;
+  }
+  @keyframes state-pulse {
+    from { background: color-mix(in srgb, var(--signal) 22%, #121212); }
+    to { background: #121212; }
+  }
+  @keyframes carry-signal {
+    15% { opacity: 0; transform: translate(-50%, 0); }
+    30% { opacity: 1; }
+    85% { opacity: 1; }
+    to { opacity: 0; transform: translate(-50%, 20px); }
+  }
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0 1rem .85rem;
+  }
+  .phase {
+    --phase: var(--view);
+    padding: .44rem .5rem;
+    border: 1px solid var(--border);
+    border-radius: .53rem;
+    color: var(--muted);
+    font: .72rem var(--mono);
+    background: #131313;
+    transition: background 180ms, border-color 180ms;
+  }
+  .phase[data-phase="layout"] { --phase: var(--layout); }
+  .phase[data-phase="draw"] { --phase: var(--draw); }
+  .phase strong { color: var(--ink); font-size: .92rem; }
+  .phase > span { display: block; margin-top: .15rem; font-size: .65rem; }
+  .phase[data-state="run"] { color: var(--phase); border-color: var(--phase); background: color-mix(in srgb, var(--phase) 15%, #131313); }
+  .phase[data-state="done"] { color: var(--phase); border-color: color-mix(in srgb, var(--phase) 55%, var(--border)); }
+  .phase[data-state="skipped"] { border-style: dashed; }
+  .tree {
+    padding: .8rem 1rem .85rem;
+    background: #080808;
+    border-block: 1px solid var(--border);
+    min-height: 10.3rem;
+  }
+  .tree-label, .viewport-label { display: block; font: 600 .68rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .065em; }
+  .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul ul { padding-inline-start: .85rem; margin-inline-start: .4rem; border-inline-start: 1px solid var(--border); }
+  .tree ul ul > li { position: relative; }
+  .tree ul ul > li::before {
+    content: "";
+    position: absolute;
+    left: -.85rem;
+    top: .85rem;
+    width: .7rem;
+    border-top: 1px solid var(--border);
+  }
+  .tree-node {
+    display: inline-flex;
+    gap: .42rem;
+    align-items: baseline;
+    min-height: 1.25rem;
+    margin-block-start: .2rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    padding: .15rem .28rem;
+    font: .73rem var(--mono);
+  }
+  .node-note { font-size: .65rem; color: var(--muted); }
+  .tree-row-group { display: flex; flex-wrap: wrap; gap: .15rem .2rem; }
+  .tree-row {
+    margin-block-start: .15rem;
+    padding: .2rem .32rem;
+    border-radius: .23rem;
+    border: 1px solid var(--border);
+    font: .68rem var(--mono);
+    color: var(--muted);
+    background: var(--surface);
+    transition: background 180ms, border-color 180ms, color 180ms;
+  }
+  .framework[data-active="view"] .feed-node, .framework[data-active="view"] .tree-row {
+    border-color: var(--view);
+    color: var(--view);
+    background: color-mix(in srgb, var(--view) 18%, #111);
+  }
+  .framework[data-active="layout"] .feed-node, .framework[data-active="layout"] .tree-row {
+    border-color: var(--layout);
+    color: var(--layout);
+    background: color-mix(in srgb, var(--layout) 18%, #111);
+  }
+  .framework[data-active="draw"] .feed-node { border-color: var(--draw); color: var(--draw); background: color-mix(in srgb, var(--draw) 18%, #111); }
+  .tree-row.new-row { box-shadow: inset 0 -2px 0 var(--accent); color: var(--accent); }
+  .tree-row.changed-row { box-shadow: inset 0 -2px 0 var(--view); }
+  .framework[data-active="view"] .tree-row:is(.new-row, .changed-row) {
+    animation: arrive 510ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(8px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
+  .viewport-frame { padding: .75rem 1rem 1rem; }
+  .viewport {
+    position: relative;
+    height: 110px;
+    margin-top: .4rem;
+    border: 1px solid var(--border);
+    border-radius: .55rem;
+    background: #080808;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #4fe3b022 50%, transparent 75%);
+    opacity: 0;
+  }
+  .framework[data-active="draw"] .viewport { border-color: var(--draw); }
+  .framework[data-active="draw"] .viewport::after { animation: paint-pass 650ms ease-out; }
+  @keyframes paint-pass {
+    0% { opacity: 0; transform: translateX(-75%); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(75%); }
+  }
+  .surface {
+    position: absolute;
+    inset: 0;
+    transform: translateY(var(--shift, 0px));
+    transition: transform 510ms cubic-bezier(.25, .72, .28, 1);
+  }
+  .video-row {
+    position: absolute;
+    inset-inline: .45rem .68rem;
+    top: calc(var(--index) * 53px + 5px);
+    height: 47px;
+    border: 1px solid var(--border);
+    background: var(--control);
+    border-radius: .32rem;
+    display: flex;
+    align-items: center;
+    gap: .48rem;
+    padding-inline: .4rem;
+    min-width: 0;
+  }
+  .video-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2rem;
+    height: 1.55rem;
+    border-radius: .2rem;
+    color: var(--page);
+    background: var(--framework);
+    font: 750 .72rem var(--mono);
+  }
+  .video-row strong, .video-row small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .video-row strong { font-size: .74rem; font-weight: 650; }
+  .video-row small { font: .61rem var(--mono); color: var(--muted); margin-top: .1rem; }
+  .video-row div { min-width: 0; }
+  .video-row.new-row { border-color: var(--accent); }
+  .video-row.changed-row strong { color: var(--view); }
+  .reading-key { margin: 1.25rem 0 .55rem; gap: .55rem 1.25rem; font-size: .79rem; color: var(--muted); }
+  .reading-key strong { margin-inline-end: .18rem; color: var(--ink); }
+  .key-view::before, .key-layout::before, .key-draw::before {
+    content: "";
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-inline-end: .36rem;
+    border-radius: .15rem;
+    background: var(--key);
+  }
+  .key-view { --key: var(--view); }
+  .key-layout { --key: var(--layout); }
+  .key-draw { --key: var(--draw); }
+  .notes { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.6; }
+  .notes + .notes { margin-top: .25rem; }
+  .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  @media (max-width: 660px) {
+    main { width: min(100% - 2rem, 37rem); padding-top: 2.15rem; }
+    .comparison { grid-template-columns: 1fr; row-gap: .8rem; }
+    .framework { grid-row: auto; grid-template-rows: none; }
+  }
+  @media (min-width: 661px) and (max-width: 950px) {
+    main { width: calc(100% - 1.5rem); }
+    .comparison { column-gap: .5rem; }
+    .flow { margin-inline: .65rem; }
+    .framework header, .phases, .tree, .viewport-frame { padding-inline: .65rem; }
+    .phase { padding-inline: .28rem; }
+  }
+  @media (max-width: 385px) {
+    .action { font-size: .82rem; padding-inline: .6rem; }
+    .reset { margin-inline-start: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .framework *, .framework *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <p class="eyebrow">NativeTube · UI internals</p>
+    <h1>One scroll, three UI trees.</h1>
+    <p>Send the same input to iced, GPUI, and Rune. Follow the signal from state to the next frame.</p>
+  </header>
+
+  <div class="controls" aria-label="Inputs for all three frameworks" role="group">
+    <button class="action primary" id="scroll" type="button">Scroll a little</button>
+    <button class="action" id="mount" type="button">Scroll to next row</button>
+    <button class="action" id="edit" type="button">Edit a card title</button>
+    <button class="action secondary" id="play" type="button" aria-pressed="false">Play all</button>
+    <button class="action secondary reset" id="reset" type="button">Reset</button>
+  </div>
+  <div class="event-readout">
+    <span id="event">Ready for an input</span>
+    <span id="feed-state">Offset 0 px · Rows 01–03 mounted</span>
+  </div>
+  <div class="comparison" id="comparison" aria-label="Framework comparison"></div>
+  <p id="announcement" class="sr-only" aria-live="polite"></p>
+  <div class="reading-key" aria-label="Pipeline stages">
+    <span class="key-view"><strong>View</strong> builds UI elements</span>
+    <span class="key-layout"><strong>Layout</strong> assigns boxes</span>
+    <span class="key-draw"><strong>Draw</strong> paints those boxes</span>
+  </div>
+  <p class="notes" id="input-help">Focus any feed viewport to use the wheel, arrow keys, or Page Down.</p>
+  <p class="notes">Counts show stage runs since reset. Stage order models NativeTube’s implementations. Animation timing is illustrative. <a href="https://github.com/Priyansh4444/native-tube/blob/main/docs/blog/x-article.md">Read the implementation notes</a>.</p>
+  <p class="notes">Further viewing for the GPUI model: <a href="https://www.youtube.com/watch?v=tNiHfcaqPcY&amp;t=571s">Discord's Rust Rewrite Uses This Next-Level Framework</a>.</p>
+  <noscript><p>This interactive comparison requires JavaScript.</p></noscript>
+</main>
+<template id="framework-template">
+  <section class="framework">
+    <header><h2></h2><p class="analogy"></p></header>
+    <div class="flow">
+      <div class="flow-step flow-input"><span class="flow-label">Input</span><strong>Waiting for input</strong></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
+      <div class="flow-step kept-state"><span class="flow-label">State between frames</span><strong></strong><code></code><p hidden></p></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
+      <div class="flow-step flow-render"><span class="flow-label">Update path</span><strong></strong><p></p></div>
+    </div>
+    <ol class="phases">
+      <li class="phase" data-phase="view">View <strong>0</strong><span>Ready</span></li>
+      <li class="phase" data-phase="layout">Layout <strong>0</strong><span>Ready</span></li>
+      <li class="phase" data-phase="draw">Draw <strong>0</strong><span>Ready</span></li>
+    </ol>
+    <div class="tree">
+      <span class="tree-label">UI tree</span>
+      <ul>
+        <li><span class="tree-node">Window</span>
+          <ul>
+            <li><span class="tree-node">Search + sidebar</span></li>
+            <li>
+              <span class="tree-node feed-node">Feed <span class="node-note"></span></span>
+              <ul><li><div class="tree-row-group"></div></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="viewport-frame">
+      <span class="viewport-label">Feed viewport</span>
+      <div class="viewport" tabindex="0" role="region" aria-describedby="input-help"><div class="surface"></div></div>
+    </div>
+  </section>
+</template>
+<script>
+  const stageNames = ['view', 'layout', 'draw'];
+  const rowHeight = 53;
+  const bandSize = 3;
+  const titles = [
+    'Building a tiny renderer', 'Why layout costs time', 'Signals in practice',
+    'How a frame gets drawn', 'Inside a texture atlas', 'A virtualized feed',
+    'Rendering text at scale', 'The work inside a redraw', 'What a GPU queue does',
+  ];
+  const initial = { offset: 0, edits: new Set() };
+  const frameworkDefinitions = [
+    {
+      id: 'iced', name: 'iced', analogy: 'React useReducer · Elm-style messages',
+      stored: 'Persistent widget state', property: 'Scroller offset',
+      idle: 'Messages drive view updates. The custom scroller can draw with its own offset.',
+      route: {
+        offset: ['Request redraw', 'Draw translates the existing card boxes.', ['draw']],
+        mount: ['Message → update → view', 'Crossing the band edge sends a Message. New rows need layout before drawing.', stageNames],
+        edit: ['Message → update → view', 'New title data goes through update and view. The card keeps its identity.', stageNames],
+      },
+    },
+    {
+      id: 'gpui', name: 'GPUI', analogy: 'Retained entities · explicit invalidation',
+      stored: 'Retained NtApp + PageView', property: 'Feed offset',
+      idle: 'The entities survive between frames. A dirty PageView can produce fresh elements in render().',
+      route: {
+        offset: ['cx.notify() → render()', 'Taffy lays out the feed again. Search, sidebar, and Home topics stay cached.', stageNames],
+        mount: ['cx.notify() → render()', 'The dirty feed builds and lays out the incoming row.', stageNames],
+        edit: ['cx.notify() → render()', 'The dirty feed renders the title and lays out the cards again.', stageNames],
+      },
+    },
+    {
+      id: 'rune', name: 'Rune', analogy: 'SolidJS signals · retained tree',
+      stored: 'Retained nodes + Live', property: 'Live feed offset',
+      idle: 'Live values hold properties that Draw can sample from the retained tree.',
+      route: {
+        offset: ['tx.live_only() → Draw', 'Draw samples the bound offset on the existing nodes.', ['draw']],
+        mount: ['Structural view commit', 'A Live offset can move a row that already exists. The incoming row needs a view commit and layout.', stageNames],
+        edit: ['View commit for title data', 'Changing the title in this model updates the view and runs layout. A Live offset alone cannot change title data.', stageNames],
+      },
+    },
+  ];
+
+  const comparison = document.querySelector('#comparison');
+  const template = document.querySelector('#framework-template');
+  const eventOutput = document.querySelector('#event');
+  const feedState = document.querySelector('#feed-state');
+  const announcement = document.querySelector('#announcement');
+  const scrollButton = document.querySelector('#scroll');
+  const mountButton = document.querySelector('#mount');
+  const editButton = document.querySelector('#edit');
+  const playButton = document.querySelector('#play');
+  let model = initial;
+  let generation = 0;
+  let playbackToken = 0;
+  let busy = false;
+  let playing = false;
+  let lastWheel = 0;
+
+  const rowId = id => String(id + 1).padStart(2, '0');
+  const bandStart = offset => Math.floor(offset / rowHeight);
+  const maxOffset = rowHeight * 999;
+  const mountedRows = offset => Array.from({ length: bandSize }, (_, i) => bandStart(offset) + i);
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const beatTime = { input: 440, state: 440, view: 560, layout: 470, draw: 700 };
+  const waitForBeat = beat => delay(reducedMotion.matches ? 0 : beatTime[beat]);
+
+  function syncTree(panel, event) {
+    const { next, mountedBefore, edited } = event;
+    const ids = mountedRows(next.offset);
+    for (const [id, leaf] of panel.leaves) {
+      if (!ids.includes(id)) {
+        leaf.remove();
+        panel.leaves.delete(id);
+      }
+    }
+    for (const id of ids) {
+      let leaf = panel.leaves.get(id);
+      if (!leaf) {
+        leaf = document.createElement('span');
+        leaf.className = 'tree-row';
+        panel.leaves.set(id, leaf);
+      }
+      const added = !mountedBefore.includes(id);
+      leaf.classList.toggle('new-row', added);
+      leaf.classList.toggle('changed-row', edited === id);
+      leaf.textContent = 'Row ' + rowId(id) + (added ? ' · new' : edited === id ? ' · edited' : '');
+      panel.treeRows.append(leaf);
+    }
+    panel.feedNote.textContent = '· ' + ids.length + ' mounted rows';
+  }
+
+  function paintRows(panel, event) {
+    const { next, mountedBefore, edited } = event;
+    for (const id of mountedRows(next.offset)) {
+      let card = panel.cards.get(id);
+      if (!card) {
+        card = document.createElement('div');
+        card.className = 'video-row';
+        card.style.setProperty('--index', id);
+        card.innerHTML = '<span class="video-icon" aria-hidden="true">▶</span><div><strong></strong><small></small></div>';
+        card.querySelector('small').textContent = 'Row ' + rowId(id);
+        panel.surface.append(card);
+        panel.cards.set(id, card);
+      }
+      const added = !mountedBefore.includes(id);
+      card.classList.toggle('new-row', added);
+      card.classList.toggle('changed-row', edited === id);
+      const title = titles[id % titles.length];
+      card.querySelector('strong').textContent = next.edits.has(id) ? title + ' (updated)' : title;
+    }
+  }
+
+  function removeOutgoingCards(panel, offset) {
+    const ids = mountedRows(offset);
+    for (const [id, card] of panel.cards) {
+      if (!ids.includes(id)) {
+        card.remove();
+        panel.cards.delete(id);
+      }
+    }
+  }
+
+  function moveViewport(panel, offset) {
+    panel.surface.style.setProperty('--shift', -offset + 'px');
+  }
+
+  const panels = frameworkDefinitions.map(definition => {
+    const element = template.content.firstElementChild.cloneNode(true);
+    element.dataset.id = definition.id;
+    element.querySelector('h2').textContent = definition.name;
+    element.querySelector('.analogy').textContent = definition.analogy;
+    element.querySelector('.kept-state strong').textContent = definition.stored;
+    const panel = {
+      definition, element, counts: { view: 0, layout: 0, draw: 0 },
+      leaves: new Map(), cards: new Map(),
+      inputLabel: element.querySelector('.flow-input strong'),
+      routeName: element.querySelector('.flow-render strong'),
+      routeDetail: element.querySelector('.flow-render p'),
+      stateValue: element.querySelector('.kept-state code'),
+      stateDetail: element.querySelector('.kept-state p'),
+      feedNote: element.querySelector('.feed-node .node-note'),
+      treeRows: element.querySelector('.tree-row-group'), surface: element.querySelector('.surface'),
+      phases: Object.fromEntries([...element.querySelectorAll('.phase')].map(el => [el.dataset.phase, el])),
+    };
+    const viewport = element.querySelector('.viewport');
+    viewport.setAttribute('aria-label', definition.name + ' feed');
+    viewport.addEventListener('wheel', e => {
+      if (document.activeElement !== viewport || e.ctrlKey || !e.deltaY) return;
+      if ((model.offset === 0 && e.deltaY < 0) || (model.offset === maxOffset && e.deltaY > 0)) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel < 130) return;
+      lastWheel = now;
+      void run(e.deltaY > 0 ? 'scroll' : 'back');
+    }, { passive: false });
+    viewport.addEventListener('keydown', e => {
+      if (!['ArrowDown', 'ArrowUp', 'PageDown'].includes(e.key)) return;
+      e.preventDefault();
+      void run({ ArrowDown: 'scroll', ArrowUp: 'back', PageDown: 'mount' }[e.key]);
+    });
+    comparison.append(element);
+    return panel;
+  });
+
+  function updateReadout() {
+    const ids = mountedRows(model.offset);
+    feedState.textContent = 'Offset ' + model.offset + ' px · Rows ' + rowId(ids[0]) + '–' + rowId(ids.at(-1)) + ' mounted';
+  }
+
+  function showState(panel, event) {
+    panel.stateValue.textContent = panel.definition.property + ' · ' + event.next.offset + ' px';
+    panel.stateDetail.hidden = event.edited === undefined;
+    if (event.edited !== undefined) {
+      const change = event.next.edits.has(event.edited) ? 'updated' : 'restored';
+      panel.stateDetail.textContent = 'Row ' + rowId(event.edited) + ' title ' + change;
+    }
+  }
+
+  function setControls() {
+    scrollButton.disabled = busy || playing || model.offset === maxOffset;
+    mountButton.disabled = busy || playing || model.offset === maxOffset;
+    editButton.disabled = busy || playing;
+    playButton.disabled = busy && !playing;
+    playButton.textContent = playing ? 'Stop playback' : 'Play all';
+    playButton.setAttribute('aria-pressed', String(playing));
+  }
+
+  function reset() {
+    generation++;
+    playbackToken++;
+    busy = false;
+    playing = false;
+    model = initial;
+    eventOutput.textContent = 'Ready for an input';
+    announcement.textContent = 'Comparison reset.';
+    updateReadout();
+    for (const panel of panels) {
+      panel.element.dataset.active = '';
+      panel.inputLabel.textContent = 'Waiting for input';
+      panel.routeName.textContent = 'Idle';
+      panel.routeDetail.textContent = panel.definition.idle;
+      for (const phase of stageNames) {
+        panel.counts[phase] = 0;
+        panel.phases[phase].dataset.state = 'ready';
+        panel.phases[phase].querySelector('strong').textContent = '0';
+        panel.phases[phase].querySelector('span').textContent = 'Ready';
+      }
+      const event = { next: model, mountedBefore: mountedRows(0) };
+      showState(panel, event);
+      syncTree(panel, event);
+      paintRows(panel, event);
+      removeOutgoingCards(panel, 0);
+      moveViewport(panel, 0);
+    }
+    setControls();
+  }
+
+  function resolveInput(input) {
+    const { offset, edits } = model;
+    const step = { scroll: offset + 16, back: offset - 16, mount: (bandStart(offset) + 1) * rowHeight };
+    const nextOffset = Math.max(0, Math.min(maxOffset, step[input] ?? offset));
+    const mountedBefore = mountedRows(offset);
+    if (input === 'edit') {
+      const edited = Math.ceil(offset / rowHeight);
+      const nextEdits = new Set(edits);
+      if (nextEdits.has(edited)) nextEdits.delete(edited);
+      else nextEdits.add(edited);
+      return { kind: 'edit', next: { offset, edits: nextEdits }, mountedBefore, edited };
+    }
+    if (nextOffset === offset) return null;
+    const kind = bandStart(nextOffset) === bandStart(offset) ? 'offset' : 'mount';
+    return { kind, next: { offset: nextOffset, edits }, mountedBefore };
+  }
+
+  async function animate(panel, event, version) {
+    const [route, detail, stages] = panel.definition.route[event.kind];
+    panel.inputLabel.textContent = event.inputLabel;
+    panel.routeName.textContent = 'Waiting for state';
+    panel.routeDetail.textContent = '';
+    for (const [id, leaf] of panel.leaves) {
+      leaf.classList.remove('new-row', 'changed-row');
+      leaf.textContent = 'Row ' + rowId(id);
+    }
+    for (const phase of stageNames) {
+      const node = panel.phases[phase];
+      const queued = stages.includes(phase);
+      node.dataset.state = queued ? 'ready' : 'skipped';
+      node.querySelector('span').textContent = queued ? 'Queued' : 'Skipped';
+    }
+
+    panel.element.dataset.active = 'input';
+    await waitForBeat('input');
+    if (generation !== version) return;
+    panel.element.dataset.active = 'state';
+    showState(panel, event);
+    await waitForBeat('state');
+    if (generation !== version) return;
+
+    panel.routeName.textContent = route;
+    panel.routeDetail.textContent = detail;
+    for (const phase of stages) {
+      const node = panel.phases[phase];
+      panel.element.dataset.active = phase;
+      node.dataset.state = 'run';
+      node.querySelector('strong').textContent = String(++panel.counts[phase]);
+      node.querySelector('span').textContent = 'Running';
+      if (phase === 'view') syncTree(panel, event);
+      if (phase === 'draw') {
+        paintRows(panel, event);
+        moveViewport(panel, event.next.offset);
+      }
+      await waitForBeat(phase);
+      if (generation !== version) return;
+      if (phase === 'draw') removeOutgoingCards(panel, event.next.offset);
+      node.dataset.state = 'done';
+      node.querySelector('span').textContent = 'Ran';
+    }
+    panel.element.dataset.active = '';
+  }
+
+  async function run(input, fromPlayback = false) {
+    if (busy || (playing && !fromPlayback)) return;
+    const event = resolveInput(input);
+    if (!event) return;
+    const version = generation;
+    const labels = {
+      offset: 'Scroll within the mounted band',
+      mount: 'Scroll across a band edge',
+      edit: 'Edit a card title',
+    };
+    const delta = event.next.offset - model.offset;
+    event.inputLabel = event.kind === 'edit' ? 'Edit row ' + rowId(event.edited)
+      : 'Scroll ' + (delta > 0 ? '+' : '−') + Math.abs(delta) + ' px';
+    busy = true;
+    model = event.next;
+    eventOutput.textContent = labels[event.kind];
+    setControls();
+    await Promise.all(panels.map(panel => animate(panel, event, version)));
+    if (generation !== version) return;
+    updateReadout();
+    busy = false;
+    setControls();
+    announcement.textContent = labels[event.kind] + '. ' + (event.kind === 'offset'
+      ? 'iced and Rune ran Draw. GPUI ran View, Layout, and Draw.'
+      : 'All three ran View, Layout, and Draw.');
+  }
+
+  async function play() {
+    const token = ++playbackToken;
+    if (playing) {
+      playing = false;
+      setControls();
+      return;
+    }
+    playing = true;
+    setControls();
+    for (const input of ['scroll', 'scroll', 'mount', 'edit']) {
+      if (playbackToken !== token) return;
+      await run(input, true);
+      await delay(420);
+    }
+    if (playbackToken !== token) return;
+    playing = false;
+    setControls();
+  }
+
+  scrollButton.addEventListener('click', () => void run('scroll'));
+  mountButton.addEventListener('click', () => void run('mount'));
+  editButton.addEventListener('click', () => void run('edit'));
+  playButton.addEventListener('click', () => void play());
+  document.querySelector('#reset').addEventListener('click', reset);
+  reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+--- a/crates/rune/src/runtime/commit/relayout.rs
++++ b/crates/rune/src/runtime/commit/relayout.rs
+@@ -312,6 +312,7 @@
+         };
+         {
+             let _layout_time = crate::frame::profile::Scope::new(crate::frame::profile::Phase::Layout);
++            nt_trace_layout();
+             compute_layout(&mut taffy, root_id, room, &nodes, text, scale);
+             if self.content_sizing.fits_width()
+                 && let Some((max_w, _)) = self.content_limits.1
+@@ -542,3 +543,19 @@
+     n.text_layout = Some(TextLayout::Single(layout));
+     n.elided = elided;
+ }
++
++#[allow(unsafe_code)]
++fn nt_trace_layout() {
++    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    if !*ENABLED.get_or_init(|| std::env::var_os("NT_TRACE_UPDATES").is_some()) {
++        return;
++    }
++    #[cfg(target_os = "linux")]
++    {
++        let mut ts = libc::timespec { tv_sec: 0, tv_nsec: 0 };
++        // SAFETY: `ts` is a valid stack pointer for `clock_gettime`.
++        if unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts) } == 0 {
++            eprintln!("NT_UPDATE layout {}", ts.tv_sec * 1_000_000_000 + ts.tv_nsec);
++        }
++    }
++}
