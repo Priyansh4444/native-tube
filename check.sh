@@ -6,8 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 # The prebuilt release uses this exact compiler, separate from rust-toolchain.toml.
-HAWK_VERSION=0.1.17
-HAWK_TOOLCHAIN=1.99.0
+HAWK_VERSION=0.1.18
+HAWK_TOOLCHAIN=1.100.0
 hawk_cache="$PWD/.cache/hawk"
 hawk_bin="$hawk_cache/$HAWK_VERSION"
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-4}"
@@ -28,10 +28,10 @@ bootstrap_hawk() (
   host=$(rustup run "$HAWK_TOOLCHAIN" rustc --print host-tuple) || return
   # SHA-256 digests from the corresponding astral-sh/hawk GitHub release assets.
   case "$host" in
-    aarch64-apple-darwin)       digest=b16fa5522e9cfe3866710b37bfe3c78253a813817296c72fe804574da7be4090 ;;
-    aarch64-unknown-linux-gnu)  digest=951d5885c209b9875196f2ccb92e295fdadf06c2db2b6ea07f60edf3ba8b478b ;;
-    x86_64-apple-darwin)       digest=a935dcde6283581fda01164def9bc63cfb9f5fb36f6d68cfe7522f4edfff1d5c ;;
-    x86_64-unknown-linux-gnu)  digest=f5a76a43aa6be1e55e44f5eac13310193ba77729673799250065f1d201018016 ;;
+    aarch64-apple-darwin)       digest=96ba9f1503a194eb8713f006df286e82a09299f3fd73eb2eff98cc3ce0d4cd82 ;;
+    aarch64-unknown-linux-gnu)  digest=b078c250b3f742b110ba9c2c906408dd198d08a4a7e805eccc5b83b6fa0a1d22 ;;
+    x86_64-apple-darwin)       digest=404914e4729894689f7b4579794a4736d26da89db4464fa89ea7543e23cd5107 ;;
+    x86_64-unknown-linux-gnu)  digest=84e2b65a8571d0aaa84fe1fea154abdbf88effff64e59a890abfb1d554ad78a1 ;;
     *) printf 'Hawk %s has no pinned release archive for %s\n' "$HAWK_VERSION" "$host" >&2; return 1 ;;
   esac
 

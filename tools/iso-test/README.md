@@ -28,7 +28,7 @@ tools/iso-test/build.sh
 
 `build.sh` applies [sway.patch](sway.patch) to
 copies of `nt-input` and `nt-explore` inside the image. The shared tool sources stay intact. The build checks rustfmt, Clippy with warnings denied and unit tests on
-the patched copies using Rust 1.99.1.
+the patched copies using Rust 1.100.1.
 
 ```bash
 export NT_ISO_SAMPLE_HOST=1  # optional read-only Hyprland evidence

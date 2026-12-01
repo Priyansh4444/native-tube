@@ -30,7 +30,7 @@ apps/<fw>/            your app: its own Cargo workspace, binary `nt-<fw>`
 - `apps/<fw>/Cargo.toml` is its own workspace (`[workspace]`), with its own
   `Cargo.lock` and `target/`, depending on `nt-core = { path = "../../core" }`.
   The binary is `nt-<fw>`. The toolchain is pinned by the repository's
-  `rust-toolchain.toml` (1.99.1).
+  `rust-toolchain.toml` (1.100.1).
 - Use the framework's own widgets and its standard component kit where it has
   one (see "Framework" in your task). Don't pull in a second UI framework or a
   webview.

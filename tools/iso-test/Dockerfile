@@ -1,7 +1,7 @@
 ARG BENCH_IMAGE=nt-fly-bench:local
 FROM ${BENCH_IMAGE} AS builder
 RUN pacman -Syu --noconfirm --needed gcc patch rustup && pacman -Scc --noconfirm
-RUN rustup toolchain install 1.99.1 --profile minimal --component clippy --component rustfmt
+RUN rustup toolchain install 1.100.1 --profile minimal --component clippy --component rustfmt
 WORKDIR /build
 COPY tools/nt-input tools/nt-input
 COPY tools/nt-explore tools/nt-explore
