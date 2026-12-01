@@ -52,7 +52,7 @@ def main():
                 spread = f" · {ref['min']:,.{digits}f}–{ref['max']:,.{digits}f}" if "min" in ref else ""
                 row.append((f"~{ref['median']:,.{digits}f} {unit}", f"{ref['source']}{spread}", None, False))
             else:
-                row.append(("not isolated", "live page mixes in", MUTED, False))
+                row.append("")
             rows.append(row)
     foot = json.loads((ROOT / "docs/media/footprint.json").read_text())
     rows.append([("Project footprint", "", MUTED, True), "", "", "", ""])
@@ -64,13 +64,13 @@ def main():
         rows.append([(label, detail, None, True),
                      *((fmt.format(round(vals[a]) if key == "stripped_mib" else vals[a]), None,
                         MINT if vals[a] == low else None, vals[a] == low) for a in ("iced", "gpui", "rune")),
-                     ("n/a", "not comparable", MUTED, False)])
+                     ""])
     n = real["window_ms"]["iced"]["n"]
     render_table(ROOT / "docs/media/charts/real-screen.png", "On the real laptop screen",
                  f"165 Hz panel · Intel GPU · same saved feed and clip for the Rust apps · median of {n} runs",
                  columns, rows,
                  footer="Mint = best native median, or a median inside the best app's range. Grey = min–max. "
-                        "Chromium loads live YouTube, so it's a reference, not a contestant.")
+                        "Chromium loads live YouTube: a reference, blank where it can't be compared.")
 
 
 if __name__ == "__main__":
