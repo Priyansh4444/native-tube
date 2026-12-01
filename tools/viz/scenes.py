@@ -1114,7 +1114,7 @@ class FrameworkUpdates(Page):
         # -------------------------------------------------- Beat 2: Before & after input (~6.5 s)
         self.play(FadeOut(intro_pipe), run_time=.35)
         self.title("One scroll tick: only Y moves")
-        self.foot("Same 4 cards stay on screen — only their vertical offset changes; chrome stays cached.")
+        self.foot("Same 4 cards stay on screen. Only their vertical offset changes; chrome stays cached.")
 
         wheel_pill = self.stage_node("Wheel input", -4.60, 1.35, 3.65, INK, active=True)
         in_arrow = right_arrow(-2.72, 1.35, -1.78, 1.35, INK)
@@ -1202,7 +1202,7 @@ class FrameworkUpdates(Page):
 
         # Band change in iced: Message triggers full View -> Layout -> Draw.
         self.title("iced: new row rebuilds")
-        self.foot("Crossing the mounted band sends a Message — now View and Layout rerun.")
+        self.foot("Crossing the mounted band sends a Message. Now View and Layout rerun.")
         self.play(
             bypass.animate.set_stroke(opacity=.20),
             bypass_tip.animate.set_opacity(.20),
@@ -1244,7 +1244,7 @@ class FrameworkUpdates(Page):
             run_time=.35,
         )
         self.title("GPUI: notify() rebuilds feed")
-        self.foot("Like React setState() on the feed — every child card re-renders & re-layouts every tick.")
+        self.foot("Like React setState() on the feed: every child card re-renders & re-layouts every tick.")
         self.play(FadeIn(gpui_diagram), FadeIn(fresh_top), FadeIn(fresh_bottom), run_time=.45)
         top, bottom = fresh_top, fresh_bottom
         self.wait(.3)
@@ -1303,7 +1303,7 @@ class FrameworkUpdates(Page):
             run_time=.35,
         )
         self.title("Rune: signals move cards")
-        self.foot("Like SolidJS signals — Live offset updates the GPU position with zero tree rebuild.")
+        self.foot("Like SolidJS signals: Live offset updates the GPU position with zero tree rebuild.")
         self.play(FadeIn(rune_diagram), FadeIn(fresh_top), FadeIn(fresh_bottom), run_time=.45)
         top, bottom = fresh_top, fresh_bottom
         self.wait(.3)
