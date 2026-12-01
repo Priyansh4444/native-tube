@@ -29,7 +29,7 @@ Caption: 10 repeat launches per app on the 165 Hz screen. Mint is the best media
 No runaway winner, and each lead has a reason:
 
 - **Rune got to Home first.** Its window was ready first, and Home landed ~39 ms after it (iced took ~73 ms).
-- **iced used the least memory.** It carries the least code: the smallest binary (~30 MiB against ~55 for GPUI and ~46 for Rune) and the fewest dependencies. Even with the player not started, it idles at ~92 MiB.
+- **iced used the least memory.** It also has the smallest binary and the fewest dependencies, and it idles at ~92 MiB before the player even boots.
 - **iced scrolled with the least CPU.** All three now keep up with the screen, but iced's scroller slides cards that are already laid out, so a frame costs ~2.2 ms of CPU (Rune ~2.6, GPUI ~3.9) against the 6.1 ms a 165 Hz screen allows.
 - **Opening a video was close.** All three hand the click to the same shared player. iced and Rune tied on the first click, GPUI trailed a little, and switching videos was a three-way tie.
 - **GPUI came last on startup and memory.** Part of that is on me: our GPUI app asks for Home late and moves every card itself while scrolling. More on both below.
@@ -41,7 +41,7 @@ Chromium, on live YouTube, took ~632 ms to show a window and ~875 ms to paint th
 [MEDIA: startup-gantt.png]
 Caption: Every stage from launch to a drawn Home. The native apps ran on the same laptop's private 60 Hz test screen with a fixed 96 ms network delay, which the purple bar includes. Chromium is on its own scale with live YouTube.
 
-It's a lot like a web page loading. iced and Rune fire the Home request almost immediately, while their window is still getting ready. Our GPUI app fires it from the window callback, after GPU setup. That part is our code, not GPUI's, and it's the first thing I'd move. The ~83 ms GPUI then spends drawing Home is the real open question. iced and Rune need ~12–15 ms. GPUI's own GPU setup also roughly doubled with its latest version. That might be partly my machine, so it's in the notes for the GPUI team to check.
+It's a lot like a web page loading. iced and Rune fire the Home request almost immediately, while their window is still getting ready. Our GPUI app fires it from the window callback, after GPU setup. That part is our code, not GPUI's, and it's the first thing I'd move. The ~83 ms GPUI then spends drawing Home is the real open question. iced and Rune need ~12–15 ms. GPUI's own GPU setup also roughly doubled after I updated the framework and toolchain. That might be partly my machine, so the traces are in the repo for the GPUI team to check.
 
 Chromium does more before it even navigates: it starts a browser process, a GPU process and a page renderer, and it loads a profile.
 
