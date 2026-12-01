@@ -14,8 +14,8 @@ Then I opened the first build and tried the search box. I clicked. The search ic
 
 Great start.
 
-[MEDIA: four-way-latest.mp4]
-Caption: iced, GPUI, Rune and YouTube in Chromium doing the same scroll, search, first video and second video, each stage started on the same instant. The counter is time since the click.
+[MEDIA: four-way-v2.mp4]
+Caption: All four apps doing the same clicks on live YouTube in one filmed take. The ring marks each click, and the counter stops when that app finishes.
 
 Quick ground rules: AI agents did most of the typing. It's a barely stable personal experiment, not a product, not meant for daily use, and not affiliated with Google or YouTube. Code: [github.com/Priyansh4444/native-tube](https://github.com/Priyansh4444/native-tube)
 
@@ -57,13 +57,30 @@ Caption: One YouTube scroll traced through iced, GPUI and Rune: what each one re
 Here's what happens when you nudge the Home feed down a little, in web terms:
 
 - **iced is Redux all the way down.** The scroll becomes an action, one reducer (`update`) changes the state, and `view()` rebuilds the description of the whole window from that state, like re-rendering from the root. iced then works out what changed. Our custom scroller skips that loop for small scrolls and slides the existing cards, like a CSS transform.
-- **GPUI is closer to observable stores (think MobX) where you announce changes yourself.** You call `notify()` on the model that changed, and only the views watching it re-render. Our page view owned every card's position, so every scroll tick notified it and reran View and Layout for the whole feed. That's our design, not a GPUI limit.
-- **Rune is Solid.** The scroll offset is a signal wired straight to the feed's transform. A small scroll never touches View or Layout. Only crossing into a new row of cards rebuilds anything.
+- **GPUI is closer to observable stores (think MobX) where you announce changes yourself.** You call `notify()` on the model that changed, and only the views watching it re-render. Our page view owned every card's position, so every scroll tick notified it and reran View and Layout for every mounted card. That's mostly our design.
+- **Rune is Solid.** The scroll offset is a signal wired straight to the feed's transform. A small scroll never touches View or Layout. Only crossing into the next half screen of cards rebuilds anything.
 
 [MEDIA: scroll-budget.png]
 Caption: Each app's slowest frames against the 6.1 ms a 165 Hz screen allows. The thin bar is one traced frame cycle: who is waiting, the desktop or the app.
 
 Here's the surprise. On the version of Rune I first built against, it drew only ~{{before.refreshes_hit_pct.rune|0}}% of this screen's refreshes. I traced it: the desktop was ready for Rune's next frame in ~{{pacing.before.desktop_ms.rune|0}} ms, and then Rune waited ~{{pacing.before.wait_ms.rune|0}} ms more, landing on a steady 60 Hz rhythm. Then I updated Rune to its latest commit, which reworked how it schedules frames on Linux. Now it waits ~{{pacing.wait_ms.rune|0}} ms and draws ~{{real.refreshes_hit_pct.rune|0}}% of refreshes. Young frameworks move fast. Check the date on any benchmark, including this one.
+
+## So where does the CPU actually go?
+
+[MEDIA: scroll-profile.png]
+Caption: CPU per drawn frame while scrolling, split by what was running, sampled with perf on the private 60 Hz test screen. The grey bar is my shared thumbnail code, not a framework.
+
+The funniest part of this chart is the grey bar. It's not a framework. It's me.
+
+My shared thumbnail code eats ~{{profile.thumbs_pct.min|0}}–{{profile.thumbs_pct.max|0}}% of scroll CPU in all three apps. It downloads YouTube's 480x360 thumbnail, crops it to 16:9 and resizes it to 384 px wide on the CPU with a generic resizer, and the resize is most of that time. On real thumbnails that took ~{{thumbs.current_ms|1}} ms each, against ~{{thumbs.fast_ms|1}} ms with a SIMD resizer or by letting the GPU scale it while drawing. I'm making the CPU do work a GPU does for free. It doesn't change the ranking, but it's the cheapest win in the whole project.
+
+Past my mess, the frameworks split the way their rendering models predict:
+
+- **iced does the least toolkit work.** Its time goes to GPU submission, glyph-cache lookups and re-preparing text for the GPU every frame, even when the text only moved.
+- **Rune moves one transform, like a CSS translate, so most frames are nearly free.** The cost comes in bursts: every half screen, `RuntimeCore::build` rebuilds about three screens of cards. Smaller bands or reusing keyed cards would spread it out.
+- **GPUI re-renders the mounted cards every scroll tick.** It redoes style, Taffy layout and re-inserts every element's hitbox (`BoundsTree::insert` is the hottest function). GPUI only reuses a cached view whose bounds didn't change, and scrolled content moves every frame. That's partly my design and partly that GPUI has no retained transform for a moving subtree.
+
+HarfRust text shaping also shows up in iced and GPUI. Their text library caches only six shaping plans, and a feed with several weights and scripts probably thrashes it. That one is still a hypothesis.
 
 ## The player was the bigger win
 
@@ -98,8 +115,12 @@ Next time I'd ask an agent to build the one screen I care about in two toolkits 
 
 That's the part I love about this era. A dumb idea like "rebuild YouTube three times" fits into a few weeks of evenings now. Agents make the dream project possible, and you learn from everything they get wrong.
 
-I could be wrong about some of this. A lot of the code, the measurements and even the analysis went through agents. If you spot a mistake, please tell me.
+I'd still open the apps and try typing in the search box. If you want to check any of this, or point an agent at the data, it's all in the repo:
 
-Want the details? Point your agent at the implementation notes and the numbers file in the repo: [NativeTube on GitHub](https://github.com/Priyansh4444/native-tube)
+- [Every number and how it's computed](https://github.com/Priyansh4444/native-tube/blob/main/docs/media/article-numbers.md)
+- [Raw receipts for every run](https://github.com/Priyansh4444/native-tube/tree/main/docs/media)
+- [Implementation notes for framework authors](https://github.com/Priyansh4444/native-tube/blob/main/docs/blog/native-tube-implementation-notes.md)
+- [What the agents got wrong](https://github.com/Priyansh4444/native-tube/blob/main/docs/blog/what-the-agents-got-wrong.md)
+- [The rigs to rerun it all](https://github.com/Priyansh4444/native-tube/tree/main/tools/iso-test)
 
-Which one would you build with?
+I'm not a senior engineer, and I could be wrong about some of this. A lot of the code, the measurements and even the analysis went through agents. If you spot a mistake, please tell me.
