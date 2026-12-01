@@ -5,7 +5,7 @@ to compare them: **iced**, **GPUI** and **Rune**.
 
 - [Framework comparison](docs/blog/x-article.md)
 - [Matched benchmark results](docs/media/fair.md) for the Intel GPU laptop on AC and battery
-  and a CPU-rendered Fly VM
+- [Verify the article benchmarks](docs/media/verify-benchmarks.md) and regenerate the live YouTube cost card
 - [Review findings](docs/review/) and [known benchmark limitations](docs/media/fair.md)
 
 ## Release downloads
@@ -46,8 +46,6 @@ Hawk uses Rust 1.99.0, which the gate installs through rustup if needed. Subsequ
 runs reuse the cached copy. For an offline run without the Hawk cache, use
 `NT_SKIP_HAWK=1 ./check.sh` to run rustfmt and Clippy.
 
-## How it talks to YouTube
+## How it talks to YouTube & Disclaimer
 
-NativeTube is an independent, signed-out client. It uses YouTube's private web API for catalog
-data and streams video with libmpv. Requests are rate-limited and back off when YouTube pushes
-back. The app stores settings and library state locally.
+NativeTube is a **personal, non-commercial learning and UI-benchmarking experiment** built solely to compare Rust GUI frameworks (`iced`, `GPUI`, and `Rune`). It is **not affiliated with, endorsed by, or sponsored by Google LLC or YouTube**, is not intended as a consumer product or YouTube replacement, and does not redistribute any YouTube content. It accesses publicly available, signed-out pages with polite rate limiting and local caching for benchmarking and study. If any rights holder or Google/YouTube has any concern with this experiment, please open an issue or reach out and the repository will be adjusted or taken down promptly.

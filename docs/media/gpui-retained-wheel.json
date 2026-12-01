@@ -1,0 +1,236 @@
+{
+  "condition": {
+    "power": "battery, power-saver",
+    "power_profile": "power-saver",
+    "gpu": "Intel iGPU",
+    "output": "private 1280x800 Sway output at 60 Hz",
+    "input": "15 down then 12 up scripted wheel notches at 100 ms intervals",
+    "feed": "same frozen Home fixture",
+    "prewarm": "off",
+    "tracing": "off",
+    "trials_per_build": 4,
+    "counter_scope": "application user-space perf stat, wheel phase",
+    "one_minute_host_load_start_end": [
+      6.07,
+      4.17
+    ],
+    "binary_sha256": {
+      "gpui-before": "7147cdd45cbbbe9614095bb36864a060dcf7a3e1bd7983fb5969d17b98f589f6",
+      "gpui-after": "61c483b64a551656b2990354ca76acbd401d5fda4eef11b6164e695a2d571f7d",
+      "iced": "64973989d42b0e3720a631ba6dd1531c324ded30cd660c54bb4e777bc7062a08",
+      "rune": "68938f7fd16954bcc3ef68bb5911befc8f9898af4e523e3e5794227a7f12a0c8"
+    }
+  },
+  "medians": {
+    "gpui-before": {
+      "cores": 0.397434865939182,
+      "draws_per_second": 58.04076152164279,
+      "p95_draw_interval_ms": 18.22431950000003,
+      "cycles": 1319512349.0,
+      "instructions": 2763686886.5,
+      "instructions_per_draw": 17603101.187898092
+    },
+    "gpui-after": {
+      "cores": 0.349318113330812,
+      "draws_per_second": 58.39066897171361,
+      "p95_draw_interval_ms": 17.949399499999963,
+      "cycles": 1217432744.0,
+      "instructions": 2652671111.0,
+      "instructions_per_draw": 16800990.158227846
+    },
+    "iced": {
+      "cores": 0.2513600755773,
+      "draws_per_second": 58.03378893581658,
+      "p95_draw_interval_ms": 17.524355500000198,
+      "cycles": 698488290.5,
+      "instructions": 1369394047.5,
+      "instructions_per_draw": 8737832.222929936
+    },
+    "rune": {
+      "cores": 0.2532771883898126,
+      "draws_per_second": 59.159461585838386,
+      "p95_draw_interval_ms": 19.458771999999904,
+      "cycles": 715171812.5,
+      "instructions": 1332029116.5,
+      "instructions_per_draw": 8316049.084375
+    }
+  },
+  "trials": [
+    {
+      "label": "gpui-before",
+      "trial": 1,
+      "cores": 0.4102948961261789,
+      "draws_per_second": 58.03270152415324,
+      "p95_draw_interval_ms": 19.401815000000155,
+      "cycles": 1349430153,
+      "instructions": 2767573723,
+      "instructions_per_draw": 17627858.108280256,
+      "draws": 157
+    },
+    {
+      "label": "gpui-after",
+      "trial": 1,
+      "cores": 0.34382615689298035,
+      "draws_per_second": 58.41347611730204,
+      "p95_draw_interval_ms": 17.857926999999663,
+      "cycles": 1216514024,
+      "instructions": 2656383997,
+      "instructions_per_draw": 16812556.943037976,
+      "draws": 158
+    },
+    {
+      "label": "iced",
+      "trial": 1,
+      "cores": 0.22548055414652496,
+      "draws_per_second": 58.033519673777725,
+      "p95_draw_interval_ms": 17.51332300000019,
+      "cycles": 651342559,
+      "instructions": 1370604185,
+      "instructions_per_draw": 8729962.961783439,
+      "draws": 157
+    },
+    {
+      "label": "rune",
+      "trial": 1,
+      "cores": 0.22549654826038343,
+      "draws_per_second": 59.51630208183891,
+      "p95_draw_interval_ms": 19.28910699999964,
+      "cycles": 658240204,
+      "instructions": 1335875117,
+      "instructions_per_draw": 8297360.975155279,
+      "draws": 161
+    },
+    {
+      "label": "gpui-after",
+      "trial": 2,
+      "cores": 0.3548100697686436,
+      "draws_per_second": 58.39582398275592,
+      "p95_draw_interval_ms": 18.02514300000002,
+      "cycles": 1218351464,
+      "instructions": 2652728893,
+      "instructions_per_draw": 16789423.37341772,
+      "draws": 158
+    },
+    {
+      "label": "iced",
+      "trial": 2,
+      "cores": 0.2625415781874278,
+      "draws_per_second": 58.05496869778331,
+      "p95_draw_interval_ms": 17.58655000000031,
+      "cycles": 701804944,
+      "instructions": 1373075133,
+      "instructions_per_draw": 8745701.484076433,
+      "draws": 157
+    },
+    {
+      "label": "rune",
+      "trial": 2,
+      "cores": 0.27353055730763587,
+      "draws_per_second": 59.14174212056991,
+      "p95_draw_interval_ms": 19.736561000000208,
+      "cycles": 751153060,
+      "instructions": 1332513991,
+      "instructions_per_draw": 8328212.44375,
+      "draws": 160
+    },
+    {
+      "label": "gpui-before",
+      "trial": 2,
+      "cores": 0.3955529978614026,
+      "draws_per_second": 57.6694090339989,
+      "p95_draw_interval_ms": 18.133707000000054,
+      "cycles": 1332879155,
+      "instructions": 2759001456,
+      "instructions_per_draw": 17685906.769230768,
+      "draws": 156
+    },
+    {
+      "label": "iced",
+      "trial": 3,
+      "cores": 0.2550541411243328,
+      "draws_per_second": 58.03405819785544,
+      "p95_draw_interval_ms": 17.535388000000207,
+      "cycles": 700802721,
+      "instructions": 1368183910,
+      "instructions_per_draw": 8714547.197452229,
+      "draws": 157
+    },
+    {
+      "label": "rune",
+      "trial": 3,
+      "cores": 0.24401315128991477,
+      "draws_per_second": 59.15470334300963,
+      "p95_draw_interval_ms": 19.547513000000016,
+      "cycles": 692876755,
+      "instructions": 1331544242,
+      "instructions_per_draw": 8322151.5125,
+      "draws": 160
+    },
+    {
+      "label": "gpui-before",
+      "trial": 3,
+      "cores": 0.3993167340169614,
+      "draws_per_second": 58.048821519132346,
+      "p95_draw_interval_ms": 17.971915000000394,
+      "cycles": 1306145543,
+      "instructions": 2759800050,
+      "instructions_per_draw": 17578344.267515924,
+      "draws": 157
+    },
+    {
+      "label": "gpui-after",
+      "trial": 3,
+      "cores": 0.42527300208071217,
+      "draws_per_second": 58.05900984927984,
+      "p95_draw_interval_ms": 18.353748000000003,
+      "cycles": 1294009532,
+      "instructions": 2647373543,
+      "instructions_per_draw": 16862251.86624204,
+      "draws": 157
+    },
+    {
+      "label": "rune",
+      "trial": 4,
+      "cores": 0.26254122548971043,
+      "draws_per_second": 59.16421982866714,
+      "p95_draw_interval_ms": 19.370030999999788,
+      "cycles": 737466870,
+      "instructions": 1329591465,
+      "instructions_per_draw": 8309946.65625,
+      "draws": 160
+    },
+    {
+      "label": "gpui-before",
+      "trial": 4,
+      "cores": 0.38460669967267674,
+      "draws_per_second": 58.43063321950281,
+      "p95_draw_interval_ms": 18.314932000000006,
+      "cycles": 1305221189,
+      "instructions": 2773724256,
+      "instructions_per_draw": 17555216.810126584,
+      "draws": 158
+    },
+    {
+      "label": "gpui-after",
+      "trial": 4,
+      "cores": 0.3436615695153437,
+      "draws_per_second": 58.3855139606713,
+      "p95_draw_interval_ms": 17.873655999999905,
+      "cycles": 1205930525,
+      "instructions": 2652613329,
+      "instructions_per_draw": 16788691.955696203,
+      "draws": 158
+    },
+    {
+      "label": "iced",
+      "trial": 4,
+      "cores": 0.24766601003026723,
+      "draws_per_second": 57.665518753315936,
+      "p95_draw_interval_ms": 17.448069999999927,
+      "cycles": 696173860,
+      "instructions": 1366443014,
+      "instructions_per_draw": 8759250.08974359,
+      "draws": 156
+    }
+  ]
+}

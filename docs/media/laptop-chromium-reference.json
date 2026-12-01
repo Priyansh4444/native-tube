@@ -1,0 +1,97 @@
+{
+  "client": "Chromium 158",
+  "n": 5,
+  "sources": {
+    "startup_and_playback": ".cache/iso-test/out/web-laptop-9kUGoV50/launch.json",
+    "wheel": ".cache/iso-test/out/web-wheel-CoMIKmbr",
+    "instructions_and_presented_frames": ".cache/iso-test/out/web-instructions-IEDIQLaW"
+  },
+  "metrics": {
+    "window_ms": {
+      "detail": "Fresh browser",
+      "samples": [
+        645.40673828125,
+        688.35595703125,
+        623.640869140625,
+        711.132080078125,
+        625.4111328125
+      ]
+    },
+    "home_ms": {
+      "detail": "Signed-out empty Home",
+      "samples": [
+        1665.137939453125,
+        1746.564453125,
+        1599.945068359375,
+        1836.366455078125,
+        1625.49609375
+      ]
+    },
+    "open_ms": {
+      "detail": "Live stream \u00b7 frame callback",
+      "samples": [
+        373,
+        509.89990234375,
+        527.5,
+        406.199951171875,
+        388.199951171875
+      ]
+    },
+    "home_idle_pss_mib": {
+      "detail": "Signed-out empty Home",
+      "samples": [
+        738.236328125,
+        738.140625,
+        735.845703125,
+        732.0517578125,
+        736.5263671875
+      ]
+    },
+    "peak_pss_mib": {
+      "detail": "Live playback peak",
+      "samples": [
+        1020.3203125,
+        1005.5732421875,
+        1025.806640625,
+        999.046875,
+        1018.6318359375
+      ]
+    },
+    "wheel_fps": {
+      "detail": "Presented frames",
+      "summary": [
+        59.3,
+        58.4,
+        59.8
+      ]
+    },
+    "wheel_p95_ms": {
+      "detail": "Presented frames",
+      "summary": [
+        17.1,
+        17.1,
+        17.2
+      ]
+    },
+    "wheel_cores": {
+      "detail": "Live search results",
+      "samples": [
+        0.7470011898346491,
+        0.8134675214775108,
+        0.655342172634725,
+        0.5910395109771238,
+        0.6418518808839506
+      ]
+    },
+    "wheel_instructions_per_frame": {
+      "detail": "Per presented frame \u00b7 traced",
+      "samples": [
+        14535790.717514124,
+        15826153.474576272,
+        14489506.421348315,
+        13404104.241573034,
+        15186423.17977528
+      ]
+    }
+  }
+}

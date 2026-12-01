@@ -1,0 +1,266 @@
+{
+  "method": "Same iced release binary with background font setup enabled or bypassed. Twelve adjacent pairs with alternating order, fresh app profiles, saved Home fixture, Intel integrated GPU, private Sway at 60 Hz. Window map uses the Sway window event and a host monotonic launch timestamp. First frame and Home use in-app marks. First pair retained.",
+  "binary_sha256": "40443a606a0b759da3c182f5b1e334c846f7d4cf2a8c8158938d58aea95ffd40",
+  "host_before": {
+    "timestamp": "2026-11-28T00:56:04.241163-08:00",
+    "load": "4.62 4.13 4.23 3/2323 2860292",
+    "pressure": "some avg10=0.41 avg60=0.25 avg300=0.13 total=1559148718\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "ac_online": "1",
+    "cpu_governor": "powersave",
+    "epp": "balance_performance",
+    "power_profile": "balanced"
+  },
+  "host_after": {
+    "timestamp": "2026-11-28T00:56:17.486292-08:00",
+    "load": "4.82 4.19 4.25 2/2301 2861243",
+    "pressure": "some avg10=0.38 avg60=0.26 avg300=0.14 total=1559271722\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "ac_online": "1",
+    "cpu_governor": "powersave",
+    "epp": "balance_performance",
+    "power_profile": "balanced"
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "mode": "background",
+      "window_ms": 264.472665,
+      "fonts_ready": 62.0,
+      "first_frame": 234.7,
+      "home_loaded": 249.4
+    },
+    {
+      "pair": 1,
+      "mode": "first-use",
+      "window_ms": 143.435433,
+      "first_frame": 136.8,
+      "home_loaded": 147.4
+    },
+    {
+      "pair": 2,
+      "mode": "first-use",
+      "window_ms": 168.846137,
+      "first_frame": 162.5,
+      "home_loaded": 173.7
+    },
+    {
+      "pair": 2,
+      "mode": "background",
+      "window_ms": 142.078529,
+      "fonts_ready": 46.4,
+      "first_frame": 135.8,
+      "home_loaded": 144.5
+    },
+    {
+      "pair": 3,
+      "mode": "background",
+      "window_ms": 159.6747,
+      "fonts_ready": 33.2,
+      "first_frame": 161.9,
+      "home_loaded": 173.2
+    },
+    {
+      "pair": 3,
+      "mode": "first-use",
+      "window_ms": 169.967965,
+      "first_frame": 162.5,
+      "home_loaded": 172.3
+    },
+    {
+      "pair": 4,
+      "mode": "first-use",
+      "window_ms": 157.746025,
+      "first_frame": 150.4,
+      "home_loaded": 166.5
+    },
+    {
+      "pair": 4,
+      "mode": "background",
+      "window_ms": 171.900076,
+      "fonts_ready": 36.4,
+      "first_frame": 165.7,
+      "home_loaded": 182.8
+    },
+    {
+      "pair": 5,
+      "mode": "background",
+      "window_ms": 144.588837,
+      "fonts_ready": 47.2,
+      "first_frame": 138.2,
+      "home_loaded": 148.0
+    },
+    {
+      "pair": 5,
+      "mode": "first-use",
+      "window_ms": 176.872272,
+      "first_frame": 169.7,
+      "home_loaded": 180.2
+    },
+    {
+      "pair": 6,
+      "mode": "first-use",
+      "window_ms": 172.621844,
+      "first_frame": 166.1,
+      "home_loaded": 175.2
+    },
+    {
+      "pair": 6,
+      "mode": "background",
+      "window_ms": 131.811874,
+      "fonts_ready": 46.7,
+      "first_frame": 125.4,
+      "home_loaded": 138.5
+    },
+    {
+      "pair": 7,
+      "mode": "background",
+      "window_ms": 167.898243,
+      "fonts_ready": 41.9,
+      "first_frame": 161.4,
+      "home_loaded": 171.9
+    },
+    {
+      "pair": 7,
+      "mode": "first-use",
+      "window_ms": 172.796036,
+      "first_frame": 166.5,
+      "home_loaded": 182.7
+    },
+    {
+      "pair": 8,
+      "mode": "first-use",
+      "window_ms": 189.481044,
+      "first_frame": 183.2,
+      "home_loaded": 194.0
+    },
+    {
+      "pair": 8,
+      "mode": "background",
+      "window_ms": 166.817024,
+      "fonts_ready": 35.9,
+      "first_frame": 160.2,
+      "home_loaded": 170.9
+    },
+    {
+      "pair": 9,
+      "mode": "background",
+      "window_ms": 189.033696,
+      "fonts_ready": 36.6,
+      "first_frame": 182.7,
+      "home_loaded": 192.3
+    },
+    {
+      "pair": 9,
+      "mode": "first-use",
+      "window_ms": 143.364798,
+      "first_frame": 137.1,
+      "home_loaded": 146.7
+    },
+    {
+      "pair": 10,
+      "mode": "first-use",
+      "window_ms": 148.328665,
+      "first_frame": 142.2,
+      "home_loaded": 150.7
+    },
+    {
+      "pair": 10,
+      "mode": "background",
+      "window_ms": 185.382642,
+      "fonts_ready": 43.3,
+      "first_frame": 183.9,
+      "home_loaded": 189.7
+    },
+    {
+      "pair": 11,
+      "mode": "background",
+      "window_ms": 140.838793,
+      "fonts_ready": 38.1,
+      "first_frame": 133.9,
+      "home_loaded": 143.4
+    },
+    {
+      "pair": 11,
+      "mode": "first-use",
+      "window_ms": 190.75684,
+      "first_frame": 178.5,
+      "home_loaded": 195.4
+    },
+    {
+      "pair": 12,
+      "mode": "first-use",
+      "window_ms": 183.196878,
+      "first_frame": 176.2,
+      "home_loaded": 185.5
+    },
+    {
+      "pair": 12,
+      "mode": "background",
+      "window_ms": 159.024709,
+      "fonts_ready": 25.9,
+      "first_frame": 150.6,
+      "home_loaded": 176.3
+    }
+  ],
+  "summary": {
+    "window_ms": {
+      "background_median_ms": 163.245862,
+      "first_use_median_ms": 171.2949045,
+      "paired_ms_saved_median": 16.478642499999992,
+      "background_faster_pairs": 8,
+      "paired_ms_saved": [
+        -121.03723200000002,
+        26.767607999999996,
+        10.293264999999991,
+        -14.15405100000001,
+        32.283435,
+        40.80997000000002,
+        4.897792999999979,
+        22.664019999999994,
+        -45.668897999999984,
+        -37.053977,
+        49.918047,
+        24.172168999999997
+      ]
+    },
+    "first_frame": {
+      "background_median_ms": 160.8,
+      "first_use_median_ms": 164.3,
+      "paired_ms_saved_median": 14.049999999999997,
+      "background_faster_pairs": 8,
+      "paired_ms_saved": [
+        -97.89999999999998,
+        26.69999999999999,
+        0.5999999999999943,
+        -15.299999999999983,
+        31.5,
+        40.69999999999999,
+        5.099999999999994,
+        23.0,
+        -45.599999999999994,
+        -41.70000000000002,
+        44.599999999999994,
+        25.599999999999994
+      ]
+    },
+    "home_loaded": {
+      "background_median_ms": 172.55,
+      "first_use_median_ms": 174.45,
+      "paired_ms_saved_median": 9.999999999999986,
+      "background_faster_pairs": 7,
+      "paired_ms_saved": [
+        -102.0,
+        29.19999999999999,
+        -0.8999999999999773,
+        -16.30000000000001,
+        32.19999999999999,
+        36.69999999999999,
+        10.799999999999983,
+        23.099999999999994,
+        -45.60000000000002,
+        -39.0,
+        52.0,
+        9.199999999999989
+      ]
+    }
+  }
+}

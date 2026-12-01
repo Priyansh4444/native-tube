@@ -6,6 +6,28 @@ There are 108 recorded attempts per machine. The Fly suite completed all 108. Th
 completed 106, with two GPUI first-frame timeouts at `NT_PREWARM=off`. The same three binary
 hashes were used on both machines.
 
+## First play, second play and preparation
+
+The live four-client video measures **first play from search** and **second play
+from search**. The first starts at the click on the first upload after results
+are visible. The second starts at the click on a different upload after the
+user has played the first one and returned to search. Both finish on the first
+recognizable picture of the selected upload. App launch, search and the return
+to results occur outside those two timers.
+
+**Player prewarm** (NT_PREWARM=off|player|full) controls early initialization
+of libmpv and its video surface. **Hover prefetch** has a separate switch
+(NT_HOVER_PREFETCH=0). After a deliberate hover, NativeTube can fetch one
+candidate's player metadata early. The foreground player chooses the requested
+quality and audio from that response and starts loading media on selection.
+This resembles Chromium’s
+[hover-triggered navigation preparation](https://chromium.googlesource.com/chromium/src/+/b00b2ac5354a3ef83420fd0fe392040071a7a738/content/browser/preloading/preloading_decider.cc#310).
+YouTube’s browser-side prefetch state was unobserved in the live comparison.
+
+The fixture benchmarks below still cover window startup, Home readiness, idle
+and peak PSS, scroll smoothness and CPU, plus local playback and switching.
+Compare the live results within their own workload and prewarm settings.
+
 ## Follow-up on this laptop, on battery
 
 A second isolated run used the same Intel GPU, 60 Hz private Sway output, binaries, and fixtures.

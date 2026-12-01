@@ -1,0 +1,907 @@
+{
+  "summary": {
+    "iced": {
+      "window_ms": {
+        "n": 10,
+        "median": 86.0697939988313,
+        "mean": 91.55499929966027,
+        "min": 82.15317400026834,
+        "max": 109.58571799892525
+      },
+      "home_ms": {
+        "n": 10,
+        "median": 143.25358850007274,
+        "mean": 148.37683769995635,
+        "min": 127.86895400087312,
+        "max": 184.6369479994907
+      },
+      "open_ms": {
+        "n": 10,
+        "median": 96.04999999999973,
+        "mean": 100.14000000000006,
+        "min": 84.30000000000018,
+        "max": 138.19999999999982
+      },
+      "switch_ms": {
+        "n": 10,
+        "median": 60.80000000000018,
+        "mean": 57.82999999999993,
+        "min": 37.30000000000109,
+        "max": 73.19999999999891
+      },
+      "home_idle_pss_mib": {
+        "n": 10,
+        "median": 132.3828125,
+        "mean": 132.28544921875,
+        "min": 130.3408203125,
+        "max": 133.259765625
+      },
+      "peak_pss_mib": {
+        "n": 10,
+        "median": 276.083984375,
+        "mean": 276.74130859375,
+        "min": 273.376953125,
+        "max": 279.669921875
+      },
+      "wheel_cores": {
+        "n": 10,
+        "median": 0.21634258424540065,
+        "mean": 0.21488437811604907,
+        "min": 0.19231565185708074,
+        "max": 0.23302847417721828
+      },
+      "wheel_fps": {
+        "n": 10,
+        "median": 59.54372230474958,
+        "mean": 59.36137803816517,
+        "min": 58.43437114118992,
+        "max": 60.27582962916944
+      },
+      "wheel_frame_ms_p95": {
+        "n": 10,
+        "median": 17.403424000000058,
+        "mean": 17.38913919999994,
+        "min": 17.165832999999964,
+        "max": 17.646290000000064
+      },
+      "wheel_cycles": {
+        "n": 10,
+        "median": 720594416.0,
+        "mean": 712284111.5,
+        "min": 649878384,
+        "max": 775588513
+      },
+      "wheel_instructions": {
+        "n": 10,
+        "median": 1375152950.5,
+        "mean": 1374888290.9,
+        "min": 1367058718,
+        "max": 1381400573
+      },
+      "wheel_instructions_per_frame": {
+        "n": 10,
+        "median": 8556267.360248446,
+        "mean": 8566696.68761355,
+        "min": 8474850.141104294,
+        "max": 8652270.367088608
+      },
+      "play_cycles": {
+        "n": 10,
+        "median": 449830335.5,
+        "mean": 448621053.6,
+        "min": 407251555,
+        "max": 485677105
+      },
+      "play_instructions": {
+        "n": 10,
+        "median": 212584873.0,
+        "mean": 212629176,
+        "min": 212259394,
+        "max": 213162844
+      }
+    },
+    "gpui": {
+      "window_ms": {
+        "n": 10,
+        "median": 172.77206250128074,
+        "mean": 173.18573460015614,
+        "min": 140.4201200002717,
+        "max": 224.03370599931804
+      },
+      "home_ms": {
+        "n": 10,
+        "median": 290.2943449992724,
+        "mean": 297.6518027998399,
+        "min": 263.18378900109144,
+        "max": 353.6503869994907
+      },
+      "open_ms": {
+        "n": 10,
+        "median": 94.65000000000009,
+        "mean": 100.17000000000016,
+        "min": 88.19999999999982,
+        "max": 128.10000000000036
+      },
+      "switch_ms": {
+        "n": 10,
+        "median": 48.50000000000091,
+        "mean": 53.72000000000007,
+        "min": 38.100000000000364,
+        "max": 82.29999999999927
+      },
+      "home_idle_pss_mib": {
+        "n": 10,
+        "median": 226.3525390625,
+        "mean": 226.44765625,
+        "min": 225.1767578125,
+        "max": 227.826171875
+      },
+      "peak_pss_mib": {
+        "n": 10,
+        "median": 320.62841796875,
+        "mean": 320.82431640625,
+        "min": 319.2412109375,
+        "max": 322.8037109375
+      },
+      "wheel_cores": {
+        "n": 10,
+        "median": 0.38087435869415376,
+        "mean": 0.3931003470284726,
+        "min": 0.34015257775326774,
+        "max": 0.49924151974006004
+      },
+      "wheel_fps": {
+        "n": 10,
+        "median": 59.90749994054855,
+        "mean": 59.68607492662174,
+        "min": 58.799556769384836,
+        "max": 59.91512518786272
+      },
+      "wheel_frame_ms_p95": {
+        "n": 10,
+        "median": 18.297008000000005,
+        "mean": 18.45872049999997,
+        "min": 17.97621799999982,
+        "max": 19.47459000000018
+      },
+      "wheel_cycles": {
+        "n": 10,
+        "median": 1408855160.5,
+        "mean": 1418898545.8,
+        "min": 1310442334,
+        "max": 1486884372
+      },
+      "wheel_instructions": {
+        "n": 10,
+        "median": 2816003543.0,
+        "mean": 2813693199.2,
+        "min": 2797064480,
+        "max": 2823839107
+      },
+      "wheel_instructions_per_frame": {
+        "n": 10,
+        "median": 17415859.932175446,
+        "mean": 17433370.320888042,
+        "min": 17357423.185185187,
+        "max": 17591600.503144655
+      },
+      "play_cycles": {
+        "n": 10,
+        "median": 472601173.5,
+        "mean": 466907053.9,
+        "min": 393090095,
+        "max": 507854302
+      },
+      "play_instructions": {
+        "n": 10,
+        "median": 254840853.5,
+        "mean": 254412704.9,
+        "min": 252062489,
+        "max": 255720061
+      }
+    },
+    "rune": {
+      "window_ms": {
+        "n": 10,
+        "median": 108.7312159997964,
+        "mean": 106.20687599966914,
+        "min": 54.92349899941473,
+        "max": 138.20467299956363
+      },
+      "home_ms": {
+        "n": 10,
+        "median": 156.51058400029103,
+        "mean": 156.8231406005675,
+        "min": 101.42009700065483,
+        "max": 190.8782519994907
+      },
+      "open_ms": {
+        "n": 10,
+        "median": 95.80000000000018,
+        "mean": 95.6499999999999,
+        "min": 71.80000000000018,
+        "max": 119.60000000000036
+      },
+      "switch_ms": {
+        "n": 10,
+        "median": 45.850000000000364,
+        "mean": 46.690000000000325,
+        "min": 36.70000000000073,
+        "max": 68.80000000000109
+      },
+      "home_idle_pss_mib": {
+        "n": 10,
+        "median": 144.46826171875,
+        "mean": 144.37919921875,
+        "min": 142.8994140625,
+        "max": 145.69140625
+      },
+      "peak_pss_mib": {
+        "n": 10,
+        "median": 237.83447265625,
+        "mean": 238.02041015625,
+        "min": 235.5986328125,
+        "max": 240.5498046875
+      },
+      "wheel_cores": {
+        "n": 10,
+        "median": 0.21449838305685526,
+        "mean": 0.2159758127935923,
+        "min": 0.1885849786778927,
+        "max": 0.2441068606587143
+      },
+      "wheel_fps": {
+        "n": 10,
+        "median": 60.463507680650295,
+        "mean": 60.39173950217482,
+        "min": 59.906678485638004,
+        "max": 60.65685628489264
+      },
+      "wheel_frame_ms_p95": {
+        "n": 10,
+        "median": 18.894150500000208,
+        "mean": 18.82814510000013,
+        "min": 18.16338300000009,
+        "max": 19.651612000000096
+      },
+      "wheel_cycles": {
+        "n": 10,
+        "median": 679062101.0,
+        "mean": 681093988.5,
+        "min": 628437790,
+        "max": 724151043
+      },
+      "wheel_instructions": {
+        "n": 10,
+        "median": 1344290809.5,
+        "mean": 1343713146.9,
+        "min": 1340151998,
+        "max": 1347180449
+      },
+      "wheel_instructions_per_frame": {
+        "n": 10,
+        "median": 8219238.033948077,
+        "mean": 8228635.18384532,
+        "min": 8188570.713414635,
+        "max": 8280668.067901234
+      },
+      "play_cycles": {
+        "n": 10,
+        "median": 434130862.5,
+        "mean": 428727750.9,
+        "min": 400343633,
+        "max": 458256711
+      },
+      "play_instructions": {
+        "n": 10,
+        "median": 207775678.5,
+        "mean": 207795166.1,
+        "min": 207501503,
+        "max": 208134311
+      }
+    }
+  },
+  "trials": [
+    {
+      "app": "iced",
+      "round": 2,
+      "metrics": {
+        "window_ms": 109.58571799892525,
+        "home_ms": 184.6369479994907,
+        "open_ms": 138.19999999999982,
+        "switch_ms": 37.30000000000109,
+        "home_idle_pss_mib": 132.3466796875,
+        "peak_pss_mib": 275.7666015625,
+        "wheel_cores": 0.22930280595391586,
+        "wheel_fps": 59.17491766552667,
+        "wheel_frame_ms_p95": 17.451799999999906,
+        "wheel_cycles": 717119654,
+        "wheel_instructions": 1375855984,
+        "wheel_instructions_per_frame": 8599099.9,
+        "play_cycles": 480288881,
+        "play_instructions": 213162844
+      }
+    },
+    {
+      "app": "iced",
+      "round": 3,
+      "metrics": {
+        "window_ms": 83.44815499913238,
+        "home_ms": 145.68665599949068,
+        "open_ms": 84.30000000000018,
+        "switch_ms": 68.39999999999964,
+        "home_idle_pss_mib": 132.220703125,
+        "peak_pss_mib": 276.3701171875,
+        "wheel_cores": 0.2145088526551573,
+        "wheel_fps": 59.17485590487097,
+        "wheel_frame_ms_p95": 17.550995000000125,
+        "wheel_cycles": 744990845,
+        "wheel_instructions": 1376619062,
+        "wheel_instructions_per_frame": 8603869.1375,
+        "play_cycles": 412350995,
+        "play_instructions": 212481916
+      }
+    },
+    {
+      "app": "iced",
+      "round": 4,
+      "metrics": {
+        "window_ms": 106.50998000164691,
+        "home_ms": 184.29032499949068,
+        "open_ms": 98.19999999999982,
+        "switch_ms": 40.399999999999636,
+        "home_idle_pss_mib": 131.994140625,
+        "peak_pss_mib": 275.232421875,
+        "wheel_cores": 0.2256187982422552,
+        "wheel_fps": 59.54856806066082,
+        "wheel_frame_ms_p95": 17.49729099999975,
+        "wheel_cycles": 775588513,
+        "wheel_instructions": 1374380432,
+        "wheel_instructions_per_frame": 8536524.422360249,
+        "play_cycles": 407251555,
+        "play_instructions": 212570843
+      }
+    },
+    {
+      "app": "iced",
+      "round": 5,
+      "metrics": {
+        "window_ms": 82.31712700035132,
+        "home_ms": 128.9374649990541,
+        "open_ms": 84.90000000000055,
+        "switch_ms": 45.70000000000073,
+        "home_idle_pss_mib": 132.810546875,
+        "peak_pss_mib": 277.2978515625,
+        "wheel_cores": 0.21825781303680386,
+        "wheel_fps": 59.55848796428037,
+        "wheel_frame_ms_p95": 17.313860999999875,
+        "wheel_cycles": 728852515,
+        "wheel_instructions": 1370753593,
+        "wheel_instructions_per_frame": 8513997.472049689,
+        "play_cycles": 467207604,
+        "play_instructions": 212259394
+      }
+    },
+    {
+      "app": "iced",
+      "round": 6,
+      "metrics": {
+        "window_ms": 82.59901499877742,
+        "home_ms": 132.21703199905414,
+        "open_ms": 93.89999999999964,
+        "switch_ms": 58.79999999999927,
+        "home_idle_pss_mib": 132.365234375,
+        "peak_pss_mib": 279.228515625,
+        "wheel_cores": 0.21817631583564398,
+        "wheel_fps": 60.27582962916944,
+        "wheel_frame_ms_p95": 17.177621999999726,
+        "wheel_cycles": 710054047,
+        "wheel_instructions": 1381400573,
+        "wheel_instructions_per_frame": 8474850.141104294,
+        "play_cycles": 485677105,
+        "play_instructions": 212594549
+      }
+    },
+    {
+      "app": "iced",
+      "round": 7,
+      "metrics": {
+        "window_ms": 84.24072499838076,
+        "home_ms": 129.6707110008731,
+        "open_ms": 104.20000000000073,
+        "switch_ms": 62.80000000000109,
+        "home_idle_pss_mib": 132.400390625,
+        "peak_pss_mib": 275.7197265625,
+        "wheel_cores": 0.2144878782504735,
+        "wheel_fps": 59.53887654883833,
+        "wheel_frame_ms_p95": 17.355048000000206,
+        "wheel_cycles": 724069178,
+        "wheel_instructions": 1376856720,
+        "wheel_instructions_per_frame": 8551905.093167702,
+        "play_cycles": 470379459,
+        "play_instructions": 212697198
+      }
+    },
+    {
+      "app": "iced",
+      "round": 8,
+      "metrics": {
+        "window_ms": 92.9287969993311,
+        "home_ms": 156.0674890013097,
+        "open_ms": 107.19999999999982,
+        "switch_ms": 68.79999999999927,
+        "home_idle_pss_mib": 133.259765625,
+        "peak_pss_mib": 275.7978515625,
+        "wheel_cores": 0.23302847417721828,
+        "wheel_fps": 59.551721178622465,
+        "wheel_frame_ms_p95": 17.165832999999964,
+        "wheel_cycles": 730630546,
+        "wheel_instructions": 1378261370,
+        "wheel_instructions_per_frame": 8560629.627329193,
+        "play_cycles": 422469829,
+        "play_instructions": 212838670
+      }
+    },
+    {
+      "app": "iced",
+      "round": 9,
+      "metrics": {
+        "window_ms": 103.86843900050735,
+        "home_ms": 140.82052100065482,
+        "open_ms": 107.90000000000055,
+        "switch_ms": 51.80000000000109,
+        "home_idle_pss_mib": 132.6474609375,
+        "peak_pss_mib": 279.669921875,
+        "wheel_cores": 0.1923601511404485,
+        "wheel_fps": 59.55766218002348,
+        "wheel_frame_ms_p95": 17.26264799999999,
+        "wheel_cycles": 671006331,
+        "wheel_instructions": 1373246540,
+        "wheel_instructions_per_frame": 8529481.614906833,
+        "play_cycles": 440924437,
+        "play_instructions": 212490010
+      }
+    },
+    {
+      "app": "iced",
+      "round": 10,
+      "metrics": {
+        "window_ms": 87.89886299928185,
+        "home_ms": 153.5722759992724,
+        "open_ms": 92.39999999999964,
+        "switch_ms": 73.19999999999891,
+        "home_idle_pss_mib": 132.46875,
+        "peak_pss_mib": 278.953125,
+        "wheel_cores": 0.19231565185708074,
+        "wheel_fps": 58.43437114118992,
+        "wheel_frame_ms_p95": 17.47000399999976,
+        "wheel_cycles": 649878384,
+        "wheel_instructions": 1367058718,
+        "wheel_instructions_per_frame": 8652270.367088608,
+        "play_cycles": 442713060,
+        "play_instructions": 212621139
+      }
+    },
+    {
+      "app": "iced",
+      "round": 11,
+      "metrics": {
+        "window_ms": 82.15317400026834,
+        "home_ms": 127.86895400087312,
+        "open_ms": 90.19999999999982,
+        "switch_ms": 71.09999999999854,
+        "home_idle_pss_mib": 130.3408203125,
+        "peak_pss_mib": 273.376953125,
+        "wheel_cores": 0.2107870400114936,
+        "wheel_fps": 58.798490108469245,
+        "wheel_frame_ms_p95": 17.646290000000064,
+        "wheel_cycles": 670651102,
+        "wheel_instructions": 1374449917,
+        "wheel_instructions_per_frame": 8644339.100628931,
+        "play_cycles": 456947611,
+        "play_instructions": 212575197
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 2,
+      "metrics": {
+        "window_ms": 193.13901600071404,
+        "home_ms": 353.6503869994907,
+        "open_ms": 101.39999999999964,
+        "switch_ms": 71.39999999999964,
+        "home_idle_pss_mib": 227.169921875,
+        "peak_pss_mib": 322.1640625,
+        "wheel_cores": 0.44374654272677316,
+        "wheel_fps": 59.90578326811438,
+        "wheel_frame_ms_p95": 18.676830999999616,
+        "wheel_cycles": 1445369994,
+        "wheel_instructions": 2811902556,
+        "wheel_instructions_per_frame": 17357423.185185187,
+        "play_cycles": 498367580,
+        "play_instructions": 255050412
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 3,
+      "metrics": {
+        "window_ms": 152.9924000005849,
+        "home_ms": 263.18378900109144,
+        "open_ms": 92.80000000000018,
+        "switch_ms": 39.79999999999927,
+        "home_idle_pss_mib": 225.6357421875,
+        "peak_pss_mib": 320.2685546875,
+        "wheel_cores": 0.34015257775326774,
+        "wheel_fps": 59.52670110682185,
+        "wheel_frame_ms_p95": 18.230522000000082,
+        "wheel_cycles": 1411084247,
+        "wheel_instructions": 2817276008,
+        "wheel_instructions_per_frame": 17498608.745341614,
+        "play_cycles": 479242702,
+        "play_instructions": 254679846
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 4,
+      "metrics": {
+        "window_ms": 177.19869500069763,
+        "home_ms": 287.4307059992724,
+        "open_ms": 88.60000000000036,
+        "switch_ms": 42.80000000000109,
+        "home_idle_pss_mib": 225.7607421875,
+        "peak_pss_mib": 319.2412109375,
+        "wheel_cores": 0.38453903541382367,
+        "wheel_fps": 59.52960067464001,
+        "wheel_frame_ms_p95": 18.208349000000013,
+        "wheel_cycles": 1399667213,
+        "wheel_instructions": 2808312303,
+        "wheel_instructions_per_frame": 17442933.55900621,
+        "play_cycles": 393090095,
+        "play_instructions": 254507906
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 5,
+      "metrics": {
+        "window_ms": 147.54992499911168,
+        "home_ms": 265.2141779994907,
+        "open_ms": 94.69999999999982,
+        "switch_ms": 82.29999999999927,
+        "home_idle_pss_mib": 226.5458984375,
+        "peak_pss_mib": 320.4658203125,
+        "wheel_cores": 0.39573570340131553,
+        "wheel_fps": 59.91512518786272,
+        "wheel_frame_ms_p95": 17.97621799999982,
+        "wheel_cycles": 1481849799,
+        "wheel_instructions": 2823839107,
+        "wheel_instructions_per_frame": 17431105.598765433,
+        "play_cycles": 507854302,
+        "play_instructions": 255055119
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 6,
+      "metrics": {
+        "window_ms": 140.4201200002717,
+        "home_ms": 290.4460159992724,
+        "open_ms": 88.19999999999982,
+        "switch_ms": 54.20000000000073,
+        "home_idle_pss_mib": 227.21484375,
+        "peak_pss_mib": 321.0498046875,
+        "wheel_cores": 0.39939477741988477,
+        "wheel_fps": 59.90921661298271,
+        "wheel_frame_ms_p95": 18.915954000000124,
+        "wheel_cycles": 1399560624,
+        "wheel_instructions": 2817904990,
+        "wheel_instructions_per_frame": 17394475.246913582,
+        "play_cycles": 452987200,
+        "play_instructions": 254897308
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 7,
+      "metrics": {
+        "window_ms": 176.6554720015847,
+        "home_ms": 282.1251300008731,
+        "open_ms": 93.70000000000073,
+        "switch_ms": 38.29999999999927,
+        "home_idle_pss_mib": 226.1591796875,
+        "peak_pss_mib": 319.6923828125,
+        "wheel_cores": 0.3772096819744839,
+        "wheel_fps": 59.90977301947685,
+        "wheel_frame_ms_p95": 18.31722499999966,
+        "wheel_cycles": 1380695688,
+        "wheel_instructions": 2814731078,
+        "wheel_instructions_per_frame": 17374883.197530866,
+        "play_cycles": 485812643,
+        "play_instructions": 252062489
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 8,
+      "metrics": {
+        "window_ms": 165.4364309997618,
+        "home_ms": 290.1426739992724,
+        "open_ms": 94.60000000000036,
+        "switch_ms": 38.100000000000364,
+        "home_idle_pss_mib": 225.77734375,
+        "peak_pss_mib": 320.791015625,
+        "wheel_cores": 0.49924151974006004,
+        "wheel_fps": 58.799556769384836,
+        "wheel_frame_ms_p95": 19.47459000000018,
+        "wheel_cycles": 1466805113,
+        "wheel_instructions": 2797064480,
+        "wheel_instructions_per_frame": 17591600.503144655,
+        "play_cycles": 503645064,
+        "play_instructions": 252283304
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 9,
+      "metrics": {
+        "window_ms": 185.5429279985401,
+        "home_ms": 303.2485389992724,
+        "open_ms": 128.10000000000036,
+        "switch_ms": 54.399999999999636,
+        "home_idle_pss_mib": 225.1767578125,
+        "peak_pss_mib": 319.6044921875,
+        "wheel_cores": 0.3624447881335778,
+        "wheel_fps": 59.91434252820367,
+        "wheel_frame_ms_p95": 18.293676999999953,
+        "wheel_cycles": 1406626074,
+        "wheel_instructions": 2822062006,
+        "wheel_instructions_per_frame": 17420135.83950617,
+        "play_cycles": 465959645,
+        "play_instructions": 255720061
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 10,
+      "metrics": {
+        "window_ms": 224.03370599931804,
+        "home_ms": 347.9815190010914,
+        "open_ms": 119.5,
+        "switch_ms": 75.30000000000109,
+        "home_idle_pss_mib": 227.2099609375,
+        "peak_pss_mib": 322.8037109375,
+        "wheel_cores": 0.355005551502855,
+        "wheel_fps": 59.53738936662462,
+        "wheel_frame_ms_p95": 18.193500000000196,
+        "wheel_cycles": 1310442334,
+        "wheel_instructions": 2803265028,
+        "wheel_instructions_per_frame": 17411584.02484472,
+        "play_cycles": 450955535,
+        "play_instructions": 255086205
+      }
+    },
+    {
+      "app": "gpui",
+      "round": 11,
+      "metrics": {
+        "window_ms": 168.88865300097677,
+        "home_ms": 293.09508999927243,
+        "open_ms": 100.10000000000036,
+        "switch_ms": 40.600000000000364,
+        "home_idle_pss_mib": 227.826171875,
+        "peak_pss_mib": 322.162109375,
+        "wheel_cores": 0.37353329221868414,
+        "wheel_fps": 59.913260732105776,
+        "wheel_frame_ms_p95": 18.300339000000054,
+        "wheel_cycles": 1486884372,
+        "wheel_instructions": 2820574436,
+        "wheel_instructions_per_frame": 17410953.308641974,
+        "play_cycles": 431155773,
+        "play_instructions": 254784399
+      }
+    },
+    {
+      "app": "rune",
+      "round": 2,
+      "metrics": {
+        "window_ms": 110.27430799913418,
+        "home_ms": 154.3501189992724,
+        "open_ms": 102.19999999999982,
+        "switch_ms": 41.0,
+        "home_idle_pss_mib": 143.3798828125,
+        "peak_pss_mib": 237.0009765625,
+        "wheel_cores": 0.23297041633303672,
+        "wheel_fps": 59.906678485638004,
+        "wheel_frame_ms_p95": 18.2317740000002,
+        "wheel_cycles": 680695723,
+        "wheel_instructions": 1340151998,
+        "wheel_instructions_per_frame": 8272543.197530864,
+        "play_cycles": 451527403,
+        "play_instructions": 207606901
+      }
+    },
+    {
+      "app": "rune",
+      "round": 3,
+      "metrics": {
+        "window_ms": 126.26245399951586,
+        "home_ms": 181.82612800130968,
+        "open_ms": 102.89999999999964,
+        "switch_ms": 68.80000000000109,
+        "home_idle_pss_mib": 144.4423828125,
+        "peak_pss_mib": 237.2314453125,
+        "wheel_cores": 0.1885849786778927,
+        "wheel_fps": 60.273238283326485,
+        "wheel_frame_ms_p95": 18.953685000000497,
+        "wheel_cycles": 628437790,
+        "wheel_instructions": 1344695445,
+        "wheel_instructions_per_frame": 8249665.306748467,
+        "play_cycles": 434878816,
+        "play_instructions": 207874966
+      }
+    },
+    {
+      "app": "rune",
+      "round": 4,
+      "metrics": {
+        "window_ms": 101.02129400002013,
+        "home_ms": 158.67104900130965,
+        "open_ms": 71.80000000000018,
+        "switch_ms": 41.80000000000109,
+        "home_idle_pss_mib": 142.8994140625,
+        "peak_pss_mib": 236.6025390625,
+        "wheel_cores": 0.20706467755757335,
+        "wheel_fps": 60.64036985614647,
+        "wheel_frame_ms_p95": 18.345714999999707,
+        "wheel_cycles": 691477208,
+        "wheel_instructions": 1343963557,
+        "wheel_instructions_per_frame": 8194899.7378048785,
+        "play_cycles": 433382909,
+        "play_instructions": 207985143
+      }
+    },
+    {
+      "app": "rune",
+      "round": 5,
+      "metrics": {
+        "window_ms": 54.92349899941473,
+        "home_ms": 141.8647910010914,
+        "open_ms": 93.60000000000036,
+        "switch_ms": 36.70000000000073,
+        "home_idle_pss_mib": 145.69140625,
+        "peak_pss_mib": 238.4375,
+        "wheel_cores": 0.21450225595092187,
+        "wheel_fps": 60.652362027502036,
+        "wheel_frame_ms_p95": 18.460657999999963,
+        "wheel_cycles": 723532357,
+        "wheel_instructions": 1347180449,
+        "wheel_instructions_per_frame": 8214514.932926829,
+        "play_cycles": 458256711,
+        "play_instructions": 207774705
+      }
+    },
+    {
+      "app": "rune",
+      "round": 6,
+      "metrics": {
+        "window_ms": 116.94009500024549,
+        "home_ms": 171.68575100130965,
+        "open_ms": 119.60000000000036,
+        "switch_ms": 45.20000000000073,
+        "home_idle_pss_mib": 145.3720703125,
+        "peak_pss_mib": 240.4677734375,
+        "wheel_cores": 0.2441068606587143,
+        "wheel_fps": 60.65685628489264,
+        "wheel_frame_ms_p95": 19.461956000000225,
+        "wheel_cycles": 724151043,
+        "wheel_instructions": 1344618062,
+        "wheel_instructions_per_frame": 8198890.62195122,
+        "play_cycles": 435763749,
+        "play_instructions": 208028140
+      }
+    },
+    {
+      "app": "rune",
+      "round": 7,
+      "metrics": {
+        "window_ms": 138.20467299956363,
+        "home_ms": 190.8782519994907,
+        "open_ms": 100.29999999999927,
+        "switch_ms": 47.19999999999891,
+        "home_idle_pss_mib": 144.494140625,
+        "peak_pss_mib": 236.826171875,
+        "wheel_cores": 0.20714062256054924,
+        "wheel_fps": 59.92282295501603,
+        "wheel_frame_ms_p95": 19.651612000000096,
+        "wheel_cycles": 661561752,
+        "wheel_instructions": 1341468227,
+        "wheel_instructions_per_frame": 8280668.067901234,
+        "play_cycles": 406350004,
+        "play_instructions": 207614834
+      }
+    },
+    {
+      "app": "rune",
+      "round": 8,
+      "metrics": {
+        "window_ms": 107.18812400045863,
+        "home_ms": 144.14115200087312,
+        "open_ms": 92.89999999999964,
+        "switch_ms": 45.100000000000364,
+        "home_idle_pss_mib": 145.0029296875,
+        "peak_pss_mib": 239.0166015625,
+        "wheel_cores": 0.21080451569619485,
+        "wheel_fps": 60.65252732311571,
+        "wheel_frame_ms_p95": 18.910940000000043,
+        "wheel_cycles": 666824879,
+        "wheel_instructions": 1346842553,
+        "wheel_instructions_per_frame": 8212454.591463415,
+        "play_cycles": 400343633,
+        "play_instructions": 207501503
+      }
+    },
+    {
+      "app": "rune",
+      "round": 9,
+      "metrics": {
+        "window_ms": 126.84518300011405,
+        "home_ms": 170.7273190010914,
+        "open_ms": 89.59999999999945,
+        "switch_ms": 46.5,
+        "home_idle_pss_mib": 143.2431640625,
+        "peak_pss_mib": 235.5986328125,
+        "wheel_cores": 0.21821546532540445,
+        "wheel_fps": 60.28664550515411,
+        "wheel_frame_ms_p95": 19.224367000000075,
+        "wheel_cycles": 677428479,
+        "wheel_instructions": 1340505665,
+        "wheel_instructions_per_frame": 8223961.134969325,
+        "play_cycles": 440009837,
+        "play_instructions": 208134311
+      }
+    },
+    {
+      "app": "rune",
+      "round": 10,
+      "metrics": {
+        "window_ms": 73.58469799874001,
+        "home_ms": 101.42009700065483,
+        "open_ms": 98.0,
+        "switch_ms": 48.0,
+        "home_idle_pss_mib": 145.5263671875,
+        "peak_pss_mib": 240.5498046875,
+        "wheel_cores": 0.21449451016278867,
+        "wheel_fps": 60.65017183913336,
+        "wheel_frame_ms_p95": 18.87736100000037,
+        "wheel_cycles": 655375462,
+        "wheel_instructions": 1342925597,
+        "wheel_instructions_per_frame": 8188570.713414635,
+        "play_cycles": 412718113,
+        "play_instructions": 207776652
+      }
+    },
+    {
+      "app": "rune",
+      "round": 11,
+      "metrics": {
+        "window_ms": 106.82443199948466,
+        "home_ms": 152.6667479992724,
+        "open_ms": 85.60000000000036,
+        "switch_ms": 46.600000000000364,
+        "home_idle_pss_mib": 143.740234375,
+        "peak_pss_mib": 238.47265625,
+        "wheel_cores": 0.22187382501284678,
+        "wheel_fps": 60.275722461823364,
+        "wheel_frame_ms_p95": 18.16338300000009,
+        "wheel_cycles": 701455192,
+        "wheel_instructions": 1344779916,
+        "wheel_instructions_per_frame": 8250183.533742331,
+        "play_cycles": 414046334,
+        "play_instructions": 207654506
+      }
+    }
+  ],
+  "source": ".cache/iso-test/out/fair-oU21vx7g"
+}

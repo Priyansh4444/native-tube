@@ -1,0 +1,175 @@
+{
+  "source": "T3 Code provider turn usage for the three initial Opus build tasks",
+  "scope": "Recorded first delivery through 2026-11-12 14:34:37 UTC. The per-framework columns count delegated frontend agents including earlier incomplete attempts. Shared delegates are separate. Excludes duplicate cumulative otherUsage, coordinator turns and later follow-ups.",
+  "dollars_per_million": {
+    "uncached_input": 4,
+    "cached_input": 0.2,
+    "cache_creation": 8,
+    "output": 20
+  },
+  "builds": {
+    "iced": {
+      "turns": [
+        {
+          "attempt": 1,
+          "seconds": 870.612,
+          "inputTokens": 7273291,
+          "cachedInputTokens": 7055495,
+          "cacheCreationTokens": 217700,
+          "outputTokens": 78410,
+          "reasoningTokens": 46050,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 2,
+          "seconds": 574.858,
+          "inputTokens": 4881418,
+          "cachedInputTokens": 4591102,
+          "cacheCreationTokens": 290282,
+          "outputTokens": 54402,
+          "reasoningTokens": 15194,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 3,
+          "seconds": 1204.809,
+          "inputTokens": 36813004,
+          "cachedInputTokens": 36701144,
+          "cacheCreationTokens": 111658,
+          "outputTokens": 56346,
+          "reasoningTokens": 26808,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 4,
+          "seconds": 319.384,
+          "inputTokens": 7461435,
+          "cachedInputTokens": 7033817,
+          "cacheCreationTokens": 427584,
+          "outputTokens": 14969,
+          "reasoningTokens": 2944,
+          "usageStatus": "complete"
+        }
+      ],
+      "execution": "delegated frontend agent"
+    },
+    "GPUI": {
+      "turns": [
+        {
+          "attempt": 1,
+          "seconds": 865.333,
+          "inputTokens": 11151067,
+          "cachedInputTokens": 10927068,
+          "cacheCreationTokens": 223865,
+          "outputTokens": 64858,
+          "reasoningTokens": 39165,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 2,
+          "seconds": 589.999,
+          "inputTokens": 10901512,
+          "cachedInputTokens": 10592104,
+          "cacheCreationTokens": 309338,
+          "outputTokens": 50473,
+          "reasoningTokens": 8545,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 3,
+          "seconds": 527.412,
+          "inputTokens": 14958857,
+          "cachedInputTokens": 14914542,
+          "cacheCreationTokens": 44227,
+          "outputTokens": 21542,
+          "reasoningTokens": 10158,
+          "usageStatus": "complete"
+        },
+        {
+          "attempt": 4,
+          "seconds": 663.936,
+          "inputTokens": 14821676,
+          "cachedInputTokens": 14777965,
+          "cacheCreationTokens": 43635,
+          "outputTokens": 17754,
+          "reasoningTokens": 8488,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 5,
+          "seconds": 874.365,
+          "inputTokens": 28574190,
+          "cachedInputTokens": 28107146,
+          "cacheCreationTokens": 466918,
+          "outputTokens": 37315,
+          "reasoningTokens": 11545,
+          "usageStatus": "complete"
+        }
+      ],
+      "execution": "delegated frontend agent"
+    },
+    "Rune": {
+      "turns": [
+        {
+          "attempt": 1,
+          "seconds": 871.91,
+          "inputTokens": 18078326,
+          "cachedInputTokens": 17801824,
+          "cacheCreationTokens": 276328,
+          "outputTokens": 50182,
+          "reasoningTokens": 30814,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 2,
+          "seconds": 636.338,
+          "inputTokens": 11794993,
+          "cachedInputTokens": 11433923,
+          "cacheCreationTokens": 361004,
+          "outputTokens": 56269,
+          "reasoningTokens": 11059,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 3,
+          "seconds": 1204.835,
+          "inputTokens": 36887548,
+          "cachedInputTokens": 36804480,
+          "cacheCreationTokens": 82896,
+          "outputTokens": 46606,
+          "reasoningTokens": 20656,
+          "usageStatus": "partial"
+        },
+        {
+          "attempt": 4,
+          "seconds": 558.867,
+          "inputTokens": 9217994,
+          "cachedInputTokens": 8740618,
+          "cacheCreationTokens": 477338,
+          "outputTokens": 19299,
+          "reasoningTokens": 3687,
+          "usageStatus": "complete"
+        }
+      ],
+      "execution": "delegated frontend agent"
+    }
+  },
+  "shared_delegated_work": {
+    "Port Chromium scroll physics to Rust": {
+      "model": "claude-opus-5-5",
+      "usageStatus": "complete",
+      "tokens": {
+        "inputTokens": 10932049,
+        "cachedInputTokens": 10702653,
+        "cacheCreationTokens": 229254,
+        "outputTokens": 109182,
+        "reasoningTokens": 41496
+      }
+    },
+    "Native Rust YouTube stream resolver": {
+      "model": "claude-opus-5-5",
+      "usageStatus": "unavailable",
+      "tokens": null
+    }
+  }
+}

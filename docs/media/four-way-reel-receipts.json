@@ -1,0 +1,162 @@
+{
+  "recording_profile": "Current release binaries, separate verification takes",
+  "revised_query": "blender big buck bunny official",
+  "clients": {
+    "iced": {
+      "source": ".cache/iso-test/out/retained-verification-qKkTdPDc/01-iced/screen.mkv",
+      "wheel_notches": [
+        15,
+        -12
+      ],
+      "pointer_to_click_ms": {
+        "open": 121.1,
+        "switch": 119.1
+      },
+      "first_upload": "aqz-KE-bpKQ",
+      "first_observed_position_s": 3.0,
+      "second_upload": "YE7VzlLtp-4",
+      "second_observed_position_s": 5.0,
+      "stages": {
+        "scroll": {
+          "cores": 0.23410768268573445,
+          "seconds": 2.861930852988735
+        },
+        "search": {
+          "index": 45,
+          "milliseconds": 614.11314,
+          "frame_gap_ms": 17.045719000000076,
+          "click_ns": 84710283803520
+        },
+        "open": {
+          "index": 50,
+          "milliseconds": 724.319937,
+          "frame_gap_ms": 16.45878199999993,
+          "click_ns": 84714367156468
+        },
+        "switch": {
+          "index": 70,
+          "milliseconds": 1034.034641,
+          "frame_gap_ms": 17.069811999999956,
+          "click_ns": 84718925296510
+        }
+      }
+    },
+    "gpui": {
+      "source": ".cache/iso-test/out/retained-verification-qKkTdPDc/01-gpui/screen.mkv",
+      "wheel_notches": [
+        15,
+        -12
+      ],
+      "pointer_to_click_ms": {
+        "open": 119.3,
+        "switch": 120.3
+      },
+      "first_upload": "aqz-KE-bpKQ",
+      "first_observed_position_s": 3.0,
+      "second_upload": "YE7VzlLtp-4",
+      "second_observed_position_s": 5.0,
+      "stages": {
+        "scroll": {
+          "cores": 0.31433091866333174,
+          "seconds": 2.86322454000765
+        },
+        "search": {
+          "index": 49,
+          "milliseconds": 704.806349,
+          "frame_gap_ms": 16.7587299999999,
+          "click_ns": 84735556906043
+        },
+        "open": {
+          "index": 30,
+          "milliseconds": 380.593662,
+          "frame_gap_ms": 16.586640999999986,
+          "click_ns": 84739628844239
+        },
+        "switch": {
+          "index": 66,
+          "milliseconds": 999.980722,
+          "frame_gap_ms": 16.862626999999975,
+          "click_ns": 84744172443467
+        }
+      }
+    },
+    "rune": {
+      "source": ".cache/iso-test/out/retained-verification-qKkTdPDc/01-rune/screen.mkv",
+      "wheel_notches": [
+        15,
+        -12
+      ],
+      "pointer_to_click_ms": {
+        "open": 122.4,
+        "switch": 126.7
+      },
+      "first_upload": "aqz-KE-bpKQ",
+      "first_observed_position_s": 3.0,
+      "second_upload": "YE7VzlLtp-4",
+      "second_observed_position_s": 5.0,
+      "stages": {
+        "scroll": {
+          "cores": 0.23737732950949994,
+          "seconds": 2.864637500999379
+        },
+        "search": {
+          "index": 45,
+          "milliseconds": 627.570882,
+          "frame_gap_ms": 16.773130000000037,
+          "click_ns": 84760028271455
+        },
+        "open": {
+          "index": 29,
+          "milliseconds": 360.458912,
+          "frame_gap_ms": 16.631185000000016,
+          "click_ns": 84764101635442
+        },
+        "switch": {
+          "index": 73,
+          "milliseconds": 1092.299928,
+          "frame_gap_ms": 16.972721999999976,
+          "click_ns": 84768695959514
+        }
+      }
+    },
+    "chromium": {
+      "source": ".cache/iso-test/out/retained-verification-qKkTdPDc/01-chromium/screen.mkv",
+      "wheel_notches": [
+        15,
+        -12
+      ],
+      "pointer_to_click_ms": {
+        "open": 120.4,
+        "switch": 119.0
+      },
+      "first_upload": "aqz-KE-bpKQ",
+      "first_observed_position_s": 3.505496,
+      "second_upload": "YE7VzlLtp-4",
+      "second_observed_position_s": 4.823762,
+      "stages": {
+        "scroll": {
+          "cores": 2.723043476095042,
+          "seconds": 2.86444196299999
+        },
+        "search": {
+          "index": 87,
+          "milliseconds": 1327.680874,
+          "frame_gap_ms": 16.912629999999808,
+          "click_ns": 84784814053865
+        },
+        "open": {
+          "index": 56,
+          "milliseconds": 815.71448,
+          "frame_gap_ms": 17.185969999999998,
+          "click_ns": 84788877782996
+        },
+        "switch": {
+          "index": 88,
+          "milliseconds": 1346.565092,
+          "frame_gap_ms": 16.327088000000003,
+          "click_ns": 84793556885401
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "method": "One iced run per render path, Intel Sway, local 720p H.264 clip, six-second playback window. Decoder and render mode change together. Log verbosity was raised to identify the decoder.",
+  "results": {
+    "software": {
+      "sample": ".cache/iso-test/out/fair-Xb6BwaIh/software/off/iced/round-1/sample.json",
+      "decoder": "vaapi-copy",
+      "gpu_surface_attached": false,
+      "playback": {
+        "seconds": 6.000211007999999,
+        "cores": 0.3316550030235204,
+        "video_frames": 180,
+        "ui_frames": 186
+      },
+      "decoder_output": "1280x720 nv12"
+    },
+    "wayland_egl": {
+      "sample": ".cache/iso-test/out/fair-Xb6BwaIh/latency/full/iced/round-1/sample.json",
+      "decoder": "vaapi",
+      "gpu_surface_attached": true,
+      "playback": {
+        "seconds": 6.000123711,
+        "cores": 0.06499865982513241,
+        "video_frames": 180,
+        "ui_frames": 6
+      },
+      "decoder_output": "1280x720 vaapi[nv12]"
+    }
+  }
+}

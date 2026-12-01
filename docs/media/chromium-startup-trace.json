@@ -1,0 +1,110 @@
+{
+ "method": "Chromium 158 --trace-startup, fresh signed-out profile, live YouTube Home, private headless Sway 1280x800 @ 60 Hz on the Intel render node, AC. Six rounds, round 1 held out. Times are ms from process launch on CLOCK_MONOTONIC; window_mapped is Sway's window event.",
+ "runner": "tools/iso-test/web-startup/",
+ "milestones": {
+  "browser_main": {
+   "median": 107.7,
+   "min": 94.4,
+   "max": 134.5,
+   "n": 5,
+   "samples": [
+    134.5,
+    94.4,
+    131.7,
+    107.7,
+    97.9
+   ]
+  },
+  "gpu_process_main": {
+   "median": 184.7,
+   "min": 167.8,
+   "max": 216.9,
+   "n": 5,
+   "samples": [
+    203.1,
+    175.1,
+    216.9,
+    167.8,
+    184.7
+   ]
+  },
+  "profile_created": {
+   "median": 219.0,
+   "min": 199.5,
+   "max": 246.0,
+   "n": 5,
+   "samples": [
+    238.0,
+    212.4,
+    246.0,
+    199.5,
+    219.0
+   ]
+  },
+  "navigation_start": {
+   "median": 245.8,
+   "min": 224.6,
+   "max": 282.5,
+   "n": 5,
+   "samples": [
+    282.5,
+    245.8,
+    271.3,
+    224.6,
+    244.5
+   ]
+  },
+  "first_browser_frame": {
+   "median": 384.7,
+   "min": 318.8,
+   "max": 424.4,
+   "n": 5,
+   "samples": [
+    424.4,
+    364.6,
+    389.0,
+    318.8,
+    384.7
+   ]
+  },
+  "first_contentful_paint": {
+   "median": 874.7,
+   "min": 779.8,
+   "max": 903.3,
+   "n": 5,
+   "samples": [
+    880.9,
+    804.6,
+    779.8,
+    874.7,
+    903.3
+   ]
+  },
+  "largest_contentful_paint": {
+   "median": 2643.7,
+   "min": 2545.4,
+   "max": 2735.3,
+   "n": 5,
+   "samples": [
+    2685.9,
+    2643.7,
+    2545.4,
+    2570.0,
+    2735.3
+   ]
+  },
+  "window_mapped": {
+   "median": 632.5,
+   "min": 572.8,
+   "max": 643.8,
+   "n": 5,
+   "samples": [
+    637.5,
+    572.8,
+    643.8,
+    588.1,
+    632.5
+   ]
+  }
+ }
+}

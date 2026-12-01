@@ -1,0 +1,374 @@
+{
+  "method": "Separate WAYLAND_DEBUG=client diagnostic. Relative times start at the toplevel get_xdg_surface request; do not equate to the launch-clock benchmark. Round 1 retained as a warmup receipt.",
+  "conditions": [
+    {
+      "label": "trace-wayland-intel",
+      "receipt_directory": ".cache/iso-test/out/fair-enjS7LET",
+      "samples": [
+        {
+          "app": "gpui",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 216.991,
+            "configure_received": 266.939,
+            "configure_ack": 266.976,
+            "first_buffer_attached": 274.694,
+            "first_buffer_commit": 274.699
+          },
+          "gpui_renderer_ms": 216.9
+        },
+        {
+          "app": "gpui",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 69.199,
+            "configure_received": 146.631,
+            "configure_ack": 146.732,
+            "first_buffer_attached": 165.448,
+            "first_buffer_commit": 165.454
+          },
+          "gpui_renderer_ms": 69.071
+        },
+        {
+          "app": "gpui",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 55.031,
+            "configure_received": 107.092,
+            "configure_ack": 107.126,
+            "first_buffer_attached": 114.321,
+            "first_buffer_commit": 114.326
+          },
+          "gpui_renderer_ms": 54.942
+        },
+        {
+          "app": "iced",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.034,
+            "configure_received": 0.158,
+            "configure_ack": 0.166,
+            "first_buffer_attached": 157.849,
+            "first_buffer_commit": 157.856
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.105,
+            "configure_received": 0.283,
+            "configure_ack": 0.308,
+            "first_buffer_attached": 85.293,
+            "first_buffer_commit": 85.307
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.084,
+            "configure_received": 0.279,
+            "configure_ack": 0.296,
+            "first_buffer_attached": 70.52,
+            "first_buffer_commit": 70.535
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.087,
+            "configure_received": 0.372,
+            "configure_ack": 0.391,
+            "first_buffer_attached": 325.061,
+            "first_buffer_commit": 325.072
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.09,
+            "configure_received": 0.416,
+            "configure_ack": 0.432,
+            "first_buffer_attached": 54.567,
+            "first_buffer_commit": 54.572
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.082,
+            "configure_received": 0.378,
+            "configure_ack": 0.396,
+            "first_buffer_attached": 36.413,
+            "first_buffer_commit": 36.417
+          },
+          "gpui_renderer_ms": null
+        }
+      ]
+    },
+    {
+      "label": "trace-wayland-rtx",
+      "receipt_directory": ".cache/iso-test/out/fair-sBK7qgdq",
+      "samples": [
+        {
+          "app": "gpui",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 466.684,
+            "configure_received": 608.669,
+            "configure_ack": 608.698,
+            "first_buffer_attached": 610.296,
+            "first_buffer_commit": 610.301
+          },
+          "gpui_renderer_ms": 466.595
+        },
+        {
+          "app": "gpui",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 217.045,
+            "configure_received": 248.87,
+            "configure_ack": 248.899,
+            "first_buffer_attached": 250.538,
+            "first_buffer_commit": 250.548
+          },
+          "gpui_renderer_ms": 216.955
+        },
+        {
+          "app": "gpui",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 213.31,
+            "configure_received": 241.863,
+            "configure_ack": 241.888,
+            "first_buffer_attached": 243.329,
+            "first_buffer_commit": 243.334
+          },
+          "gpui_renderer_ms": 213.156
+        },
+        {
+          "app": "iced",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.107,
+            "configure_received": 0.321,
+            "configure_ack": 0.354,
+            "first_buffer_attached": 313.008,
+            "first_buffer_commit": 313.015
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.071,
+            "configure_received": 0.321,
+            "configure_ack": 0.34,
+            "first_buffer_attached": 194.155,
+            "first_buffer_commit": 194.161
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.076,
+            "configure_received": 0.29,
+            "configure_ack": 0.309,
+            "first_buffer_attached": 182.386,
+            "first_buffer_commit": 182.392
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.111,
+            "configure_received": 0.585,
+            "configure_ack": 0.628,
+            "first_buffer_attached": 732.874,
+            "first_buffer_commit": 732.879
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.083,
+            "configure_received": 0.415,
+            "configure_ack": 0.432,
+            "first_buffer_attached": 203.928,
+            "first_buffer_commit": 203.932
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.119,
+            "configure_received": 0.419,
+            "configure_ack": 0.444,
+            "first_buffer_attached": 235.589,
+            "first_buffer_commit": 235.593
+          },
+          "gpui_renderer_ms": null
+        }
+      ]
+    },
+    {
+      "label": "trace-wayland-intel-vulkan",
+      "receipt_directory": ".cache/iso-test/out/fair-FYw8E1jm",
+      "samples": [
+        {
+          "app": "gpui",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 170.68,
+            "configure_received": 206.891,
+            "configure_ack": 206.928,
+            "first_buffer_attached": 214.086,
+            "first_buffer_commit": 214.091
+          },
+          "gpui_renderer_ms": 170.593
+        },
+        {
+          "app": "gpui",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 65.135,
+            "configure_received": 102.156,
+            "configure_ack": 102.191,
+            "first_buffer_attached": 109.093,
+            "first_buffer_commit": 109.099
+          },
+          "gpui_renderer_ms": 65.031
+        },
+        {
+          "app": "gpui",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 76.367,
+            "configure_received": 119.546,
+            "configure_ack": 119.58,
+            "first_buffer_attached": 126.768,
+            "first_buffer_commit": 126.773
+          },
+          "gpui_renderer_ms": 76.251
+        },
+        {
+          "app": "iced",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.092,
+            "configure_received": 1.082,
+            "configure_ack": 1.102,
+            "first_buffer_attached": 724.469,
+            "first_buffer_commit": 724.476
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.029,
+            "configure_received": 0.154,
+            "configure_ack": 0.162,
+            "first_buffer_attached": 49.068,
+            "first_buffer_commit": 49.073
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "iced",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.088,
+            "configure_received": 0.296,
+            "configure_ack": 0.314,
+            "first_buffer_attached": 70.581,
+            "first_buffer_commit": 70.587
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 1,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.073,
+            "configure_received": 0.297,
+            "configure_ack": 0.313,
+            "first_buffer_attached": 303.857,
+            "first_buffer_commit": 303.861
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 2,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.076,
+            "configure_received": 0.403,
+            "configure_ack": 0.42,
+            "first_buffer_attached": 54.39,
+            "first_buffer_commit": 54.394
+          },
+          "gpui_renderer_ms": null
+        },
+        {
+          "app": "rune",
+          "round": 3,
+          "relative_ms": {
+            "create_xdg_surface": 0.0,
+            "initial_empty_commit": 0.068,
+            "configure_received": 0.256,
+            "configure_ack": 0.272,
+            "first_buffer_attached": 56.758,
+            "first_buffer_commit": 56.763
+          },
+          "gpui_renderer_ms": null
+        }
+      ]
+    }
+  ]
+}

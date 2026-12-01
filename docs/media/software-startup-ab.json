@@ -1,0 +1,394 @@
+{
+  "environment": "Existing Fly benchmark image on the laptop, four CPU quota, private Sway Pixman, Mesa lavapipe, no GPU device.",
+  "measure": "Launch to Sway window event, milliseconds.",
+  "counterfactuals": {
+    "shader": "Control used fresh per-run cache paths. Stored used a separate pre-seeded Mesa cache for that toolkit.",
+    "fclist": "The stored mode returned a saved fc-list result from the same container. Rune still processed the font paths."
+  },
+  "trials": [
+    {
+      "app": "rune-fclist-control",
+      "pair": 1,
+      "window_ms": 885.272364,
+      "home_loaded": 879.0
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 1,
+      "window_ms": 837.586504,
+      "home_loaded": 832.5
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 1,
+      "window_ms": 325.634025,
+      "home_loaded": 346.9
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 1,
+      "window_ms": 159.110705,
+      "home_loaded": 180.9
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 1,
+      "window_ms": 541.336889,
+      "home_loaded": 623.3
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 1,
+      "window_ms": 239.024134,
+      "home_loaded": 312.4
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 1,
+      "window_ms": 932.382771,
+      "home_loaded": 925.7
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 1,
+      "window_ms": 344.097619,
+      "home_loaded": 336.1
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 2,
+      "window_ms": 812.067103,
+      "home_loaded": 805.0
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 2,
+      "window_ms": 858.643168,
+      "home_loaded": 852.4
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 2,
+      "window_ms": 159.644315,
+      "home_loaded": 168.5
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 2,
+      "window_ms": 344.266084,
+      "home_loaded": 371.9
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 2,
+      "window_ms": 214.790613,
+      "home_loaded": 286.5
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 2,
+      "window_ms": 502.372198,
+      "home_loaded": 582.8
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 2,
+      "window_ms": 364.108017,
+      "home_loaded": 358.4
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 2,
+      "window_ms": 957.110573,
+      "home_loaded": 951.2
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 3,
+      "window_ms": 955.751468,
+      "home_loaded": 948.8
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 3,
+      "window_ms": 893.761522,
+      "home_loaded": 887.6
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 3,
+      "window_ms": 334.383252,
+      "home_loaded": 362.0
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 3,
+      "window_ms": 144.818404,
+      "home_loaded": 154.2
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 3,
+      "window_ms": 540.287805,
+      "home_loaded": 618.4
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 3,
+      "window_ms": 265.388149,
+      "home_loaded": 345.7
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 3,
+      "window_ms": 950.036011,
+      "home_loaded": 944.3
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 3,
+      "window_ms": 318.550662,
+      "home_loaded": 312.9
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 4,
+      "window_ms": 757.065574,
+      "home_loaded": 751.9
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 4,
+      "window_ms": 887.582117,
+      "home_loaded": 881.4
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 4,
+      "window_ms": 125.977699,
+      "home_loaded": 146.3
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 4,
+      "window_ms": 337.136537,
+      "home_loaded": 352.5
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 4,
+      "window_ms": 223.335551,
+      "home_loaded": 297.9
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 4,
+      "window_ms": 527.28639,
+      "home_loaded": 616.5
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 4,
+      "window_ms": 325.107642,
+      "home_loaded": 319.3
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 4,
+      "window_ms": 882.966192,
+      "home_loaded": 878.5
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 5,
+      "window_ms": 862.617296,
+      "home_loaded": 856.9
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 5,
+      "window_ms": 751.975104,
+      "home_loaded": 746.2
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 5,
+      "window_ms": 346.941028,
+      "home_loaded": 371.9
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 5,
+      "window_ms": 161.169323,
+      "home_loaded": 189.0
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 5,
+      "window_ms": 515.569669,
+      "home_loaded": 625.6
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 5,
+      "window_ms": 269.83305,
+      "home_loaded": 338.4
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 5,
+      "window_ms": 944.515726,
+      "home_loaded": 939.6
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 5,
+      "window_ms": 314.369987,
+      "home_loaded": 308.4
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 6,
+      "window_ms": 789.972013,
+      "home_loaded": 784.4
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 6,
+      "window_ms": 904.905843,
+      "home_loaded": 899.4
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 6,
+      "window_ms": 113.813071,
+      "home_loaded": 129.0
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 6,
+      "window_ms": 373.2944,
+      "home_loaded": 398.5
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 6,
+      "window_ms": 231.702652,
+      "home_loaded": 304.3
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 6,
+      "window_ms": 480.468988,
+      "home_loaded": 562.5
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 6,
+      "window_ms": 333.848124,
+      "home_loaded": 327.7
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 6,
+      "window_ms": 889.184661,
+      "home_loaded": 883.3
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 7,
+      "window_ms": 960.994031,
+      "home_loaded": 954.4
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 7,
+      "window_ms": 722.987231,
+      "home_loaded": 716.5
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 7,
+      "window_ms": 312.732969,
+      "home_loaded": 340.0
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 7,
+      "window_ms": 156.60727,
+      "home_loaded": 181.9
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 7,
+      "window_ms": 454.142279,
+      "home_loaded": 525.8
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 7,
+      "window_ms": 242.215895,
+      "home_loaded": 316.1
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 7,
+      "window_ms": 934.592425,
+      "home_loaded": 928.7
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 7,
+      "window_ms": 360.59386,
+      "home_loaded": 354.4
+    },
+    {
+      "app": "rune-fclist-stored",
+      "pair": 8,
+      "window_ms": 767.066199,
+      "home_loaded": 761.3
+    },
+    {
+      "app": "rune-fclist-control",
+      "pair": 8,
+      "window_ms": 860.662748,
+      "home_loaded": 853.9
+    },
+    {
+      "app": "iced-shader-stored",
+      "pair": 8,
+      "window_ms": 143.40618,
+      "home_loaded": 156.7
+    },
+    {
+      "app": "iced-shader-control",
+      "pair": 8,
+      "window_ms": 297.58516,
+      "home_loaded": 314.7
+    },
+    {
+      "app": "gpui-shader-stored",
+      "pair": 8,
+      "window_ms": 226.291653,
+      "home_loaded": 300.1
+    },
+    {
+      "app": "gpui-shader-control",
+      "pair": 8,
+      "window_ms": 483.625758,
+      "home_loaded": 564.7
+    },
+    {
+      "app": "rune-shader-stored",
+      "pair": 8,
+      "window_ms": 296.185329,
+      "home_loaded": 290.5
+    },
+    {
+      "app": "rune-shader-control",
+      "pair": 8,
+      "window_ms": 851.959162,
+      "home_loaded": 847.0
+    }
+  ]
+}

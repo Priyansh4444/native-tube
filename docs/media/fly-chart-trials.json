@@ -1,0 +1,208 @@
+{
+  "dataset": "Matched Fly performance-4x, no GPU, rotated rounds 2\u20136; saved Home and 720p clip",
+  "latency_prewarm": "full",
+  "wheel_prewarm": "off",
+  "clients": {
+    "iced": [
+      {
+        "window_ms": 183.29789799997798,
+        "home_ms": 253.41548700001138,
+        "open_ms": 209.89999999999964,
+        "home_idle_pss_mib": 231.359375,
+        "peak_pss_mib": 418.4951171875,
+        "round": 2,
+        "playback_cores": 3.2515545259703242,
+        "wheel_cores": 1.6256857309763262,
+        "wheel_fps": 60.68736326042847,
+        "wheel_p95_ms": 16.21201800000005,
+        "wheel_instructions_per_frame": 174687482.5878788
+      },
+      {
+        "window_ms": 186.63687899999104,
+        "home_ms": 245.50877800002047,
+        "open_ms": 267.2999999999993,
+        "home_idle_pss_mib": 232.642578125,
+        "peak_pss_mib": 421.037109375,
+        "round": 3,
+        "playback_cores": 3.276561495049704,
+        "wheel_cores": 1.597781578359359,
+        "wheel_fps": 60.8854412076892,
+        "wheel_p95_ms": 16.21569799999989,
+        "wheel_instructions_per_frame": 174771743.63636363
+      },
+      {
+        "window_ms": 195.09889300002214,
+        "home_ms": 269.53902400006825,
+        "open_ms": 247.5,
+        "home_idle_pss_mib": 229.1298828125,
+        "peak_pss_mib": 416.8505859375,
+        "round": 4,
+        "playback_cores": 3.2515437301336227,
+        "wheel_cores": 1.5874889867721338,
+        "wheel_fps": 60.773940328863596,
+        "wheel_p95_ms": 16.175767000000008,
+        "wheel_instructions_per_frame": 174686843.34545454
+      },
+      {
+        "window_ms": 200.46380599990243,
+        "home_ms": 267.89073399997267,
+        "open_ms": 228.0,
+        "home_idle_pss_mib": 229.1025390625,
+        "peak_pss_mib": 423.052734375,
+        "round": 5,
+        "playback_cores": 3.278242399806527,
+        "wheel_cores": 1.5856081778556286,
+        "wheel_fps": 60.70193720328972,
+        "wheel_p95_ms": 16.21246799999998,
+        "wheel_instructions_per_frame": 174811568.53939393
+      },
+      {
+        "window_ms": 182.7363269999296,
+        "home_ms": 265.36201799994546,
+        "open_ms": 240.19999999999982,
+        "home_idle_pss_mib": 229.4091796875,
+        "peak_pss_mib": 418.8017578125,
+        "round": 6,
+        "playback_cores": 3.256558760049393,
+        "wheel_cores": 1.6198633845569252,
+        "wheel_fps": 60.97444939602032,
+        "wheel_p95_ms": 16.17851799999981,
+        "wheel_instructions_per_frame": 174057914.57228917
+      }
+    ],
+    "gpui": [
+      {
+        "window_ms": 319.95095299998866,
+        "home_ms": 481.61874600002955,
+        "open_ms": 341.09999999999945,
+        "home_idle_pss_mib": 307.111328125,
+        "peak_pss_mib": 474.83984375,
+        "round": 2,
+        "playback_cores": 3.2498851376846356,
+        "wheel_cores": 3.070928948425543,
+        "wheel_fps": 54.6271014864159,
+        "wheel_p95_ms": 22.190901000000096,
+        "wheel_instructions_per_frame": 480819573.5135135
+      },
+      {
+        "window_ms": 317.0351410000194,
+        "home_ms": 503.8240760000114,
+        "open_ms": 354.5,
+        "home_idle_pss_mib": 306.62109375,
+        "peak_pss_mib": 476.4736328125,
+        "round": 3,
+        "playback_cores": 3.2565637212598313,
+        "wheel_cores": 3.0558179212752465,
+        "wheel_fps": 55.09287117683737,
+        "wheel_p95_ms": 23.776422000000075,
+        "wheel_instructions_per_frame": 482107871.29333335
+      },
+      {
+        "window_ms": 316.17666100009956,
+        "home_ms": 520.552480000041,
+        "open_ms": 363.10000000000036,
+        "home_idle_pss_mib": 309.1171875,
+        "peak_pss_mib": 478.5390625,
+        "round": 4,
+        "playback_cores": 3.2748934835436314,
+        "wheel_cores": 3.13507207371362,
+        "wheel_fps": 55.69363330950078,
+        "wheel_p95_ms": 21.71375100000006,
+        "wheel_instructions_per_frame": 480792134.25165564
+      },
+      {
+        "window_ms": 348.1913360000135,
+        "home_ms": 537.5957480000591,
+        "open_ms": 383.2000000000007,
+        "home_idle_pss_mib": 314.8544921875,
+        "peak_pss_mib": 477.697265625,
+        "round": 5,
+        "playback_cores": 3.26830848585371,
+        "wheel_cores": 3.0099710903366135,
+        "wheel_fps": 53.42053954697784,
+        "wheel_p95_ms": 23.06514100000001,
+        "wheel_instructions_per_frame": 482558878.77931035
+      },
+      {
+        "window_ms": 318.6079110000719,
+        "home_ms": 488.0121329999636,
+        "open_ms": 369.09999999999945,
+        "home_idle_pss_mib": 315.8603515625,
+        "peak_pss_mib": 478.4814453125,
+        "round": 6,
+        "playback_cores": 3.2579000592316394,
+        "wheel_cores": 3.050936238297847,
+        "wheel_fps": 54.1651723465922,
+        "wheel_p95_ms": 22.46965000000012,
+        "wheel_instructions_per_frame": 479640665.8367347
+      }
+    ],
+    "rune": [
+      {
+        "window_ms": 311.90840899995464,
+        "home_ms": 356.4344820000023,
+        "open_ms": 392.90000000000055,
+        "home_idle_pss_mib": 240.033203125,
+        "peak_pss_mib": 412.8125,
+        "round": 2,
+        "playback_cores": 3.256498967282097,
+        "wheel_cores": 2.9996032385638967,
+        "wheel_fps": 45.43733969745804,
+        "wheel_p95_ms": 27.762193000000046,
+        "wheel_instructions_per_frame": 444112452.796748
+      },
+      {
+        "window_ms": 321.358153999995,
+        "home_ms": 355.00210600001134,
+        "open_ms": 389.5,
+        "home_idle_pss_mib": 243.5576171875,
+        "peak_pss_mib": 404.4560546875,
+        "round": 3,
+        "playback_cores": 3.25137246026875,
+        "wheel_cores": 3.02309962627436,
+        "wheel_fps": 46.08383576637743,
+        "wheel_p95_ms": 25.79938199999976,
+        "wheel_instructions_per_frame": 442180918.52
+      },
+      {
+        "window_ms": 305.67551599995113,
+        "home_ms": 347.27593699994543,
+        "open_ms": 359.6999999999998,
+        "home_idle_pss_mib": 241.96875,
+        "peak_pss_mib": 405.728515625,
+        "round": 4,
+        "playback_cores": 3.2698794117521133,
+        "wheel_cores": 2.9918261055872235,
+        "wheel_fps": 45.319533372811385,
+        "wheel_p95_ms": 26.732302000000097,
+        "wheel_instructions_per_frame": 439407966.9268293
+      },
+      {
+        "window_ms": 306.75971599998775,
+        "home_ms": 347.88310700005917,
+        "open_ms": 397.5,
+        "home_idle_pss_mib": 239.150390625,
+        "peak_pss_mib": 409.107421875,
+        "round": 5,
+        "playback_cores": 3.2932185092324415,
+        "wheel_cores": 3.047174753137029,
+        "wheel_fps": 46.0020343166822,
+        "wheel_p95_ms": 25.50495200000036,
+        "wheel_instructions_per_frame": 440531308.36
+      },
+      {
+        "window_ms": 312.52135900012945,
+        "home_ms": 365.2656800001637,
+        "open_ms": 398.60000000000036,
+        "home_idle_pss_mib": 242.0859375,
+        "peak_pss_mib": 415.533203125,
+        "round": 6,
+        "playback_cores": 3.2615609534966357,
+        "wheel_cores": 3.0331932163872084,
+        "wheel_fps": 45.75619937129123,
+        "wheel_p95_ms": 25.12488200000007,
+        "wheel_instructions_per_frame": 441721130.0
+      }
+    ]
+  }
+}

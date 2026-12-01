@@ -1,0 +1,27 @@
+{
+ "method": "One warm headful wheel run per app (round 2) on the live Hyprland 165 Hz panel with WAYLAND_DEBUG=client. For the main surface: time from requesting a frame callback to the compositor's done event, and from that done event to the app's next wl_surface.commit, within the densest 2.7 s window (the 27-notch wheel phase).",
+ "source": ".cache/iso-test/out/headful-wayland-trace-5nGNGxvZ",
+ "apps": {
+  "iced": {
+   "compositor_answer_ms": 5.111999996006489,
+   "app_wait_after_answer_ms": 1.1169999986886978,
+   "app_wait_p90_ms": 1.846000000834465,
+   "frame_callbacks": 475,
+   "fps_sample": 164.2024940763423
+  },
+  "gpui": {
+   "compositor_answer_ms": 3.655000001192093,
+   "app_wait_after_answer_ms": 3.8060000017285347,
+   "app_wait_p90_ms": 6.068999998271465,
+   "frame_callbacks": 415,
+   "fps_sample": 144.24233598315024
+  },
+  "rune": {
+   "compositor_answer_ms": 3.8799999952316284,
+   "app_wait_after_answer_ms": 13.03600000590086,
+   "app_wait_p90_ms": 14.18299999833107,
+   "frame_callbacks": 183,
+   "fps_sample": 62.124293926013806
+  }
+ }
+}
