@@ -201,6 +201,15 @@ def flat(numbers):
         keys[f"footprint.packages.{app}"] = foot["cargo_lock_packages"][app]
         keys[f"footprint.lines.{app}"] = foot["app_rust_lines"][app]
     keys["footprint.core_lines"] = foot["shared_core_rust_lines"]
+    profile = json.loads((MEDIA / "scroll-profile.json").read_text())["apps"]
+    thumbs = [profile[a]["layers_pct"].get("Thumbnails (shared core)", 0) for a in APPS]
+    keys["profile.thumbs_pct.min"], keys["profile.thumbs_pct.max"] = min(thumbs), max(thumbs)
+    for app in APPS:
+        keys[f"profile.ms_per_frame.{app}"] = profile[app]["cpu_ms_per_frame"]
+    bench = json.loads((MEDIA / "thumbnail-resize-bench.json").read_text())["results"]
+    keys["thumbs.current_ms"] = bench["current: crop + resize 384 (image)"]["median_ms"]
+    keys["thumbs.fast_ms"] = max(bench["crop + resize 384 (fast_image_resize)"]["median_ms"],
+                                 bench["crop, no resize (GPU scales)"]["median_ms"])
     keys["runs.timeouts"] = len(numbers["timeouts"])
     keys["runs.n_min"] = min(c[a]["n"] for c in real.values() for a in APPS)
     keys["runs.n_max"] = max(c[a]["n"] for c in real.values() for a in APPS)

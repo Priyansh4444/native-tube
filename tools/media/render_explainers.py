@@ -226,8 +226,56 @@ def scroll_budget():
     im.save(OUT / "scroll-budget.png")
 
 
+def scroll_profile():
+    """CPU per drawn frame while scrolling, split by what was running (docs/media/scroll-profile.json)."""
+    prof = json.loads((MEDIA / "scroll-profile.json").read_text())["apps"]
+    groups = (
+        ("thumbs", "Thumbnail decoding (shared core, same code in all three)", ("Thumbnails (shared core)",)),
+        ("toolkit", "Toolkit: view, layout, paint", ("Toolkit (view, paint, scene)", "Layout", "Other UI-thread work",
+                                                    "NativeTube code", "Wayland and event loop")),
+        ("text", "Text shaping and glyphs", ("Text (shaping, glyphs)",)),
+        ("gpu", "GPU submission (wgpu + Mesa driver)", ("GPU API (wgpu)", "GPU driver (Mesa)")),
+        ("libc", "Copies and allocation", ("libc (copies, allocation)", "Other threads")),
+    )
+    hot = {"iced": "hottest toolkit code: glyph-cache lookups and per-frame text prepare",
+           "rune": "hottest toolkit code: RuntimeCore::build when a new band of cards mounts",
+           "gpui": "hottest toolkit code: BoundsTree::insert, every element's hitbox, every frame"}
+    order = sorted(prof, key=lambda a: prof[a]["cpu_ms_per_frame"])
+    im, d = header(250 + 3 * 150 + 90, "Where scroll CPU goes",
+                   "CPU per drawn frame while scrolling, split by what was running · test rig · lower is better")
+    x0, x1, limit = 300, W - 200, 4.5
+    sx = lambda ms: x0 + (x1 - x0) * ms / limit
+    top = 230
+    panel(d, (40, top - 30, W - 40, top + 3 * 150))
+    for i, app in enumerate(order):
+        r = prof[app]
+        y = top + i * 150
+        per = r["cpu_ms_per_frame"]
+        text(d, (64, y + 8), NAME[app], 36, APP[app], "Bold")
+        text(d, (64, y + 56), f"~{per:.1f} ms per frame", 24, MUTED)
+        x = 0.0
+        colours = {"thumbs": "#5c5c5c", "toolkit": APP[app], "text": shade(APP[app], 0.62),
+                   "gpu": shade(APP[app], 0.38), "libc": "#2e2e2e"}
+        for key, _, layers in groups:
+            ms = per * sum(r["layers_pct"].get(k, 0) for k in layers) / 100
+            if ms <= 0:
+                continue
+            bar(d, sx(x), sx(x + ms) - 3, y + 10, 52, colours[key])
+            if sx(x + ms) - sx(x) > 70:
+                text(d, ((sx(x) + sx(x + ms)) / 2, y + 22), f"{ms:.1f}", 24, "#000000" if key in ("toolkit", "text") else WHITE,
+                     "Bold", anchor="ma")
+            x += ms
+        text(d, (sx(x) + 16, y + 20), f"~{per:.1f} ms", 30, WHITE, "Bold")
+        text(d, (x0, y + 74), hot[app], 21, DIM)
+    legend_items = [("#5c5c5c", "Thumbnails (shared core)"), (MUTED, "Toolkit"), (shade("#b8b8b8", 0.62), "Text"),
+                    (shade("#b8b8b8", 0.38), "GPU submission"), ("#2e2e2e", "Copies, allocation")]
+    legend(d, 64, top + 3 * 150 + 30, legend_items)
+    im.save(OUT / "scroll-profile.png")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     startup_gantt()
     scroll_budget()
-    print("wrote startup-gantt.png, scroll-budget.png (real-screen.png: render_real_screen.py)")
+    scroll_profile()
+    print("wrote startup-gantt.png, scroll-budget.png, scroll-profile.png (real-screen.png: render_real_screen.py)")
