@@ -2,8 +2,8 @@
 """Compose the four-way walkthrough reel from tools/iso-test/four-way recordings.
 
 Layout: a 2x2 grid with iced, GPUI and Rune, and Chromium in the bottom right. The four
-recordings are cut into the same four stages (scroll, search, open a video, switch to a
-related video), and every stage starts on the same instant in all four quadrants: the
+recordings are cut into the same four stages (scroll, search, open a video, go back and open a
+second video), and every stage starts on the same instant in all four quadrants: the
 scroll's first wheel notch, or the click that starts the stage. Each quadrant then plays in
 real time with a counter showing time since that click, so you can see who gets there first.
 An end card shows the measured medians from docs/media/article-numbers.json.
@@ -30,7 +30,7 @@ FONT = ROOT / "assets/fonts"
 APPS = (("iced", (79, 209, 255)), ("gpui", (255, 181, 71)), ("rune", (185, 140, 255)), ("chromium", (157, 202, 255)))
 NAME = {"iced": "iced", "gpui": "GPUI", "rune": "Rune", "chromium": "Chromium · live YouTube"}
 STAGES = (("scroll", "Scroll the results", 0.3, 3.2), ("search", "Search", 0.3, 2.2),
-          ("open", "Open a video", 0.3, 2.6), ("switch", "Switch to a related video", 0.3, 2.6))
+          ("open", "Open a video", 0.3, 2.6), ("switch", "Back, then open a second video", 0.3, 2.6))
 W, H = 1920, 1200          # output; each quadrant 960x600
 QW, QH = 960, 600
 

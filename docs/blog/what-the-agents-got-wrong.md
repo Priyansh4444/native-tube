@@ -22,7 +22,7 @@ Most of these come from Opus's first builds.
 - **GPUI's touchpad momentum never kicked in.** Its Linux window layer dropped the "fingers lifted" event (`axis_stop`) that starts it. We patched it locally.
 - **iced dropped focus when the widget tree changed shape.** Showing the search icon changed a sibling's width from zero. `row!` skips zero-width children, which shifted the input's position, and focus followed position. The icon now lives in an overlay. iced also has no public way to clear focus.
 - **Rune hit a release assertion** when a live-updating text label was also asked to wrap or truncate. The live text now sits in a fixed box with a fade.
-- **Rune paces itself to 60 Hz on Linux.** On the laptop's 165 Hz panel the desktop answers Rune's frame callback within ~4 ms, but Rune waits ~13 ms more before drawing. [Trace](../media/wayland-frame-pacing.json)
+- **Rune paced itself to 60 Hz on Linux, until an update fixed it.** On the laptop's 165 Hz panel the desktop answered Rune's frame callback within ~4 ms, but Rune waited ~13 ms more before drawing. Rune's newer commit that enables loop-only frames on Linux brought that wait down to ~2 ms, and it now keeps up with the panel. [Trace, before and after](../media/wayland-frame-pacing.json)
 
 ![Recorded frontend incidents per framework](../media/charts/framework-bugs.png)
 
@@ -37,4 +37,4 @@ More and more apps get built with agents, so making a framework easy for an agen
 - **Documented identity rules.** iced's focus loss comes from position-based widget identity. A one-line warning in the focus docs, or a stable widget ID, would have saved hours.
 - **Built-in ways to look and replay.** Rune's headless screenshots, tree dumps and input replay let an agent see what it broke. Every toolkit could ship something like that.
 - **Agent-readable docs.** A short `AGENTS.md` or `llms.txt` covering threading rules, re-entrancy and the platform caveats above.
-- **Linux parity.** Rune's frame pacing and GPUI's font weights and touchpad momentum all behaved differently on Linux than on macOS.
+- **Linux parity.** Rune's frame pacing (since fixed) and GPUI's font weights and touchpad momentum all behaved differently on Linux than on macOS.

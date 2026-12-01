@@ -14,8 +14,8 @@ Then I opened the first build and tried the search box. I clicked. The search ic
 
 Great start.
 
-[MEDIA: chromium-power-note.mp4]
-Caption: iced, GPUI, Rune and YouTube in Chromium doing the same scroll, search, first play and related video. Chromium's scroll was filmed outside the laptop's performance mode, and the Rust apps fetched stream details on hover.
+[MEDIA: four-way-latest.mp4]
+Caption: iced, GPUI, Rune and YouTube in Chromium doing the same scroll, search, first video and second video, each stage started on the same instant. The counter is time since the click.
 
 Quick ground rules: AI agents did most of the typing. It's a barely stable personal experiment, not a product, not meant for daily use, and not affiliated with Google or YouTube. Code: [github.com/Priyansh4444/native-tube](https://github.com/Priyansh4444/native-tube)
 
@@ -28,10 +28,10 @@ Caption: 10 repeat launches per app on the 165 Hz screen. Mint is the best media
 
 No runaway winner, and each lead has a reason:
 
-- **Rune got to Home first.** Its window was ready first, and Home landed ~48 ms after it (iced took ~79 ms).
-- **iced used the least memory.** It carries the least code: the smallest binary (~30 MiB against ~54 for GPUI and ~45 for Rune) and the fewest dependencies. Even with the player not started, it idles at ~88 MiB.
-- **iced kept up with the screen while scrolling.** Its scroller slides cards that are already laid out, so a frame costs ~2.4 ms of CPU and fits easily inside the 6.1 ms a 165 Hz screen allows.
-- **Opening a video was a dead heat.** All three hand the click to the same shared player.
+- **Rune got to Home first.** Its window was ready first, and Home landed ~39 ms after it (iced took ~73 ms).
+- **iced used the least memory.** It carries the least code: the smallest binary (~30 MiB against ~55 for GPUI and ~46 for Rune) and the fewest dependencies. Even with the player not started, it idles at ~92 MiB.
+- **iced scrolled with the least CPU.** All three now keep up with the screen, but iced's scroller slides cards that are already laid out, so a frame costs ~2.2 ms of CPU (Rune ~2.6, GPUI ~3.9) against the 6.1 ms a 165 Hz screen allows.
+- **Opening a video was close.** All three hand the click to the same shared player. iced and Rune tied on the first click, GPUI trailed a little, and switching videos was a three-way tie.
 - **GPUI came last on startup and memory.** Part of that is on me: our GPUI app asks for Home late and moves every card itself while scrolling. More on both below.
 
 Chromium, on live YouTube, took ~632 ms to show a window and ~875 ms to paint the page. It's a yardstick, not a racer: it runs the whole YouTube web app over the real network, which is vastly more work than reading a saved feed.
@@ -41,7 +41,7 @@ Chromium, on live YouTube, took ~632 ms to show a window and ~875 ms to paint th
 [MEDIA: startup-gantt.png]
 Caption: Every stage from launch to a drawn Home. The native apps ran on the same laptop's private 60 Hz test screen with a fixed 96 ms network delay, which the purple bar includes. Chromium is on its own scale with live YouTube.
 
-It's a lot like a web page loading. iced and Rune fire the Home request almost immediately, while their window is still getting ready. Our GPUI app fires it from the window callback, after GPU setup. That part is our code, not GPUI's, and it's the first thing I'd move. The ~75 ms GPUI then spends drawing Home is the real open question. iced and Rune need ~12 ms.
+It's a lot like a web page loading. iced and Rune fire the Home request almost immediately, while their window is still getting ready. Our GPUI app fires it from the window callback, after GPU setup. That part is our code, not GPUI's, and it's the first thing I'd move. The ~83 ms GPUI then spends drawing Home is the real open question. iced and Rune need ~12–15 ms. GPUI's own GPU setup also roughly doubled with its latest version. That might be partly my machine, so it's in the notes for the GPUI team to check.
 
 Chromium does more before it even navigates: it starts a browser process, a GPU process and a page renderer, and it loads a profile.
 
@@ -63,7 +63,7 @@ Here's what happens when you nudge the Home feed down a little, in web terms:
 [MEDIA: scroll-budget.png]
 Caption: Each app's slowest frames against the 6.1 ms a 165 Hz screen allows. The thin bar is one traced frame cycle: who is waiting, the desktop or the app.
 
-Here's the surprise. Rune's frames take ~5.4 ms of CPU, under the 6.1 ms budget, yet it draws only ~37% of the screen's refreshes. I traced it: the desktop is ready for Rune's next frame in ~4 ms, and then Rune waits ~13 ms more, landing on a steady 60 Hz rhythm. Rune's frame-rate controls are documented as macOS-only, so on Linux something in its frame scheduling settles at 60. If you work on Rune, that's my number one question.
+Here's the surprise. On the version of Rune I first built against, it drew only ~37% of this screen's refreshes. I traced it: the desktop was ready for Rune's next frame in ~4 ms, and then Rune waited ~13 ms more, landing on a steady 60 Hz rhythm. Then I updated Rune to its latest commit, which reworked how it schedules frames on Linux. Now it waits ~2 ms and draws ~99% of refreshes. Young frameworks move fast. Check the date on any benchmark, including this one.
 
 ## The player was the bigger win
 
@@ -74,7 +74,7 @@ Caption: Two paths for the same video frame.
 
 Together, in the repeated playback tests, those two changes cut CPU work per video frame by 16–19× in all three apps. The framework barely mattered next to them.
 
-Booting the player early (prewarm) is a trade. It costs ~38–51 MiB of memory sitting on Home, and it saves ~74–208 ms on the first click.
+Booting the player early (prewarm) is a trade. It costs ~39–44 MiB of memory sitting on Home, and it saves ~116–196 ms on the first click.
 
 ## How much can I change with an agent?
 
@@ -98,7 +98,7 @@ Next time I'd ask an agent to build the one screen I care about in two toolkits 
 
 That's the part I love about this era. A dumb idea like "rebuild YouTube three times" fits into a few weeks of evenings now. Agents make the dream project possible, and you learn from everything they get wrong.
 
-I could be wrong about some of this. A lot of the code, the measurements and even the analysis went through agents. If you spot a mistake, or you know why Rune waits between frames, please tell me.
+I could be wrong about some of this. A lot of the code, the measurements and even the analysis went through agents. If you spot a mistake, please tell me.
 
 Want the details? Point your agent at the implementation notes and the numbers file in the repo: [NativeTube on GitHub](https://github.com/Priyansh4444/native-tube)
 
