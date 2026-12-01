@@ -1,13 +1,13 @@
 {
- "method": "Stripped size (strip -o) of the exact release binaries benchmarked on the real screen (.cache/media/target/UPDATED, SHA256SUMS verified), and package counts from each app's Cargo.lock. Rust source lines are all lines of apps/<app>/src/**/*.rs (and core/src/**/*.rs for the shared core), counted at the benchmarked commit.",
+ "method": "Stripped size (strip -o) of the exact release binaries benchmarked on the real screen (.cache/media/target/LATEST, SHA256SUMS verified), and package counts from each app's Cargo.lock. Rust source lines are all lines of apps/<app>/src/**/*.rs (and core/src/**/*.rs for the shared core), counted at the benchmarked commit.",
  "stripped_mib": {
-  "iced": 29.6431884765625,
-  "gpui": 53.892784118652344,
-  "rune": 44.838523864746094
+  "iced": 29.648101806640625,
+  "gpui": 55.003936767578125,
+  "rune": 45.84034729003906
  },
  "cargo_lock_packages": {
   "iced": 480,
-  "gpui": 813,
+  "gpui": 797,
   "rune": 521
  },
  "app_rust_lines": {
@@ -15,5 +15,23 @@
   "gpui": 12786,
   "rune": 10810
  },
- "shared_core_rust_lines": 14516
+ "shared_core_rust_lines": 14516,
+ "before_update": {
+  "stripped_mib": {
+   "iced": 29.6431884765625,
+   "gpui": 53.892784118652344,
+   "rune": 44.838523864746094
+  },
+  "cargo_lock_packages": {
+   "iced": 480,
+   "gpui": 813,
+   "rune": 521
+  },
+  "app_rust_lines": {
+   "iced": 13616,
+   "gpui": 12786,
+   "rune": 10810
+  },
+  "shared_core_rust_lines": 14516
+ }
 }

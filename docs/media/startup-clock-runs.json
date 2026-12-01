@@ -1,2425 +1,3017 @@
 {
-  "method": "Monotonic launch release, Sway map event, first UI frame and rendered Home. Five warm samples per app per setup after one held-out first round.",
-  "conditions": [
-    {
-      "receipt_directory": ".cache/iso-test/out/fair-sa0WkHwd",
-      "setup": {
-        "label": "startup-clock-intel-delay0",
-        "rounds": 6,
-        "apps": [
-          "iced",
-          "gpui",
-          "rune"
-        ],
-        "slots": [
-          "startup:full"
-        ],
-        "max_load": 5.0,
-        "renderer": "intel",
-        "gpu_prewarm": false,
-        "fixture_delay_ms": "0",
-        "machine": {
-          "loadavg": [
-            4.09,
-            3.44,
-            3.28
-          ],
-          "ac": true,
-          "governor": "powersave",
-          "energy_performance_preference": "balance_performance",
-          "platform_profile": null
-        },
-        "shipped_defaults": {
-          "iced": "full",
-          "gpui": "full",
-          "rune": "off"
-        },
-        "nproc": 16,
-        "cpu": "Intel(R) Core(TM) Ultra 7 255H",
-        "egl_vendor_manifests": null,
-        "compositor_renderer": "gles2"
-      },
-      "samples": {
-        "iced": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 3.14836,
-              "first_frame": 149.710366,
-              "home_loaded": 164.254562
-            },
-            "compositor_map_ms": 150.79621000040788,
-            "rust_marks_ms": {
-              "main_enter": 0.076,
-              "egl_vendor_selected": 1.528,
-              "font_worker_requested": 1.88,
-              "toolkit_enter": 1.9,
-              "font_worker_start": 1.908,
-              "app_state_start": 2.639,
-              "home_load_scheduled": 8.631,
-              "home_job_start": 8.687,
-              "font_worker_ready": 16.416,
-              "home_feed_decoded": 42.715,
-              "first_frame": 146.572,
-              "home_loaded": 161.122
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.09
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 3.290801,
-              "first_frame": 91.392192,
-              "home_loaded": 105.503562
-            },
-            "compositor_map_ms": 91.94188000037684,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 1.317,
-              "font_worker_requested": 1.704,
-              "toolkit_enter": 1.73,
-              "font_worker_start": 1.819,
-              "app_state_start": 2.513,
-              "home_load_scheduled": 6.708,
-              "home_job_start": 6.767,
-              "font_worker_ready": 46.611,
-              "home_feed_decoded": 51.166,
-              "first_frame": 88.117,
-              "home_loaded": 102.225
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.85
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.322863,
-              "first_frame": 80.304337,
-              "home_loaded": 93.447284
-            },
-            "compositor_map_ms": 81.20514300026116,
-            "rust_marks_ms": {
-              "main_enter": 0.083,
-              "egl_vendor_selected": 1.435,
-              "font_worker_requested": 1.765,
-              "toolkit_enter": 1.78,
-              "font_worker_start": 1.807,
-              "app_state_start": 2.572,
-              "home_load_scheduled": 6.591,
-              "home_job_start": 6.953,
-              "font_worker_ready": 29.207,
-              "home_feed_decoded": 35.485,
-              "first_frame": 76.993,
-              "home_loaded": 90.136
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.85
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.051152,
-              "first_frame": 85.530594,
-              "home_loaded": 100.268013
-            },
-            "compositor_map_ms": 86.37835799891036,
-            "rust_marks_ms": {
-              "main_enter": 0.072,
-              "egl_vendor_selected": 1.471,
-              "font_worker_requested": 1.841,
-              "toolkit_enter": 1.857,
-              "font_worker_start": 2.016,
-              "app_state_start": 3.056,
-              "home_load_scheduled": 7.142,
-              "home_job_start": 7.202,
-              "font_worker_ready": 39.817,
-              "home_feed_decoded": 48.873,
-              "first_frame": 82.498,
-              "home_loaded": 97.228
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 3.54
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 2.744629,
-              "first_frame": 102.880779,
-              "home_loaded": 116.400845
-            },
-            "compositor_map_ms": 103.68535299858195,
-            "rust_marks_ms": {
-              "main_enter": 0.067,
-              "egl_vendor_selected": 1.488,
-              "font_worker_requested": 1.836,
-              "toolkit_enter": 1.853,
-              "font_worker_start": 1.892,
-              "app_state_start": 2.705,
-              "home_load_scheduled": 6.778,
-              "home_job_start": 6.903,
-              "font_worker_ready": 43.956,
-              "home_feed_decoded": 57.259,
-              "first_frame": 100.155,
-              "home_loaded": 113.667
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.26
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.225577,
-              "first_frame": 118.788931,
-              "home_loaded": 128.711699
-            },
-            "compositor_map_ms": 119.49031000040122,
-            "rust_marks_ms": {
-              "main_enter": 0.075,
-              "egl_vendor_selected": 1.522,
-              "font_worker_requested": 1.936,
-              "toolkit_enter": 1.957,
-              "font_worker_start": 2.054,
-              "app_state_start": 2.917,
-              "home_load_scheduled": 7.258,
-              "home_job_start": 7.422,
-              "font_worker_ready": 32.576,
-              "home_feed_decoded": 47.292,
-              "first_frame": 115.576,
-              "home_loaded": 125.495
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.26
-          }
-        ],
-        "gpui": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 4.460452,
-              "first_frame": 259.321867,
-              "home_loaded": 333.421485
-            },
-            "compositor_map_ms": 272.57367499987595,
-            "rust_marks_ms": {
-              "main_enter": 0.099,
-              "egl_vendor_selected": 1.813,
-              "toolkit_enter": 2.052,
-              "font_registration_start": 21.122,
-              "font_registration_end": 21.207,
-              "component_init_start": 21.221,
-              "component_init_end": 24.072,
-              "window_open_requested": 24.208,
-              "app_state_start": 223.265,
-              "home_load_scheduled": 226.133,
-              "home_job_start": 226.202,
-              "first_frame": 254.879,
-              "window_open_returned": 254.892,
-              "home_feed_decoded": 263.879,
-              "home_loaded": 328.971
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 174.395
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 3.93
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 4.429344,
-              "first_frame": 154.7445,
-              "home_loaded": 222.706045
-            },
-            "compositor_map_ms": 163.4818130005442,
-            "rust_marks_ms": {
-              "main_enter": 0.08,
-              "egl_vendor_selected": 1.388,
-              "toolkit_enter": 1.716,
-              "font_registration_start": 24.801,
-              "font_registration_end": 24.891,
-              "component_init_start": 24.903,
-              "component_init_end": 27.41,
-              "window_open_requested": 27.534,
-              "app_state_start": 113.368,
-              "home_job_start": 117.829,
-              "home_load_scheduled": 117.84,
-              "home_feed_decoded": 147.632,
-              "first_frame": 150.326,
-              "window_open_returned": 150.332,
-              "home_loaded": 218.288
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 64.904
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.93
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.815605,
-              "first_frame": 127.798641,
-              "home_loaded": 195.267969
-            },
-            "compositor_map_ms": 135.83351199849858,
-            "rust_marks_ms": {
-              "main_enter": 0.065,
-              "egl_vendor_selected": 1.574,
-              "toolkit_enter": 1.791,
-              "font_registration_start": 21.483,
-              "font_registration_end": 21.546,
-              "component_init_start": 21.56,
-              "component_init_end": 24.205,
-              "window_open_requested": 24.322,
-              "app_state_start": 90.146,
-              "home_load_scheduled": 92.071,
-              "home_job_start": 92.084,
-              "first_frame": 123.993,
-              "window_open_returned": 124.0,
-              "home_feed_decoded": 128.952,
-              "home_loaded": 191.468
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 41.525
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.85
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 4.925867,
-              "first_frame": 150.252189,
-              "home_loaded": 215.910456
-            },
-            "compositor_map_ms": 158.64491000320413,
-            "rust_marks_ms": {
-              "main_enter": 0.104,
-              "egl_vendor_selected": 1.789,
-              "toolkit_enter": 2.04,
-              "font_registration_start": 22.592,
-              "font_registration_end": 22.668,
-              "component_init_start": 22.682,
-              "component_init_end": 25.943,
-              "window_open_requested": 26.093,
-              "app_state_start": 108.329,
-              "home_load_scheduled": 113.331,
-              "home_job_start": 113.408,
-              "first_frame": 145.337,
-              "window_open_returned": 145.342,
-              "home_feed_decoded": 152.009,
-              "home_loaded": 210.996
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 59.396
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 3.54
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 4.454899,
-              "first_frame": 124.21051,
-              "home_loaded": 195.083819
-            },
-            "compositor_map_ms": 131.86258799760253,
-            "rust_marks_ms": {
-              "main_enter": 0.07,
-              "egl_vendor_selected": 1.546,
-              "toolkit_enter": 1.784,
-              "font_registration_start": 19.601,
-              "font_registration_end": 19.646,
-              "component_init_start": 19.655,
-              "component_init_end": 21.622,
-              "window_open_requested": 21.719,
-              "app_state_start": 84.841,
-              "home_load_scheduled": 88.797,
-              "home_job_start": 88.867,
-              "first_frame": 119.764,
-              "window_open_returned": 119.769,
-              "home_feed_decoded": 125.2,
-              "home_loaded": 190.643
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 42.27
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.54
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.965476,
-              "first_frame": 129.372032,
-              "home_loaded": 199.691063
-            },
-            "compositor_map_ms": 138.3950929994171,
-            "rust_marks_ms": {
-              "main_enter": 0.086,
-              "egl_vendor_selected": 1.446,
-              "toolkit_enter": 1.714,
-              "font_registration_start": 21.424,
-              "font_registration_end": 21.493,
-              "component_init_start": 21.507,
-              "component_init_end": 24.122,
-              "window_open_requested": 24.243,
-              "app_state_start": 98.677,
-              "home_load_scheduled": 100.61,
-              "home_job_start": 100.68,
-              "first_frame": 125.416,
-              "window_open_returned": 125.422,
-              "home_feed_decoded": 137.146,
-              "home_loaded": 195.736
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 58.681
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.26
-          }
-        ],
-        "rune": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 3.961366,
-              "home_loaded": 303.032103,
-              "first_frame": 303.143609
-            },
-            "compositor_map_ms": 302.871526000672,
-            "rust_marks_ms": {
-              "main_enter": 0.086,
-              "egl_vendor_selected": 1.377,
-              "toolkit_enter": 1.751,
-              "app_state_start": 3.139,
-              "home_load_scheduled": 7.696,
-              "home_job_start": 7.901,
-              "home_feed_decoded": 40.141,
-              "home_loaded": 299.083,
-              "first_frame": 299.194
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 3.93
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 3.784269,
-              "home_loaded": 56.926708,
-              "first_frame": 57.001123
-            },
-            "compositor_map_ms": 56.9021769988467,
-            "rust_marks_ms": {
-              "main_enter": 0.105,
-              "egl_vendor_selected": 1.369,
-              "toolkit_enter": 1.761,
-              "app_state_start": 3.191,
-              "home_load_scheduled": 7.771,
-              "home_job_start": 7.916,
-              "home_feed_decoded": 37.938,
-              "home_loaded": 53.147,
-              "first_frame": 53.221
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.93
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 2.733095,
-              "home_loaded": 67.431294,
-              "first_frame": 67.56421
-            },
-            "compositor_map_ms": 64.74181200246676,
-            "rust_marks_ms": {
-              "main_enter": 0.064,
-              "egl_vendor_selected": 0.949,
-              "toolkit_enter": 1.253,
-              "app_state_start": 3.9,
-              "home_job_start": 6.742,
-              "home_load_scheduled": 6.743,
-              "home_feed_decoded": 24.893,
-              "home_loaded": 64.71,
-              "first_frame": 64.842
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.85
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.20109,
-              "home_loaded": 55.645732,
-              "first_frame": 55.712404
-            },
-            "compositor_map_ms": 55.154989000584465,
-            "rust_marks_ms": {
-              "main_enter": 0.073,
-              "egl_vendor_selected": 1.391,
-              "toolkit_enter": 1.76,
-              "app_state_start": 3.209,
-              "home_load_scheduled": 7.612,
-              "home_job_start": 7.712,
-              "home_feed_decoded": 42.509,
-              "home_loaded": 52.45,
-              "first_frame": 52.516
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 3.54
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 3.190278,
-              "home_loaded": 64.404193,
-              "first_frame": 64.464868
-            },
-            "compositor_map_ms": 63.724363997607725,
-            "rust_marks_ms": {
-              "main_enter": 0.073,
-              "egl_vendor_selected": 1.218,
-              "toolkit_enter": 1.579,
-              "app_state_start": 2.864,
-              "home_load_scheduled": 7.377,
-              "home_job_start": 7.582,
-              "home_feed_decoded": 41.843,
-              "home_loaded": 61.219,
-              "first_frame": 61.279
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 3.26
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.46018,
-              "home_loaded": 58.620842,
-              "first_frame": 58.700402
-            },
-            "compositor_map_ms": 58.16965499980142,
-            "rust_marks_ms": {
-              "main_enter": 0.086,
-              "egl_vendor_selected": 1.779,
-              "toolkit_enter": 2.136,
-              "app_state_start": 3.507,
-              "home_load_scheduled": 7.947,
-              "home_job_start": 8.354,
-              "home_feed_decoded": 40.177,
-              "home_loaded": 55.167,
-              "first_frame": 55.246
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.26
-          }
-        ]
-      }
+ "method": "Monotonic launch release, Sway map event, first UI frame and rendered Home. Five warm samples per app per setup after one held-out first round.",
+ "conditions": [
+  {
+   "receipt_directory": [
+    ".cache/iso-test/out/fair-scAA7ZRY",
+    ".cache/iso-test/out/fair-d9fIU2up"
+   ],
+   "setup": {
+    "label": "startup-clock-intel-delay96",
+    "rounds": 6,
+    "apps": [
+     "iced",
+     "gpui",
+     "rune"
+    ],
+    "slots": [
+     "startup:full"
+    ],
+    "max_load": 3.0,
+    "renderer": "intel",
+    "gpu_prewarm": false,
+    "compositor_renderer": "gles2",
+    "egl_vendor_manifests": null,
+    "fixture_delay_ms": "96",
+    "machine": {
+     "loadavg": [
+      0.64,
+      1.15,
+      1.46
+     ],
+     "ac": true,
+     "governor": "powersave",
+     "energy_performance_preference": "balance_performance",
+     "platform_profile": null
     },
-    {
-      "receipt_directory": ".cache/iso-test/out/fair-nIfeYrgc",
-      "setup": {
-        "label": "startup-clock-intel-delay96",
-        "rounds": 6,
-        "apps": [
-          "iced",
-          "gpui",
-          "rune"
-        ],
-        "slots": [
-          "startup:full"
-        ],
-        "max_load": 5.0,
-        "renderer": "intel",
-        "gpu_prewarm": false,
-        "fixture_delay_ms": "96",
-        "machine": {
-          "loadavg": [
-            5.15,
-            3.55,
-            3.31
-          ],
-          "ac": true,
-          "governor": "powersave",
-          "energy_performance_preference": "balance_performance",
-          "platform_profile": null
-        },
-        "shipped_defaults": {
-          "iced": "full",
-          "gpui": "full",
-          "rune": "off"
-        },
-        "nproc": 16,
-        "cpu": "Intel(R) Core(TM) Ultra 7 255H",
-        "egl_vendor_manifests": null,
-        "compositor_renderer": "gles2"
-      },
-      "samples": {
-        "iced": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 16.372708,
-              "first_frame": 155.604012,
-              "home_loaded": 164.402964
-            },
-            "compositor_map_ms": 156.4449430006789,
-            "rust_marks_ms": {
-              "main_enter": 0.752,
-              "egl_vendor_selected": 7.659,
-              "font_worker_requested": 7.925,
-              "toolkit_enter": 7.933,
-              "font_worker_start": 8.001,
-              "app_state_start": 9.738,
-              "home_load_scheduled": 15.59,
-              "home_job_start": 15.904,
-              "font_worker_ready": 31.151,
-              "home_feed_decoded": 136.123,
-              "first_frame": 139.925,
-              "home_loaded": 148.723
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.9
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 2.952638,
-              "first_frame": 92.659767,
-              "home_loaded": 140.747123
-            },
-            "compositor_map_ms": 93.04126200004248,
-            "rust_marks_ms": {
-              "main_enter": 0.073,
-              "egl_vendor_selected": 1.221,
-              "font_worker_requested": 1.759,
-              "toolkit_enter": 1.792,
-              "font_worker_start": 1.9,
-              "app_state_start": 2.706,
-              "home_load_scheduled": 9.657,
-              "home_job_start": 9.787,
-              "font_worker_ready": 30.899,
-              "first_frame": 89.728,
-              "home_feed_decoded": 130.783,
-              "home_loaded": 137.804
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.98
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.58654,
-              "first_frame": 82.495477,
-              "home_loaded": 155.540602
-            },
-            "compositor_map_ms": 83.27832099894295,
-            "rust_marks_ms": {
-              "main_enter": 0.087,
-              "egl_vendor_selected": 1.601,
-              "font_worker_requested": 1.885,
-              "toolkit_enter": 1.905,
-              "font_worker_start": 2.093,
-              "app_state_start": 2.722,
-              "home_load_scheduled": 6.859,
-              "home_job_start": 6.906,
-              "font_worker_ready": 37.552,
-              "first_frame": 78.921,
-              "home_feed_decoded": 135.566,
-              "home_loaded": 151.973
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.98
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 1.660732,
-              "first_frame": 83.380748,
-              "home_loaded": 143.498241
-            },
-            "compositor_map_ms": 84.11666999745648,
-            "rust_marks_ms": {
-              "main_enter": 0.051,
-              "egl_vendor_selected": 0.677,
-              "font_worker_requested": 0.892,
-              "toolkit_enter": 0.9,
-              "font_worker_start": 0.907,
-              "app_state_start": 1.438,
-              "home_load_scheduled": 6.793,
-              "home_job_start": 7.307,
-              "font_worker_ready": 17.216,
-              "first_frame": 81.731,
-              "home_feed_decoded": 125.514,
-              "home_loaded": 141.857
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.67
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 2.943515,
-              "first_frame": 81.466403,
-              "home_loaded": 147.041915
-            },
-            "compositor_map_ms": 82.38672299921745,
-            "rust_marks_ms": {
-              "main_enter": 0.08,
-              "egl_vendor_selected": 2.161,
-              "font_worker_requested": 2.58,
-              "toolkit_enter": 2.601,
-              "font_worker_start": 2.665,
-              "app_state_start": 3.314,
-              "home_load_scheduled": 6.248,
-              "home_job_start": 6.302,
-              "font_worker_ready": 37.203,
-              "first_frame": 78.533,
-              "home_feed_decoded": 132.676,
-              "home_loaded": 144.114
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.45
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.090789,
-              "first_frame": 81.104352,
-              "home_loaded": 150.782664
-            },
-            "compositor_map_ms": 81.96203099942068,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 1.707,
-              "font_worker_requested": 2.044,
-              "toolkit_enter": 2.06,
-              "font_worker_start": 2.185,
-              "app_state_start": 3.024,
-              "home_load_scheduled": 7.116,
-              "home_job_start": 7.239,
-              "font_worker_ready": 40.504,
-              "first_frame": 78.03,
-              "home_feed_decoded": 136.151,
-              "home_loaded": 147.709
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.09
-          }
-        ],
-        "gpui": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 39.701829,
-              "first_frame": 286.851617,
-              "home_loaded": 447.49841
-            },
-            "compositor_map_ms": 294.75262599953567,
-            "rust_marks_ms": {
-              "main_enter": 0.096,
-              "egl_vendor_selected": 4.04,
-              "toolkit_enter": 4.346,
-              "font_registration_start": 46.681,
-              "font_registration_end": 49.038,
-              "component_init_start": 49.073,
-              "component_init_end": 53.983,
-              "window_open_requested": 54.064,
-              "app_state_start": 224.056,
-              "home_load_scheduled": 227.523,
-              "home_job_start": 227.729,
-              "first_frame": 247.163,
-              "window_open_returned": 247.168,
-              "home_feed_decoded": 348.293,
-              "home_loaded": 407.81
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 150.737
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.9
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 4.503482,
-              "first_frame": 114.79239,
-              "home_loaded": 302.135441
-            },
-            "compositor_map_ms": 122.29125100202509,
-            "rust_marks_ms": {
-              "main_enter": 0.128,
-              "egl_vendor_selected": 1.323,
-              "toolkit_enter": 1.556,
-              "font_registration_start": 21.304,
-              "font_registration_end": 21.368,
-              "component_init_start": 21.381,
-              "component_init_end": 23.628,
-              "window_open_requested": 23.74,
-              "app_state_start": 83.577,
-              "home_load_scheduled": 87.512,
-              "home_job_start": 87.52,
-              "first_frame": 110.301,
-              "window_open_returned": 110.306,
-              "home_feed_decoded": 222.878,
-              "home_loaded": 297.643
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 45.754
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.9
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 4.393098,
-              "first_frame": 111.361109,
-              "home_loaded": 302.841315
-            },
-            "compositor_map_ms": 119.90944300123374,
-            "rust_marks_ms": {
-              "main_enter": 0.102,
-              "egl_vendor_selected": 1.713,
-              "toolkit_enter": 2.01,
-              "font_registration_start": 21.711,
-              "font_registration_end": 21.776,
-              "component_init_start": 21.788,
-              "component_init_end": 24.372,
-              "window_open_requested": 24.491,
-              "app_state_start": 89.003,
-              "home_load_scheduled": 90.913,
-              "home_job_start": 90.993,
-              "first_frame": 106.979,
-              "window_open_returned": 106.984,
-              "home_feed_decoded": 221.129,
-              "home_loaded": 298.46
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 42.868
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.67
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 4.071991,
-              "first_frame": 123.917152,
-              "home_loaded": 306.842294
-            },
-            "compositor_map_ms": 132.0322009996744,
-            "rust_marks_ms": {
-              "main_enter": 0.09,
-              "egl_vendor_selected": 1.613,
-              "toolkit_enter": 1.849,
-              "font_registration_start": 19.984,
-              "font_registration_end": 20.07,
-              "component_init_start": 20.086,
-              "component_init_end": 22.773,
-              "window_open_requested": 22.915,
-              "app_state_start": 86.751,
-              "home_load_scheduled": 90.745,
-              "home_job_start": 90.747,
-              "first_frame": 119.856,
-              "window_open_returned": 119.861,
-              "home_feed_decoded": 227.967,
-              "home_loaded": 302.78
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 44.994
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.67
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 5.344523,
-              "first_frame": 108.958004,
-              "home_loaded": 291.323692
-            },
-            "compositor_map_ms": 117.69862800065312,
-            "rust_marks_ms": {
-              "main_enter": 0.11,
-              "egl_vendor_selected": 1.361,
-              "toolkit_enter": 1.668,
-              "font_registration_start": 19.775,
-              "font_registration_end": 19.821,
-              "component_init_start": 19.83,
-              "component_init_end": 21.703,
-              "window_open_requested": 21.801,
-              "app_state_start": 84.632,
-              "home_load_scheduled": 86.645,
-              "home_job_start": 86.71,
-              "first_frame": 103.625,
-              "window_open_returned": 103.63,
-              "home_feed_decoded": 212.311,
-              "home_loaded": 285.99
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 43.121
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.45
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 4.029022,
-              "first_frame": 113.333701,
-              "home_loaded": 302.106855
-            },
-            "compositor_map_ms": 121.37564899967401,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 1.399,
-              "toolkit_enter": 1.615,
-              "font_registration_start": 21.985,
-              "font_registration_end": 22.077,
-              "component_init_start": 22.095,
-              "component_init_end": 24.841,
-              "window_open_requested": 24.963,
-              "app_state_start": 91.955,
-              "home_load_scheduled": 93.786,
-              "home_job_start": 93.89,
-              "first_frame": 109.315,
-              "window_open_returned": 109.32,
-              "home_feed_decoded": 221.337,
-              "home_loaded": 298.088
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 43.201
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.09
-          }
-        ],
-        "rune": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 20.030156,
-              "home_loaded": 325.081468,
-              "first_frame": 325.245202
-            },
-            "compositor_map_ms": 324.8603860010917,
-            "rust_marks_ms": {
-              "main_enter": 0.07,
-              "egl_vendor_selected": 2.63,
-              "toolkit_enter": 6.493,
-              "app_state_start": 18.417,
-              "home_load_scheduled": 20.9,
-              "home_job_start": 21.006,
-              "home_feed_decoded": 156.944,
-              "home_loaded": 305.063,
-              "first_frame": 305.229
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.9
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 3.223988,
-              "first_frame": 52.855218,
-              "home_loaded": 154.444701
-            },
-            "compositor_map_ms": 52.68943000191939,
-            "rust_marks_ms": {
-              "main_enter": 0.096,
-              "egl_vendor_selected": 1.691,
-              "toolkit_enter": 2.055,
-              "app_state_start": 3.672,
-              "home_load_scheduled": 7.937,
-              "home_job_start": 8.197,
-              "first_frame": 49.646,
-              "home_feed_decoded": 139.82,
-              "home_loaded": 151.232
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.98
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.23465,
-              "first_frame": 59.895815,
-              "home_loaded": 148.259335
-            },
-            "compositor_map_ms": 59.01067399827298,
-            "rust_marks_ms": {
-              "main_enter": 0.074,
-              "egl_vendor_selected": 1.643,
-              "toolkit_enter": 2.01,
-              "app_state_start": 3.387,
-              "home_load_scheduled": 7.69,
-              "home_job_start": 7.937,
-              "first_frame": 56.666,
-              "home_feed_decoded": 133.256,
-              "home_loaded": 145.036
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.98
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.384729,
-              "first_frame": 62.167139,
-              "home_loaded": 149.184425
-            },
-            "compositor_map_ms": 61.82927099871449,
-            "rust_marks_ms": {
-              "main_enter": 0.088,
-              "egl_vendor_selected": 1.281,
-              "toolkit_enter": 1.584,
-              "app_state_start": 3.115,
-              "home_load_scheduled": 7.188,
-              "home_job_start": 7.444,
-              "first_frame": 58.791,
-              "home_feed_decoded": 134.944,
-              "home_loaded": 145.814
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 4.67
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 3.154304,
-              "first_frame": 51.063296,
-              "home_loaded": 157.842074
-            },
-            "compositor_map_ms": 49.58865399748902,
-            "rust_marks_ms": {
-              "main_enter": 0.086,
-              "egl_vendor_selected": 2.579,
-              "toolkit_enter": 2.88,
-              "app_state_start": 4.315,
-              "home_load_scheduled": 8.621,
-              "home_job_start": 8.681,
-              "first_frame": 47.914,
-              "home_feed_decoded": 143.992,
-              "home_loaded": 154.699
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 4.45
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.72997,
-              "first_frame": 63.295828,
-              "home_loaded": 150.72572
-            },
-            "compositor_map_ms": 62.36855200040736,
-            "rust_marks_ms": {
-              "main_enter": 0.093,
-              "egl_vendor_selected": 1.721,
-              "toolkit_enter": 2.078,
-              "app_state_start": 3.972,
-              "home_load_scheduled": 8.407,
-              "home_job_start": 8.59,
-              "first_frame": 59.572,
-              "home_feed_decoded": 136.418,
-              "home_loaded": 147.007
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 4.45
-          }
-        ]
-      }
+    "shipped_defaults": {
+     "iced": "full",
+     "gpui": "full",
+     "rune": "off"
     },
-    {
-      "receipt_directory": ".cache/iso-test/out/fair-gzscchtW",
-      "setup": {
-        "label": "startup-clock-nvidia-prewarmed-delay96",
-        "rounds": 6,
-        "apps": [
-          "iced",
-          "gpui",
-          "rune"
-        ],
-        "slots": [
-          "startup:full"
-        ],
-        "max_load": 5.0,
-        "renderer": "nvidia",
-        "gpu_prewarm": true,
-        "fixture_delay_ms": "96",
-        "machine": {
-          "loadavg": [
-            2.33,
-            2.57,
-            2.94
-          ],
-          "ac": true,
-          "governor": "powersave",
-          "energy_performance_preference": "balance_performance",
-          "platform_profile": null
-        },
-        "shipped_defaults": {
-          "iced": "full",
-          "gpui": "full",
-          "rune": "off"
-        },
-        "nproc": 16,
-        "cpu": "Intel(R) Core(TM) Ultra 7 255H",
-        "egl_vendor_manifests": "/usr/share/glvnd/egl_vendor.d/50_mesa.json:/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
-        "compositor_renderer": "vulkan"
+    "nproc": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H"
+   },
+   "samples": {
+    "gpui": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 5.002778,
+       "first_frame": 273.014371,
+       "home_loaded": 443.186388
       },
-      "samples": {
-        "iced": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 2.724001,
-              "first_frame": 349.820417,
-              "home_loaded": 354.53195
-            },
-            "compositor_map_ms": 351.083886998822,
-            "rust_marks_ms": {
-              "main_enter": 0.058,
-              "egl_vendor_selected": 0.168,
-              "font_worker_requested": 0.571,
-              "toolkit_enter": 0.594,
-              "font_worker_start": 0.632,
-              "app_state_start": 1.995,
-              "home_load_scheduled": 7.146,
-              "home_job_start": 7.208,
-              "font_worker_ready": 31.203,
-              "home_feed_decoded": 138.799,
-              "first_frame": 347.105,
-              "home_loaded": 351.817
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.33,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 2.755465,
-              "first_frame": 221.285464,
-              "home_loaded": 232.363424
-            },
-            "compositor_map_ms": 222.3227329996007,
-            "rust_marks_ms": {
-              "main_enter": 0.064,
-              "egl_vendor_selected": 0.184,
-              "font_worker_requested": 0.635,
-              "toolkit_enter": 0.653,
-              "font_worker_start": 1.028,
-              "app_state_start": 1.98,
-              "home_load_scheduled": 8.261,
-              "home_job_start": 8.414,
-              "font_worker_ready": 28.951,
-              "home_feed_decoded": 136.199,
-              "first_frame": 218.545,
-              "home_loaded": 229.622
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.05,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 2.717639,
-              "first_frame": 236.077268,
-              "home_loaded": 247.082267
-            },
-            "compositor_map_ms": 237.08466600146494,
-            "rust_marks_ms": {
-              "main_enter": 0.085,
-              "egl_vendor_selected": 0.199,
-              "font_worker_requested": 0.616,
-              "toolkit_enter": 0.636,
-              "font_worker_start": 0.745,
-              "app_state_start": 2.198,
-              "home_load_scheduled": 8.606,
-              "home_job_start": 8.664,
-              "font_worker_ready": 27.527,
-              "home_feed_decoded": 137.248,
-              "first_frame": 233.375,
-              "home_loaded": 244.38
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.09,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.277413,
-              "first_frame": 239.389668,
-              "home_loaded": 245.518481
-            },
-            "compositor_map_ms": 235.8553669982939,
-            "rust_marks_ms": {
-              "main_enter": 0.094,
-              "egl_vendor_selected": 0.229,
-              "font_worker_requested": 0.695,
-              "toolkit_enter": 0.714,
-              "font_worker_start": 0.818,
-              "app_state_start": 2.73,
-              "home_load_scheduled": 9.799,
-              "home_job_start": 9.84,
-              "font_worker_ready": 28.044,
-              "home_feed_decoded": 129.826,
-              "first_frame": 236.125,
-              "home_loaded": 242.252
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.92,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 2.423188,
-              "first_frame": 215.312348,
-              "home_loaded": 219.877086
-            },
-            "compositor_map_ms": 211.67373500065878,
-            "rust_marks_ms": {
-              "main_enter": 0.062,
-              "egl_vendor_selected": 0.182,
-              "font_worker_requested": 0.602,
-              "toolkit_enter": 0.623,
-              "font_worker_start": 0.646,
-              "app_state_start": 2.336,
-              "home_load_scheduled": 6.367,
-              "home_job_start": 6.427,
-              "font_worker_ready": 29.239,
-              "home_feed_decoded": 133.031,
-              "first_frame": 212.898,
-              "home_loaded": 217.463
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.94,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 2.354039,
-              "first_frame": 219.520194,
-              "home_loaded": 233.169509
-            },
-            "compositor_map_ms": 220.48830600033398,
-            "rust_marks_ms": {
-              "main_enter": 0.084,
-              "egl_vendor_selected": 0.176,
-              "font_worker_requested": 0.552,
-              "toolkit_enter": 0.568,
-              "font_worker_start": 0.575,
-              "app_state_start": 1.824,
-              "home_load_scheduled": 5.205,
-              "home_job_start": 5.253,
-              "font_worker_ready": 14.296,
-              "home_feed_decoded": 128.778,
-              "first_frame": 217.181,
-              "home_loaded": 230.833
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.67,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          }
-        ],
-        "gpui": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 36.72984,
-              "first_frame": 680.003235,
-              "home_loaded": 855.628471
-            },
-            "compositor_map_ms": 684.9796229980711,
-            "rust_marks_ms": {
-              "main_enter": 0.059,
-              "egl_vendor_selected": 1.414,
-              "toolkit_enter": 3.37,
-              "font_registration_start": 31.948,
-              "font_registration_end": 32.028,
-              "component_init_start": 32.042,
-              "component_init_end": 38.904,
-              "window_open_requested": 38.983,
-              "app_state_start": 607.131,
-              "home_load_scheduled": 611.856,
-              "home_job_start": 611.974,
-              "first_frame": 643.288,
-              "window_open_returned": 643.301,
-              "home_feed_decoded": 749.647,
-              "home_loaded": 818.907
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 465.456
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.33,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 3.826659,
-              "first_frame": 286.981777,
-              "home_loaded": 457.741594
-            },
-            "compositor_map_ms": 290.24628000115626,
-            "rust_marks_ms": {
-              "main_enter": 0.092,
-              "egl_vendor_selected": 0.239,
-              "toolkit_enter": 0.599,
-              "font_registration_start": 24.502,
-              "font_registration_end": 24.569,
-              "component_init_start": 24.582,
-              "component_init_end": 27.002,
-              "window_open_requested": 27.13,
-              "app_state_start": 252.77,
-              "home_load_scheduled": 256.783,
-              "home_job_start": 256.841,
-              "first_frame": 283.165,
-              "window_open_returned": 283.17,
-              "home_feed_decoded": 383.705,
-              "home_loaded": 453.925
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 205.147
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.15,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 4.148018,
-              "first_frame": 270.741074,
-              "home_loaded": 456.292164
-            },
-            "compositor_map_ms": 273.8920270021481,
-            "rust_marks_ms": {
-              "main_enter": 0.083,
-              "egl_vendor_selected": 0.205,
-              "toolkit_enter": 0.549,
-              "font_registration_start": 23.61,
-              "font_registration_end": 23.701,
-              "component_init_start": 23.724,
-              "component_init_end": 27.142,
-              "window_open_requested": 27.338,
-              "app_state_start": 250.035,
-              "home_load_scheduled": 251.86,
-              "home_job_start": 251.861,
-              "first_frame": 266.602,
-              "window_open_returned": 266.607,
-              "home_feed_decoded": 376.864,
-              "home_loaded": 452.153
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 210.884
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.09,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 4.816171,
-              "first_frame": 281.309936,
-              "home_loaded": 442.261339
-            },
-            "compositor_map_ms": 283.8341440001386,
-            "rust_marks_ms": {
-              "main_enter": 0.087,
-              "egl_vendor_selected": 0.224,
-              "toolkit_enter": 0.611,
-              "font_registration_start": 20.604,
-              "font_registration_end": 20.689,
-              "component_init_start": 20.706,
-              "component_init_end": 23.826,
-              "window_open_requested": 24.031,
-              "app_state_start": 258.519,
-              "home_load_scheduled": 260.493,
-              "home_job_start": 260.56,
-              "first_frame": 276.505,
-              "window_open_returned": 276.512,
-              "home_feed_decoded": 378.992,
-              "home_loaded": 437.455
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 220.64
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.92,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 4.82668,
-              "first_frame": 311.028562,
-              "home_loaded": 480.719604
-            },
-            "compositor_map_ms": 314.4039819999307,
-            "rust_marks_ms": {
-              "main_enter": 0.094,
-              "egl_vendor_selected": 0.24,
-              "toolkit_enter": 0.579,
-              "font_registration_start": 25.574,
-              "font_registration_end": 25.641,
-              "component_init_start": 25.653,
-              "component_init_end": 28.035,
-              "window_open_requested": 28.155,
-              "app_state_start": 273.223,
-              "home_load_scheduled": 275.093,
-              "home_job_start": 275.241,
-              "first_frame": 306.212,
-              "window_open_returned": 306.221,
-              "home_feed_decoded": 402.844,
-              "home_loaded": 475.902
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 234.06
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.85,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.833269,
-              "first_frame": 273.540573,
-              "home_loaded": 460.612918
-            },
-            "compositor_map_ms": 276.7673399976047,
-            "rust_marks_ms": {
-              "main_enter": 0.063,
-              "egl_vendor_selected": 0.191,
-              "toolkit_enter": 0.532,
-              "font_registration_start": 24.641,
-              "font_registration_end": 24.705,
-              "component_init_start": 24.718,
-              "component_init_end": 27.255,
-              "window_open_requested": 27.368,
-              "app_state_start": 251.977,
-              "home_load_scheduled": 253.833,
-              "home_job_start": 253.9,
-              "first_frame": 269.716,
-              "window_open_returned": 269.721,
-              "home_feed_decoded": 385.619,
-              "home_loaded": 456.788
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 213.23
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 3.67,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
-            "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
-          }
-        ],
-        "rune": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 3.407383,
-              "home_loaded": 752.121223,
-              "first_frame": 755.48459
-            },
-            "compositor_map_ms": 753.1763979968673,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 0.208,
-              "toolkit_enter": 0.844,
-              "app_state_start": 6.033,
-              "home_load_scheduled": 12.286,
-              "home_job_start": 12.409,
-              "home_feed_decoded": 130.53,
-              "home_loaded": 748.719,
-              "first_frame": 752.089
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.15,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 2.999596,
-              "home_loaded": 219.483695,
-              "first_frame": 219.553802
-            },
-            "compositor_map_ms": 220.71452100135502,
-            "rust_marks_ms": {
-              "main_enter": 0.076,
-              "egl_vendor_selected": 0.223,
-              "toolkit_enter": 0.752,
-              "app_state_start": 5.841,
-              "home_load_scheduled": 12.292,
-              "home_job_start": 12.366,
-              "home_feed_decoded": 136.614,
-              "home_loaded": 216.489,
-              "first_frame": 216.558
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.15,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 2.868467,
-              "home_loaded": 221.100039,
-              "first_frame": 221.171925
-            },
-            "compositor_map_ms": 221.98300799936987,
-            "rust_marks_ms": {
-              "main_enter": 0.07,
-              "egl_vendor_selected": 0.192,
-              "toolkit_enter": 0.7,
-              "app_state_start": 4.953,
-              "home_load_scheduled": 12.114,
-              "home_job_start": 12.124,
-              "home_feed_decoded": 141.502,
-              "home_loaded": 218.236,
-              "first_frame": 218.308
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 2.05,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.088456,
-              "home_loaded": 224.155274,
-              "first_frame": 224.771859
-            },
-            "compositor_map_ms": 224.8278869992646,
-            "rust_marks_ms": {
-              "main_enter": 0.074,
-              "egl_vendor_selected": 0.2,
-              "toolkit_enter": 0.698,
-              "app_state_start": 5.501,
-              "home_load_scheduled": 9.456,
-              "home_job_start": 9.499,
-              "home_feed_decoded": 149.748,
-              "home_loaded": 221.072,
-              "first_frame": 221.688
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 2.92,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 3.218753,
-              "home_loaded": 213.564782,
-              "first_frame": 213.635666
-            },
-            "compositor_map_ms": 214.49476199995843,
-            "rust_marks_ms": {
-              "main_enter": 0.09,
-              "egl_vendor_selected": 0.237,
-              "toolkit_enter": 0.818,
-              "app_state_start": 5.675,
-              "home_load_scheduled": 9.818,
-              "home_job_start": 9.844,
-              "home_feed_decoded": 146.679,
-              "home_loaded": 210.354,
-              "first_frame": 210.425
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 2.85,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 2.728356,
-              "home_loaded": 235.562331,
-              "first_frame": 235.631451
-            },
-            "compositor_map_ms": 235.53971200090018,
-            "rust_marks_ms": {
-              "main_enter": 0.075,
-              "egl_vendor_selected": 0.229,
-              "toolkit_enter": 0.702,
-              "app_state_start": 5.818,
-              "home_load_scheduled": 9.873,
-              "home_job_start": 9.882,
-              "home_feed_decoded": 135.178,
-              "home_loaded": 232.839,
-              "first_frame": 232.907
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 2.94,
-            "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
-          }
-        ]
-      }
+      "compositor_map_ms": 283.8784600025974,
+      "rust_marks_ms": {
+       "main_enter": 0.088,
+       "egl_vendor_selected": 1.424,
+       "toolkit_enter": 1.758,
+       "font_registration_start": 26.772,
+       "font_registration_end": 26.832,
+       "component_init_start": 26.849,
+       "component_init_end": 29.393,
+       "window_open_requested": 29.52,
+       "app_state_start": 226.087,
+       "home_load_scheduled": 230.712,
+       "home_job_start": 230.792,
+       "first_frame": 268.025,
+       "window_open_returned": 268.034,
+       "home_feed_decoded": 356.769,
+       "home_loaded": 438.197
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 177.171
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.64,
+      "session": "a"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 5.192266,
+       "first_frame": 134.945199,
+       "home_loaded": 325.0212
+      },
+      "compositor_map_ms": 146.19289899928845,
+      "rust_marks_ms": {
+       "main_enter": 0.084,
+       "egl_vendor_selected": 1.371,
+       "toolkit_enter": 1.645,
+       "font_registration_start": 26.023,
+       "font_registration_end": 26.077,
+       "component_init_start": 26.093,
+       "component_init_end": 28.555,
+       "window_open_requested": 28.68,
+       "app_state_start": 106.541,
+       "home_load_scheduled": 108.733,
+       "home_job_start": 108.736,
+       "first_frame": 129.766,
+       "window_open_returned": 129.771,
+       "home_feed_decoded": 236.353,
+       "home_loaded": 319.842
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 63.282
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.67,
+      "session": "a"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 5.00808,
+       "first_frame": 159.240497,
+       "home_loaded": 351.892406
+      },
+      "compositor_map_ms": 171.14581499845372,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.576,
+       "toolkit_enter": 1.842,
+       "font_registration_start": 26.358,
+       "font_registration_end": 26.411,
+       "component_init_start": 26.427,
+       "component_init_end": 28.793,
+       "window_open_requested": 28.906,
+       "app_state_start": 131.477,
+       "home_load_scheduled": 133.748,
+       "home_job_start": 133.841,
+       "first_frame": 154.246,
+       "window_open_returned": 154.251,
+       "home_feed_decoded": 264.833,
+       "home_loaded": 346.897
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 83.366
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.7,
+      "session": "a"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.774849,
+       "first_frame": 163.303066,
+       "home_loaded": 355.99266
+      },
+      "compositor_map_ms": 174.59005500131752,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.353,
+       "toolkit_enter": 1.644,
+       "font_registration_start": 25.807,
+       "font_registration_end": 25.864,
+       "component_init_start": 25.88,
+       "component_init_end": 28.554,
+       "window_open_requested": 28.67,
+       "app_state_start": 136.632,
+       "home_load_scheduled": 138.848,
+       "home_job_start": 138.909,
+       "first_frame": 158.54,
+       "window_open_returned": 158.545,
+       "home_feed_decoded": 270.369,
+       "home_loaded": 351.23
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 89.772
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.12,
+      "session": "a"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 4.918815,
+       "first_frame": 163.077212,
+       "home_loaded": 354.010379
+      },
+      "compositor_map_ms": 173.6848309992638,
+      "rust_marks_ms": {
+       "main_enter": 0.078,
+       "egl_vendor_selected": 1.365,
+       "toolkit_enter": 1.668,
+       "font_registration_start": 25.784,
+       "font_registration_end": 25.853,
+       "component_init_start": 25.87,
+       "component_init_end": 28.428,
+       "window_open_requested": 28.557,
+       "app_state_start": 136.223,
+       "home_load_scheduled": 138.657,
+       "home_job_start": 138.659,
+       "first_frame": 158.169,
+       "window_open_returned": 158.174,
+       "home_feed_decoded": 268.586,
+       "home_loaded": 349.102
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 88.218
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.12,
+      "session": "a"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 5.481476,
+       "first_frame": 147.904427,
+       "home_loaded": 371.398353
+      },
+      "compositor_map_ms": 159.68047400019714,
+      "rust_marks_ms": {
+       "main_enter": 0.092,
+       "egl_vendor_selected": 1.577,
+       "toolkit_enter": 1.894,
+       "font_registration_start": 26.922,
+       "font_registration_end": 26.985,
+       "component_init_start": 27.001,
+       "component_init_end": 29.322,
+       "window_open_requested": 29.441,
+       "app_state_start": 119.966,
+       "home_job_start": 122.19,
+       "home_load_scheduled": 122.196,
+       "first_frame": 142.435,
+       "window_open_returned": 142.44,
+       "home_feed_decoded": 280.655,
+       "home_loaded": 365.929
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 72.164
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.03,
+      "session": "a"
+     },
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 5.055114,
+       "first_frame": 277.008115,
+       "home_loaded": 455.201349
+      },
+      "compositor_map_ms": 288.0345049998141,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.672,
+       "toolkit_enter": 1.991,
+       "font_registration_start": 26.28,
+       "font_registration_end": 26.34,
+       "component_init_start": 26.356,
+       "component_init_end": 28.808,
+       "window_open_requested": 28.92,
+       "app_state_start": 230.327,
+       "home_load_scheduled": 234.938,
+       "home_job_start": 234.942,
+       "first_frame": 271.966,
+       "window_open_returned": 271.974,
+       "home_feed_decoded": 370.686,
+       "home_loaded": 450.158
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 185.095
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.07,
+      "session": "b"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 5.775951,
+       "first_frame": 132.793783,
+       "home_loaded": 328.148713
+      },
+      "compositor_map_ms": 143.7678180009243,
+      "rust_marks_ms": {
+       "main_enter": 0.123,
+       "egl_vendor_selected": 1.534,
+       "toolkit_enter": 1.925,
+       "font_registration_start": 25.461,
+       "font_registration_end": 25.51,
+       "component_init_start": 25.523,
+       "component_init_end": 27.754,
+       "window_open_requested": 27.921,
+       "app_state_start": 102.304,
+       "home_load_scheduled": 104.705,
+       "home_job_start": 104.807,
+       "first_frame": 127.03,
+       "window_open_returned": 127.038,
+       "home_feed_decoded": 235.805,
+       "home_loaded": 322.385
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 58.01
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.14,
+      "session": "b"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 4.944204,
+       "first_frame": 182.596593,
+       "home_loaded": 361.120187
+      },
+      "compositor_map_ms": 193.3603929974197,
+      "rust_marks_ms": {
+       "main_enter": 0.083,
+       "egl_vendor_selected": 1.457,
+       "toolkit_enter": 1.722,
+       "font_registration_start": 26.045,
+       "font_registration_end": 26.103,
+       "component_init_start": 26.122,
+       "component_init_end": 28.636,
+       "window_open_requested": 28.762,
+       "app_state_start": 137.885,
+       "home_load_scheduled": 142.286,
+       "home_job_start": 142.337,
+       "first_frame": 177.665,
+       "window_open_returned": 177.67,
+       "home_feed_decoded": 274.882,
+       "home_loaded": 356.188
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 90.375
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.05,
+      "session": "b"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 5.328094,
+       "first_frame": 124.816507,
+       "home_loaded": 320.396279
+      },
+      "compositor_map_ms": 134.77604500076268,
+      "rust_marks_ms": {
+       "main_enter": 0.08,
+       "egl_vendor_selected": 1.347,
+       "toolkit_enter": 1.614,
+       "font_registration_start": 26.491,
+       "font_registration_end": 26.551,
+       "component_init_start": 26.565,
+       "component_init_end": 28.783,
+       "window_open_requested": 28.892,
+       "app_state_start": 96.833,
+       "home_load_scheduled": 99.134,
+       "home_job_start": 99.271,
+       "first_frame": 119.499,
+       "window_open_returned": 119.504,
+       "home_feed_decoded": 228.871,
+       "home_loaded": 315.078
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 51.968
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 5.175705,
+       "first_frame": 170.461421,
+       "home_loaded": 370.378067
+      },
+      "compositor_map_ms": 181.58568999933777,
+      "rust_marks_ms": {
+       "main_enter": 0.077,
+       "egl_vendor_selected": 1.62,
+       "toolkit_enter": 1.912,
+       "font_registration_start": 25.987,
+       "font_registration_end": 26.063,
+       "component_init_start": 26.087,
+       "component_init_end": 28.607,
+       "window_open_requested": 28.721,
+       "app_state_start": 143.682,
+       "home_load_scheduled": 146.123,
+       "home_job_start": 146.14,
+       "first_frame": 165.295,
+       "window_open_returned": 165.3,
+       "home_feed_decoded": 281.992,
+       "home_loaded": 365.211
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 95.476
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 5.170644,
+       "first_frame": 179.623023,
+       "home_loaded": 358.473921
+      },
+      "compositor_map_ms": 190.83875800060923,
+      "rust_marks_ms": {
+       "main_enter": 0.093,
+       "egl_vendor_selected": 1.603,
+       "toolkit_enter": 1.891,
+       "font_registration_start": 26.222,
+       "font_registration_end": 26.299,
+       "component_init_start": 26.32,
+       "component_init_end": 29.003,
+       "window_open_requested": 29.133,
+       "app_state_start": 135.696,
+       "home_job_start": 140.166,
+       "home_load_scheduled": 140.194,
+       "first_frame": 174.465,
+       "window_open_returned": 174.47,
+       "home_feed_decoded": 271.182,
+       "home_loaded": 353.316
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 87.0
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     }
+    ],
+    "iced": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 4.037745,
+       "first_frame": 154.928169,
+       "home_loaded": 163.188758
+      },
+      "compositor_map_ms": 155.89390500099398,
+      "rust_marks_ms": {
+       "main_enter": 0.102,
+       "egl_vendor_selected": 1.563,
+       "font_worker_requested": 2.013,
+       "toolkit_enter": 2.028,
+       "font_worker_start": 2.072,
+       "app_state_start": 2.969,
+       "home_load_scheduled": 9.593,
+       "home_job_start": 9.664,
+       "font_worker_ready": 41.285,
+       "home_feed_decoded": 137.237,
+       "first_frame": 150.904,
+       "home_loaded": 159.165
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.64,
+      "session": "a"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.935136,
+       "first_frame": 105.240435,
+       "home_loaded": 152.873976
+      },
+      "compositor_map_ms": 106.34902600213536,
+      "rust_marks_ms": {
+       "main_enter": 0.107,
+       "egl_vendor_selected": 1.716,
+       "font_worker_requested": 2.258,
+       "toolkit_enter": 2.283,
+       "font_worker_start": 2.331,
+       "app_state_start": 3.311,
+       "home_load_scheduled": 8.464,
+       "home_job_start": 8.547,
+       "font_worker_ready": 45.795,
+       "first_frame": 101.323,
+       "home_feed_decoded": 137.475,
+       "home_loaded": 148.962
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.7,
+      "session": "a"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.841428,
+       "first_frame": 113.70512,
+       "home_loaded": 164.359021
+      },
+      "compositor_map_ms": 114.60668399740825,
+      "rust_marks_ms": {
+       "main_enter": 0.099,
+       "egl_vendor_selected": 1.643,
+       "font_worker_requested": 2.117,
+       "toolkit_enter": 2.141,
+       "font_worker_start": 2.181,
+       "app_state_start": 3.028,
+       "home_load_scheduled": 7.983,
+       "home_job_start": 8.037,
+       "font_worker_ready": 43.913,
+       "first_frame": 109.887,
+       "home_feed_decoded": 139.201,
+       "home_loaded": 160.54
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.7,
+      "session": "a"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.869134,
+       "first_frame": 83.187407,
+       "home_loaded": 146.501492
+      },
+      "compositor_map_ms": 84.02722500250093,
+      "rust_marks_ms": {
+       "main_enter": 0.101,
+       "egl_vendor_selected": 1.492,
+       "font_worker_requested": 1.932,
+       "toolkit_enter": 1.947,
+       "font_worker_start": 1.992,
+       "app_state_start": 2.87,
+       "home_load_scheduled": 8.097,
+       "home_job_start": 8.184,
+       "font_worker_ready": 42.286,
+       "first_frame": 79.335,
+       "home_feed_decoded": 129.435,
+       "home_loaded": 142.659
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.12,
+      "session": "a"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.726634,
+       "first_frame": 102.736156,
+       "home_loaded": 151.614343
+      },
+      "compositor_map_ms": 103.70304699972621,
+      "rust_marks_ms": {
+       "main_enter": 0.112,
+       "egl_vendor_selected": 1.587,
+       "font_worker_requested": 2.093,
+       "toolkit_enter": 2.108,
+       "font_worker_start": 2.156,
+       "app_state_start": 3.06,
+       "home_load_scheduled": 8.058,
+       "home_job_start": 8.124,
+       "font_worker_ready": 45.694,
+       "first_frame": 99.033,
+       "home_feed_decoded": 130.142,
+       "home_loaded": 147.91
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.03,
+      "session": "a"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.779784,
+       "first_frame": 111.617142,
+       "home_loaded": 162.021996
+      },
+      "compositor_map_ms": 112.70921499817632,
+      "rust_marks_ms": {
+       "main_enter": 0.101,
+       "egl_vendor_selected": 1.54,
+       "font_worker_requested": 2.023,
+       "toolkit_enter": 2.041,
+       "font_worker_start": 2.082,
+       "app_state_start": 2.963,
+       "home_load_scheduled": 8.03,
+       "home_job_start": 8.099,
+       "font_worker_ready": 44.746,
+       "first_frame": 107.859,
+       "home_feed_decoded": 135.034,
+       "home_loaded": 158.265
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.03,
+      "session": "a"
+     },
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 3.421208,
+       "first_frame": 141.617996,
+       "home_loaded": 152.567158
+      },
+      "compositor_map_ms": 143.0137340030342,
+      "rust_marks_ms": {
+       "main_enter": 0.111,
+       "egl_vendor_selected": 1.588,
+       "font_worker_requested": 2.031,
+       "toolkit_enter": 2.053,
+       "font_worker_start": 2.119,
+       "app_state_start": 2.931,
+       "home_load_scheduled": 9.423,
+       "home_job_start": 9.482,
+       "font_worker_ready": 42.088,
+       "first_frame": 138.211,
+       "home_feed_decoded": 140.958,
+       "home_loaded": 149.16
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.07,
+      "session": "b"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.886716,
+       "first_frame": 110.525168,
+       "home_loaded": 146.251314
+      },
+      "compositor_map_ms": 111.59690700151259,
+      "rust_marks_ms": {
+       "main_enter": 0.111,
+       "egl_vendor_selected": 1.602,
+       "font_worker_requested": 2.063,
+       "toolkit_enter": 2.079,
+       "font_worker_start": 2.12,
+       "app_state_start": 2.99,
+       "home_load_scheduled": 7.905,
+       "home_job_start": 7.984,
+       "font_worker_ready": 47.871,
+       "first_frame": 106.661,
+       "home_feed_decoded": 131.259,
+       "home_loaded": 142.386
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.05,
+      "session": "b"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.936156,
+       "first_frame": 101.82147,
+       "home_loaded": 154.513907
+      },
+      "compositor_map_ms": 102.66367599979276,
+      "rust_marks_ms": {
+       "main_enter": 0.108,
+       "egl_vendor_selected": 1.59,
+       "font_worker_requested": 2.074,
+       "toolkit_enter": 2.096,
+       "font_worker_start": 2.144,
+       "app_state_start": 2.973,
+       "home_load_scheduled": 7.918,
+       "home_job_start": 7.988,
+       "font_worker_ready": 44.176,
+       "first_frame": 97.907,
+       "home_feed_decoded": 138.719,
+       "home_loaded": 150.598
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.05,
+      "session": "b"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.361766,
+       "first_frame": 107.534164,
+       "home_loaded": 159.291146
+      },
+      "compositor_map_ms": 108.33069300133502,
+      "rust_marks_ms": {
+       "main_enter": 0.121,
+       "egl_vendor_selected": 1.661,
+       "font_worker_requested": 2.105,
+       "toolkit_enter": 2.12,
+       "font_worker_start": 2.193,
+       "app_state_start": 3.045,
+       "home_load_scheduled": 8.021,
+       "home_job_start": 8.059,
+       "font_worker_ready": 45.136,
+       "first_frame": 103.195,
+       "home_feed_decoded": 140.985,
+       "home_loaded": 154.953
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.824743,
+       "first_frame": 106.894134,
+       "home_loaded": 157.338722
+      },
+      "compositor_map_ms": 107.86364800151205,
+      "rust_marks_ms": {
+       "main_enter": 0.093,
+       "egl_vendor_selected": 1.553,
+       "font_worker_requested": 2.059,
+       "toolkit_enter": 2.082,
+       "font_worker_start": 2.197,
+       "app_state_start": 2.983,
+       "home_load_scheduled": 7.982,
+       "home_job_start": 8.028,
+       "font_worker_ready": 45.434,
+       "first_frame": 103.092,
+       "home_feed_decoded": 138.306,
+       "home_loaded": 153.537
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.872438,
+       "first_frame": 106.466788,
+       "home_loaded": 157.31903
+      },
+      "compositor_map_ms": 107.41716100164922,
+      "rust_marks_ms": {
+       "main_enter": 0.093,
+       "egl_vendor_selected": 1.571,
+       "font_worker_requested": 2.013,
+       "toolkit_enter": 2.03,
+       "font_worker_start": 2.071,
+       "app_state_start": 2.926,
+       "home_load_scheduled": 8.152,
+       "home_job_start": 8.241,
+       "font_worker_ready": 44.542,
+       "first_frame": 102.617,
+       "home_feed_decoded": 136.18,
+       "home_loaded": 153.469
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     }
+    ],
+    "rune": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 4.897186,
+       "home_loaded": 331.85284,
+       "first_frame": 332.033039
+      },
+      "compositor_map_ms": 331.3802649972786,
+      "rust_marks_ms": {
+       "main_enter": 0.111,
+       "egl_vendor_selected": 1.685,
+       "toolkit_enter": 2.122,
+       "app_state_start": 3.541,
+       "home_load_scheduled": 12.304,
+       "home_job_start": 12.334,
+       "home_feed_decoded": 143.533,
+       "home_loaded": 326.97,
+       "first_frame": 327.146
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.67,
+      "session": "a"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 4.265003,
+       "first_frame": 77.149555,
+       "home_loaded": 155.415097
+      },
+      "compositor_map_ms": 77.0402149973961,
+      "rust_marks_ms": {
+       "main_enter": 0.094,
+       "egl_vendor_selected": 1.57,
+       "toolkit_enter": 1.959,
+       "app_state_start": 3.254,
+       "home_load_scheduled": 8.431,
+       "home_job_start": 8.506,
+       "first_frame": 72.896,
+       "home_feed_decoded": 139.695,
+       "home_loaded": 151.162
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.67,
+      "session": "a"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.967111,
+       "first_frame": 76.98107,
+       "home_loaded": 157.389329
+      },
+      "compositor_map_ms": 76.56255999972927,
+      "rust_marks_ms": {
+       "main_enter": 0.082,
+       "egl_vendor_selected": 1.515,
+       "toolkit_enter": 1.931,
+       "app_state_start": 3.201,
+       "home_load_scheduled": 8.302,
+       "home_job_start": 8.402,
+       "first_frame": 73.026,
+       "home_feed_decoded": 140.168,
+       "home_loaded": 153.433
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.7,
+      "session": "a"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.067799,
+       "first_frame": 79.087072,
+       "home_loaded": 154.961593
+      },
+      "compositor_map_ms": 78.68604499890353,
+      "rust_marks_ms": {
+       "main_enter": 0.095,
+       "egl_vendor_selected": 1.553,
+       "toolkit_enter": 1.944,
+       "app_state_start": 3.237,
+       "home_load_scheduled": 8.033,
+       "home_job_start": 8.054,
+       "first_frame": 75.028,
+       "home_feed_decoded": 138.192,
+       "home_loaded": 150.905
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.12,
+      "session": "a"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 4.194064,
+       "first_frame": 78.35871,
+       "home_loaded": 154.761382
+      },
+      "compositor_map_ms": 77.86376600051881,
+      "rust_marks_ms": {
+       "main_enter": 0.097,
+       "egl_vendor_selected": 1.778,
+       "toolkit_enter": 2.146,
+       "app_state_start": 3.46,
+       "home_load_scheduled": 8.666,
+       "home_job_start": 8.899,
+       "first_frame": 74.176,
+       "home_feed_decoded": 138.75,
+       "home_loaded": 150.579
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.03,
+      "session": "a"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 4.191038,
+       "first_frame": 75.16717,
+       "home_loaded": 153.288672
+      },
+      "compositor_map_ms": 74.29797399890958,
+      "rust_marks_ms": {
+       "main_enter": 0.079,
+       "egl_vendor_selected": 1.477,
+       "toolkit_enter": 1.875,
+       "app_state_start": 3.29,
+       "home_load_scheduled": 8.282,
+       "home_job_start": 8.31,
+       "first_frame": 70.981,
+       "home_feed_decoded": 137.238,
+       "home_loaded": 149.109
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.03,
+      "session": "a"
+     },
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 4.318509,
+       "home_loaded": 346.520144,
+       "first_frame": 346.745405
+      },
+      "compositor_map_ms": 346.14905399939744,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.541,
+       "toolkit_enter": 1.898,
+       "app_state_start": 3.201,
+       "home_load_scheduled": 8.503,
+       "home_job_start": 8.554,
+       "home_feed_decoded": 135.956,
+       "home_loaded": 342.219,
+       "first_frame": 342.438
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.14,
+      "session": "b"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 4.126246,
+       "first_frame": 78.370613,
+       "home_loaded": 160.333205
+      },
+      "compositor_map_ms": 78.24153099863906,
+      "rust_marks_ms": {
+       "main_enter": 0.076,
+       "egl_vendor_selected": 1.605,
+       "toolkit_enter": 1.948,
+       "app_state_start": 3.269,
+       "home_load_scheduled": 8.119,
+       "home_job_start": 8.142,
+       "first_frame": 74.255,
+       "home_feed_decoded": 143.421,
+       "home_loaded": 156.218
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.14,
+      "session": "b"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 4.425013,
+       "first_frame": 77.605536,
+       "home_loaded": 155.965956
+      },
+      "compositor_map_ms": 77.6038799995149,
+      "rust_marks_ms": {
+       "main_enter": 0.078,
+       "egl_vendor_selected": 1.48,
+       "toolkit_enter": 1.876,
+       "app_state_start": 3.245,
+       "home_load_scheduled": 8.562,
+       "home_job_start": 8.63,
+       "first_frame": 73.191,
+       "home_feed_decoded": 139.425,
+       "home_loaded": 151.552
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.05,
+      "session": "b"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.188414,
+       "first_frame": 77.895471,
+       "home_loaded": 158.527125
+      },
+      "compositor_map_ms": 77.53821200094535,
+      "rust_marks_ms": {
+       "main_enter": 0.095,
+       "egl_vendor_selected": 1.499,
+       "toolkit_enter": 1.905,
+       "app_state_start": 3.213,
+       "home_load_scheduled": 8.513,
+       "home_job_start": 8.537,
+       "first_frame": 73.719,
+       "home_feed_decoded": 142.288,
+       "home_loaded": 154.35
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.927362,
+       "first_frame": 78.505415,
+       "home_loaded": 159.086818
+      },
+      "compositor_map_ms": 77.24606699775904,
+      "rust_marks_ms": {
+       "main_enter": 0.074,
+       "egl_vendor_selected": 1.468,
+       "toolkit_enter": 1.9,
+       "app_state_start": 3.221,
+       "home_load_scheduled": 8.295,
+       "home_job_start": 8.324,
+       "first_frame": 74.589,
+       "home_feed_decoded": 143.099,
+       "home_loaded": 155.171
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 4.11194,
+       "first_frame": 80.575636,
+       "home_loaded": 155.475086
+      },
+      "compositor_map_ms": 79.71397200162755,
+      "rust_marks_ms": {
+       "main_enter": 0.095,
+       "egl_vendor_selected": 1.553,
+       "toolkit_enter": 1.957,
+       "app_state_start": 3.25,
+       "home_load_scheduled": 8.347,
+       "home_job_start": 8.368,
+       "first_frame": 76.473,
+       "home_feed_decoded": 139.536,
+       "home_loaded": 151.374
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 0.97,
+      "session": "b"
+     }
+    ]
+   },
+   "note": "Two six-round runs pooled; round 1 of each is the cold proxy and is excluded."
+  },
+  {
+   "receipt_directory": ".cache/iso-test/out/fair-sa0WkHwd",
+   "setup": {
+    "label": "startup-clock-intel-delay0",
+    "rounds": 6,
+    "apps": [
+     "iced",
+     "gpui",
+     "rune"
+    ],
+    "slots": [
+     "startup:full"
+    ],
+    "max_load": 5.0,
+    "renderer": "intel",
+    "gpu_prewarm": false,
+    "fixture_delay_ms": "0",
+    "machine": {
+     "loadavg": [
+      4.09,
+      3.44,
+      3.28
+     ],
+     "ac": true,
+     "governor": "powersave",
+     "energy_performance_preference": "balance_performance",
+     "platform_profile": null
     },
-    {
-      "receipt_directory": ".cache/iso-test/out/fair-WQmOOgBp",
-      "setup": {
-        "label": "startup-intel-vulkan-control",
-        "rounds": 6,
-        "apps": [
-          "iced",
-          "gpui",
-          "rune"
-        ],
-        "slots": [
-          "startup:full"
-        ],
-        "max_load": 5.0,
-        "renderer": "intel",
-        "gpu_prewarm": false,
-        "compositor_renderer": "vulkan",
-        "egl_vendor_manifests": null,
-        "fixture_delay_ms": "96",
-        "machine": {
-          "loadavg": [
-            1.63,
-            2.21,
-            2.49
-          ],
-          "ac": true,
-          "governor": "powersave",
-          "energy_performance_preference": "balance_performance",
-          "platform_profile": null
-        },
-        "shipped_defaults": {
-          "iced": "full",
-          "gpui": "full",
-          "rune": "off"
-        },
-        "nproc": 16,
-        "cpu": "Intel(R) Core(TM) Ultra 7 255H"
+    "shipped_defaults": {
+     "iced": "full",
+     "gpui": "full",
+     "rune": "off"
+    },
+    "nproc": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "egl_vendor_manifests": null,
+    "compositor_renderer": "gles2"
+   },
+   "samples": {
+    "iced": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 3.14836,
+       "first_frame": 149.710366,
+       "home_loaded": 164.254562
       },
-      "samples": {
-        "iced": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 2.900771,
-              "first_frame": 106.385558,
-              "home_loaded": 153.540545
-            },
-            "compositor_map_ms": 107.40493800403783,
-            "rust_marks_ms": {
-              "main_enter": 0.066,
-              "egl_vendor_selected": 1.387,
-              "font_worker_requested": 1.693,
-              "toolkit_enter": 1.708,
-              "font_worker_start": 1.767,
-              "app_state_start": 2.923,
-              "home_load_scheduled": 8.125,
-              "home_job_start": 8.264,
-              "font_worker_ready": 35.127,
-              "first_frame": 103.495,
-              "home_feed_decoded": 135.602,
-              "home_loaded": 150.656
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.63
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 3.202396,
-              "first_frame": 77.469269,
-              "home_loaded": 150.216278
-            },
-            "compositor_map_ms": 78.40266599669121,
-            "rust_marks_ms": {
-              "main_enter": 0.069,
-              "egl_vendor_selected": 1.54,
-              "font_worker_requested": 1.814,
-              "toolkit_enter": 1.828,
-              "font_worker_start": 2.062,
-              "app_state_start": 3.047,
-              "home_load_scheduled": 7.131,
-              "home_job_start": 7.279,
-              "font_worker_ready": 37.523,
-              "first_frame": 74.276,
-              "home_feed_decoded": 135.467,
-              "home_loaded": 147.029
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.74
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.028496,
-              "first_frame": 83.621083,
-              "home_loaded": 153.798145
-            },
-            "compositor_map_ms": 84.41882400074974,
-            "rust_marks_ms": {
-              "main_enter": 0.086,
-              "egl_vendor_selected": 1.792,
-              "font_worker_requested": 2.1,
-              "toolkit_enter": 2.115,
-              "font_worker_start": 2.293,
-              "app_state_start": 2.876,
-              "home_load_scheduled": 6.876,
-              "home_job_start": 6.94,
-              "font_worker_ready": 39.279,
-              "first_frame": 80.611,
-              "home_feed_decoded": 136.37,
-              "home_loaded": 150.789
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.84
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.687971,
-              "first_frame": 74.771136,
-              "home_loaded": 151.327439
-            },
-            "compositor_map_ms": 75.525641994318,
-            "rust_marks_ms": {
-              "main_enter": 0.082,
-              "egl_vendor_selected": 1.641,
-              "font_worker_requested": 1.908,
-              "toolkit_enter": 1.923,
-              "font_worker_start": 2.094,
-              "app_state_start": 3.116,
-              "home_load_scheduled": 7.27,
-              "home_job_start": 7.316,
-              "font_worker_ready": 34.61,
-              "first_frame": 71.099,
-              "home_feed_decoded": 136.283,
-              "home_loaded": 147.656
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.84
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 3.251668,
-              "first_frame": 72.864645,
-              "home_loaded": 149.835817
-            },
-            "compositor_map_ms": 73.57540699740639,
-            "rust_marks_ms": {
-              "main_enter": 0.09,
-              "egl_vendor_selected": 1.727,
-              "font_worker_requested": 2.021,
-              "toolkit_enter": 2.039,
-              "font_worker_start": 2.208,
-              "app_state_start": 3.368,
-              "home_load_scheduled": 7.431,
-              "home_job_start": 7.507,
-              "font_worker_ready": 34.281,
-              "first_frame": 69.631,
-              "home_feed_decoded": 135.11,
-              "home_loaded": 146.599
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.77
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 3.240274,
-              "first_frame": 71.271377,
-              "home_loaded": 145.079002
-            },
-            "compositor_map_ms": 71.93421299598413,
-            "rust_marks_ms": {
-              "main_enter": 0.097,
-              "egl_vendor_selected": 1.56,
-              "font_worker_requested": 1.916,
-              "toolkit_enter": 1.939,
-              "font_worker_start": 2.041,
-              "app_state_start": 3.112,
-              "home_load_scheduled": 7.113,
-              "home_job_start": 7.174,
-              "font_worker_ready": 32.199,
-              "first_frame": 68.042,
-              "home_feed_decoded": 131.036,
-              "home_loaded": 141.855
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.79
-          }
-        ],
-        "gpui": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 4.28886,
-              "first_frame": 238.105745,
-              "home_loaded": 418.709748
-            },
-            "compositor_map_ms": 246.21406300138915,
-            "rust_marks_ms": {
-              "main_enter": 0.08,
-              "egl_vendor_selected": 1.695,
-              "toolkit_enter": 1.911,
-              "font_registration_start": 19.626,
-              "font_registration_end": 19.693,
-              "component_init_start": 19.706,
-              "component_init_end": 22.399,
-              "window_open_requested": 22.599,
-              "app_state_start": 215.032,
-              "home_load_scheduled": 218.092,
-              "home_job_start": 218.158,
-              "first_frame": 233.827,
-              "window_open_returned": 233.832,
-              "home_feed_decoded": 343.787,
-              "home_loaded": 414.431
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 166.748
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.63
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 4.509086,
-              "first_frame": 173.858758,
-              "home_loaded": 318.484562
-            },
-            "compositor_map_ms": 188.3237809961429,
-            "rust_marks_ms": {
-              "main_enter": 0.097,
-              "egl_vendor_selected": 1.503,
-              "toolkit_enter": 1.81,
-              "font_registration_start": 19.944,
-              "font_registration_end": 19.99,
-              "component_init_start": 19.998,
-              "component_init_end": 21.779,
-              "window_open_requested": 21.887,
-              "app_state_start": 119.173,
-              "home_job_start": 126.571,
-              "home_load_scheduled": 126.58,
-              "first_frame": 169.361,
-              "window_open_returned": 169.369,
-              "home_feed_decoded": 239.725,
-              "home_loaded": 313.986
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 72.313
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.74
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 4.410459,
-              "first_frame": 107.641292,
-              "home_loaded": 292.93381
-            },
-            "compositor_map_ms": 115.81362499418901,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 1.355,
-              "toolkit_enter": 1.63,
-              "font_registration_start": 20.297,
-              "font_registration_end": 20.363,
-              "component_init_start": 20.379,
-              "component_init_end": 22.954,
-              "window_open_requested": 23.063,
-              "app_state_start": 86.582,
-              "home_load_scheduled": 88.45,
-              "home_job_start": 88.497,
-              "first_frame": 103.242,
-              "window_open_returned": 103.248,
-              "home_feed_decoded": 215.256,
-              "home_loaded": 288.533
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 42.398
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.84
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 4.016414,
-              "first_frame": 130.628138,
-              "home_loaded": 309.477221
-            },
-            "compositor_map_ms": 139.08241000171984,
-            "rust_marks_ms": {
-              "main_enter": 0.082,
-              "egl_vendor_selected": 1.58,
-              "toolkit_enter": 1.873,
-              "font_registration_start": 20.643,
-              "font_registration_end": 20.705,
-              "component_init_start": 20.718,
-              "component_init_end": 23.25,
-              "window_open_requested": 23.374,
-              "app_state_start": 96.694,
-              "home_job_start": 100.971,
-              "home_load_scheduled": 100.981,
-              "first_frame": 126.622,
-              "window_open_returned": 126.627,
-              "home_feed_decoded": 233.379,
-              "home_loaded": 305.471
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 54.793
-            },
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.84
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 5.214471,
-              "first_frame": 133.478634,
-              "home_loaded": 313.361224
-            },
-            "compositor_map_ms": 141.3134859976708,
-            "rust_marks_ms": {
-              "main_enter": 0.098,
-              "egl_vendor_selected": 1.616,
-              "toolkit_enter": 1.847,
-              "font_registration_start": 19.948,
-              "font_registration_end": 20.019,
-              "component_init_start": 20.031,
-              "component_init_end": 22.598,
-              "window_open_requested": 22.728,
-              "app_state_start": 98.809,
-              "home_load_scheduled": 102.68,
-              "home_job_start": 102.696,
-              "first_frame": 128.275,
-              "window_open_returned": 128.28,
-              "home_feed_decoded": 236.549,
-              "home_loaded": 308.158
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 61.081
-            },
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.77
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 4.267846,
-              "first_frame": 131.550997,
-              "home_loaded": 307.225454
-            },
-            "compositor_map_ms": 139.57700900209602,
-            "rust_marks_ms": {
-              "main_enter": 0.089,
-              "egl_vendor_selected": 1.683,
-              "toolkit_enter": 1.929,
-              "font_registration_start": 20.154,
-              "font_registration_end": 20.223,
-              "component_init_start": 20.237,
-              "component_init_end": 22.904,
-              "window_open_requested": 23.03,
-              "app_state_start": 99.082,
-              "home_load_scheduled": 103.178,
-              "home_job_start": 103.268,
-              "first_frame": 127.293,
-              "window_open_returned": 127.298,
-              "home_feed_decoded": 228.518,
-              "home_loaded": 302.968
-            },
-            "rust_durations_ms": {
-              "gpui_wgpu_renderer": 58.425
-            },
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.79
-          }
-        ],
-        "rune": [
-          {
-            "round": 1,
-            "launch_ms": {
-              "main_enter": 3.644481,
-              "home_loaded": 345.279777,
-              "first_frame": 345.477743
-            },
-            "compositor_map_ms": 343.85797000140883,
-            "rust_marks_ms": {
-              "main_enter": 0.062,
-              "egl_vendor_selected": 1.516,
-              "toolkit_enter": 1.844,
-              "app_state_start": 3.228,
-              "home_load_scheduled": 7.403,
-              "home_job_start": 7.642,
-              "home_feed_decoded": 134.696,
-              "home_loaded": 341.652,
-              "first_frame": 341.845
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.63
-          },
-          {
-            "round": 2,
-            "launch_ms": {
-              "main_enter": 2.993989,
-              "first_frame": 54.017811,
-              "home_loaded": 153.166161
-            },
-            "compositor_map_ms": 52.84729900449747,
-            "rust_marks_ms": {
-              "main_enter": 0.077,
-              "egl_vendor_selected": 1.548,
-              "toolkit_enter": 1.886,
-              "app_state_start": 3.545,
-              "home_load_scheduled": 7.665,
-              "home_job_start": 7.792,
-              "first_frame": 51.028,
-              "home_feed_decoded": 139.178,
-              "home_loaded": 150.183
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.74
-          },
-          {
-            "round": 3,
-            "launch_ms": {
-              "main_enter": 3.935283,
-              "first_frame": 64.401084,
-              "home_loaded": 152.278528
-            },
-            "compositor_map_ms": 64.22963500517653,
-            "rust_marks_ms": {
-              "main_enter": 0.088,
-              "egl_vendor_selected": 1.69,
-              "toolkit_enter": 2.032,
-              "app_state_start": 3.817,
-              "home_load_scheduled": 8.181,
-              "home_job_start": 8.401,
-              "first_frame": 60.47,
-              "home_feed_decoded": 136.674,
-              "home_loaded": 148.354
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.74
-          },
-          {
-            "round": 4,
-            "launch_ms": {
-              "main_enter": 3.739068,
-              "first_frame": 54.719223,
-              "home_loaded": 145.055025
-            },
-            "compositor_map_ms": 54.472146002808586,
-            "rust_marks_ms": {
-              "main_enter": 0.105,
-              "egl_vendor_selected": 1.922,
-              "toolkit_enter": 2.262,
-              "app_state_start": 3.535,
-              "home_load_scheduled": 7.812,
-              "home_job_start": 7.914,
-              "first_frame": 50.985,
-              "home_feed_decoded": 130.634,
-              "home_loaded": 141.327
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "iced",
-              "gpui",
-              "rune"
-            ],
-            "host_load_1m": 1.77
-          },
-          {
-            "round": 5,
-            "launch_ms": {
-              "main_enter": 3.799414,
-              "first_frame": 66.199589,
-              "home_loaded": 147.098969
-            },
-            "compositor_map_ms": 65.85207599709975,
-            "rust_marks_ms": {
-              "main_enter": 0.108,
-              "egl_vendor_selected": 1.67,
-              "toolkit_enter": 2.081,
-              "app_state_start": 3.587,
-              "home_load_scheduled": 7.612,
-              "home_job_start": 7.784,
-              "first_frame": 62.416,
-              "home_feed_decoded": 126.936,
-              "home_loaded": 143.314
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "gpui",
-              "rune",
-              "iced"
-            ],
-            "host_load_1m": 1.77
-          },
-          {
-            "round": 6,
-            "launch_ms": {
-              "main_enter": 4.008518,
-              "first_frame": 71.546989,
-              "home_loaded": 158.763979
-            },
-            "compositor_map_ms": 70.48819099873072,
-            "rust_marks_ms": {
-              "main_enter": 0.095,
-              "egl_vendor_selected": 3.507,
-              "toolkit_enter": 4.666,
-              "app_state_start": 6.073,
-              "home_load_scheduled": 11.128,
-              "home_job_start": 11.205,
-              "first_frame": 67.543,
-              "home_feed_decoded": 140.177,
-              "home_loaded": 154.769
-            },
-            "rust_durations_ms": {},
-            "application_order": [
-              "rune",
-              "iced",
-              "gpui"
-            ],
-            "host_load_1m": 1.79
-          }
-        ]
-      }
-    }
-  ]
+      "compositor_map_ms": 150.79621000040788,
+      "rust_marks_ms": {
+       "main_enter": 0.076,
+       "egl_vendor_selected": 1.528,
+       "font_worker_requested": 1.88,
+       "toolkit_enter": 1.9,
+       "font_worker_start": 1.908,
+       "app_state_start": 2.639,
+       "home_load_scheduled": 8.631,
+       "home_job_start": 8.687,
+       "font_worker_ready": 16.416,
+       "home_feed_decoded": 42.715,
+       "first_frame": 146.572,
+       "home_loaded": 161.122
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 4.09
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.290801,
+       "first_frame": 91.392192,
+       "home_loaded": 105.503562
+      },
+      "compositor_map_ms": 91.94188000037684,
+      "rust_marks_ms": {
+       "main_enter": 0.077,
+       "egl_vendor_selected": 1.317,
+       "font_worker_requested": 1.704,
+       "toolkit_enter": 1.73,
+       "font_worker_start": 1.819,
+       "app_state_start": 2.513,
+       "home_load_scheduled": 6.708,
+       "home_job_start": 6.767,
+       "font_worker_ready": 46.611,
+       "home_feed_decoded": 51.166,
+       "first_frame": 88.117,
+       "home_loaded": 102.225
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.85
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.322863,
+       "first_frame": 80.304337,
+       "home_loaded": 93.447284
+      },
+      "compositor_map_ms": 81.20514300026116,
+      "rust_marks_ms": {
+       "main_enter": 0.083,
+       "egl_vendor_selected": 1.435,
+       "font_worker_requested": 1.765,
+       "toolkit_enter": 1.78,
+       "font_worker_start": 1.807,
+       "app_state_start": 2.572,
+       "home_load_scheduled": 6.591,
+       "home_job_start": 6.953,
+       "font_worker_ready": 29.207,
+       "home_feed_decoded": 35.485,
+       "first_frame": 76.993,
+       "home_loaded": 90.136
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.85
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.051152,
+       "first_frame": 85.530594,
+       "home_loaded": 100.268013
+      },
+      "compositor_map_ms": 86.37835799891036,
+      "rust_marks_ms": {
+       "main_enter": 0.072,
+       "egl_vendor_selected": 1.471,
+       "font_worker_requested": 1.841,
+       "toolkit_enter": 1.857,
+       "font_worker_start": 2.016,
+       "app_state_start": 3.056,
+       "home_load_scheduled": 7.142,
+       "home_job_start": 7.202,
+       "font_worker_ready": 39.817,
+       "home_feed_decoded": 48.873,
+       "first_frame": 82.498,
+       "home_loaded": 97.228
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 3.54
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 2.744629,
+       "first_frame": 102.880779,
+       "home_loaded": 116.400845
+      },
+      "compositor_map_ms": 103.68535299858195,
+      "rust_marks_ms": {
+       "main_enter": 0.067,
+       "egl_vendor_selected": 1.488,
+       "font_worker_requested": 1.836,
+       "toolkit_enter": 1.853,
+       "font_worker_start": 1.892,
+       "app_state_start": 2.705,
+       "home_load_scheduled": 6.778,
+       "home_job_start": 6.903,
+       "font_worker_ready": 43.956,
+       "home_feed_decoded": 57.259,
+       "first_frame": 100.155,
+       "home_loaded": 113.667
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.26
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.225577,
+       "first_frame": 118.788931,
+       "home_loaded": 128.711699
+      },
+      "compositor_map_ms": 119.49031000040122,
+      "rust_marks_ms": {
+       "main_enter": 0.075,
+       "egl_vendor_selected": 1.522,
+       "font_worker_requested": 1.936,
+       "toolkit_enter": 1.957,
+       "font_worker_start": 2.054,
+       "app_state_start": 2.917,
+       "home_load_scheduled": 7.258,
+       "home_job_start": 7.422,
+       "font_worker_ready": 32.576,
+       "home_feed_decoded": 47.292,
+       "first_frame": 115.576,
+       "home_loaded": 125.495
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.26
+     }
+    ],
+    "gpui": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 4.460452,
+       "first_frame": 259.321867,
+       "home_loaded": 333.421485
+      },
+      "compositor_map_ms": 272.57367499987595,
+      "rust_marks_ms": {
+       "main_enter": 0.099,
+       "egl_vendor_selected": 1.813,
+       "toolkit_enter": 2.052,
+       "font_registration_start": 21.122,
+       "font_registration_end": 21.207,
+       "component_init_start": 21.221,
+       "component_init_end": 24.072,
+       "window_open_requested": 24.208,
+       "app_state_start": 223.265,
+       "home_load_scheduled": 226.133,
+       "home_job_start": 226.202,
+       "first_frame": 254.879,
+       "window_open_returned": 254.892,
+       "home_feed_decoded": 263.879,
+       "home_loaded": 328.971
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 174.395
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 3.93
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 4.429344,
+       "first_frame": 154.7445,
+       "home_loaded": 222.706045
+      },
+      "compositor_map_ms": 163.4818130005442,
+      "rust_marks_ms": {
+       "main_enter": 0.08,
+       "egl_vendor_selected": 1.388,
+       "toolkit_enter": 1.716,
+       "font_registration_start": 24.801,
+       "font_registration_end": 24.891,
+       "component_init_start": 24.903,
+       "component_init_end": 27.41,
+       "window_open_requested": 27.534,
+       "app_state_start": 113.368,
+       "home_job_start": 117.829,
+       "home_load_scheduled": 117.84,
+       "home_feed_decoded": 147.632,
+       "first_frame": 150.326,
+       "window_open_returned": 150.332,
+       "home_loaded": 218.288
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 64.904
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.93
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.815605,
+       "first_frame": 127.798641,
+       "home_loaded": 195.267969
+      },
+      "compositor_map_ms": 135.83351199849858,
+      "rust_marks_ms": {
+       "main_enter": 0.065,
+       "egl_vendor_selected": 1.574,
+       "toolkit_enter": 1.791,
+       "font_registration_start": 21.483,
+       "font_registration_end": 21.546,
+       "component_init_start": 21.56,
+       "component_init_end": 24.205,
+       "window_open_requested": 24.322,
+       "app_state_start": 90.146,
+       "home_load_scheduled": 92.071,
+       "home_job_start": 92.084,
+       "first_frame": 123.993,
+       "window_open_returned": 124.0,
+       "home_feed_decoded": 128.952,
+       "home_loaded": 191.468
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 41.525
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.85
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.925867,
+       "first_frame": 150.252189,
+       "home_loaded": 215.910456
+      },
+      "compositor_map_ms": 158.64491000320413,
+      "rust_marks_ms": {
+       "main_enter": 0.104,
+       "egl_vendor_selected": 1.789,
+       "toolkit_enter": 2.04,
+       "font_registration_start": 22.592,
+       "font_registration_end": 22.668,
+       "component_init_start": 22.682,
+       "component_init_end": 25.943,
+       "window_open_requested": 26.093,
+       "app_state_start": 108.329,
+       "home_load_scheduled": 113.331,
+       "home_job_start": 113.408,
+       "first_frame": 145.337,
+       "window_open_returned": 145.342,
+       "home_feed_decoded": 152.009,
+       "home_loaded": 210.996
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 59.396
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 3.54
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 4.454899,
+       "first_frame": 124.21051,
+       "home_loaded": 195.083819
+      },
+      "compositor_map_ms": 131.86258799760253,
+      "rust_marks_ms": {
+       "main_enter": 0.07,
+       "egl_vendor_selected": 1.546,
+       "toolkit_enter": 1.784,
+       "font_registration_start": 19.601,
+       "font_registration_end": 19.646,
+       "component_init_start": 19.655,
+       "component_init_end": 21.622,
+       "window_open_requested": 21.719,
+       "app_state_start": 84.841,
+       "home_load_scheduled": 88.797,
+       "home_job_start": 88.867,
+       "first_frame": 119.764,
+       "window_open_returned": 119.769,
+       "home_feed_decoded": 125.2,
+       "home_loaded": 190.643
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 42.27
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.54
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.965476,
+       "first_frame": 129.372032,
+       "home_loaded": 199.691063
+      },
+      "compositor_map_ms": 138.3950929994171,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.446,
+       "toolkit_enter": 1.714,
+       "font_registration_start": 21.424,
+       "font_registration_end": 21.493,
+       "component_init_start": 21.507,
+       "component_init_end": 24.122,
+       "window_open_requested": 24.243,
+       "app_state_start": 98.677,
+       "home_load_scheduled": 100.61,
+       "home_job_start": 100.68,
+       "first_frame": 125.416,
+       "window_open_returned": 125.422,
+       "home_feed_decoded": 137.146,
+       "home_loaded": 195.736
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 58.681
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.26
+     }
+    ],
+    "rune": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 3.961366,
+       "home_loaded": 303.032103,
+       "first_frame": 303.143609
+      },
+      "compositor_map_ms": 302.871526000672,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.377,
+       "toolkit_enter": 1.751,
+       "app_state_start": 3.139,
+       "home_load_scheduled": 7.696,
+       "home_job_start": 7.901,
+       "home_feed_decoded": 40.141,
+       "home_loaded": 299.083,
+       "first_frame": 299.194
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 3.93
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.784269,
+       "home_loaded": 56.926708,
+       "first_frame": 57.001123
+      },
+      "compositor_map_ms": 56.9021769988467,
+      "rust_marks_ms": {
+       "main_enter": 0.105,
+       "egl_vendor_selected": 1.369,
+       "toolkit_enter": 1.761,
+       "app_state_start": 3.191,
+       "home_load_scheduled": 7.771,
+       "home_job_start": 7.916,
+       "home_feed_decoded": 37.938,
+       "home_loaded": 53.147,
+       "first_frame": 53.221
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.93
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 2.733095,
+       "home_loaded": 67.431294,
+       "first_frame": 67.56421
+      },
+      "compositor_map_ms": 64.74181200246676,
+      "rust_marks_ms": {
+       "main_enter": 0.064,
+       "egl_vendor_selected": 0.949,
+       "toolkit_enter": 1.253,
+       "app_state_start": 3.9,
+       "home_job_start": 6.742,
+       "home_load_scheduled": 6.743,
+       "home_feed_decoded": 24.893,
+       "home_loaded": 64.71,
+       "first_frame": 64.842
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.85
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.20109,
+       "home_loaded": 55.645732,
+       "first_frame": 55.712404
+      },
+      "compositor_map_ms": 55.154989000584465,
+      "rust_marks_ms": {
+       "main_enter": 0.073,
+       "egl_vendor_selected": 1.391,
+       "toolkit_enter": 1.76,
+       "app_state_start": 3.209,
+       "home_load_scheduled": 7.612,
+       "home_job_start": 7.712,
+       "home_feed_decoded": 42.509,
+       "home_loaded": 52.45,
+       "first_frame": 52.516
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 3.54
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.190278,
+       "home_loaded": 64.404193,
+       "first_frame": 64.464868
+      },
+      "compositor_map_ms": 63.724363997607725,
+      "rust_marks_ms": {
+       "main_enter": 0.073,
+       "egl_vendor_selected": 1.218,
+       "toolkit_enter": 1.579,
+       "app_state_start": 2.864,
+       "home_load_scheduled": 7.377,
+       "home_job_start": 7.582,
+       "home_feed_decoded": 41.843,
+       "home_loaded": 61.219,
+       "first_frame": 61.279
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 3.26
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.46018,
+       "home_loaded": 58.620842,
+       "first_frame": 58.700402
+      },
+      "compositor_map_ms": 58.16965499980142,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.779,
+       "toolkit_enter": 2.136,
+       "app_state_start": 3.507,
+       "home_load_scheduled": 7.947,
+       "home_job_start": 8.354,
+       "home_feed_decoded": 40.177,
+       "home_loaded": 55.167,
+       "first_frame": 55.246
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.26
+     }
+    ]
+   }
+  },
+  {
+   "receipt_directory": ".cache/iso-test/out/fair-gzscchtW",
+   "setup": {
+    "label": "startup-clock-nvidia-prewarmed-delay96",
+    "rounds": 6,
+    "apps": [
+     "iced",
+     "gpui",
+     "rune"
+    ],
+    "slots": [
+     "startup:full"
+    ],
+    "max_load": 5.0,
+    "renderer": "nvidia",
+    "gpu_prewarm": true,
+    "fixture_delay_ms": "96",
+    "machine": {
+     "loadavg": [
+      2.33,
+      2.57,
+      2.94
+     ],
+     "ac": true,
+     "governor": "powersave",
+     "energy_performance_preference": "balance_performance",
+     "platform_profile": null
+    },
+    "shipped_defaults": {
+     "iced": "full",
+     "gpui": "full",
+     "rune": "off"
+    },
+    "nproc": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "egl_vendor_manifests": "/usr/share/glvnd/egl_vendor.d/50_mesa.json:/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+    "compositor_renderer": "vulkan"
+   },
+   "samples": {
+    "iced": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 2.724001,
+       "first_frame": 349.820417,
+       "home_loaded": 354.53195
+      },
+      "compositor_map_ms": 351.083886998822,
+      "rust_marks_ms": {
+       "main_enter": 0.058,
+       "egl_vendor_selected": 0.168,
+       "font_worker_requested": 0.571,
+       "toolkit_enter": 0.594,
+       "font_worker_start": 0.632,
+       "app_state_start": 1.995,
+       "home_load_scheduled": 7.146,
+       "home_job_start": 7.208,
+       "font_worker_ready": 31.203,
+       "home_feed_decoded": 138.799,
+       "first_frame": 347.105,
+       "home_loaded": 351.817
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.33,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 2.755465,
+       "first_frame": 221.285464,
+       "home_loaded": 232.363424
+      },
+      "compositor_map_ms": 222.3227329996007,
+      "rust_marks_ms": {
+       "main_enter": 0.064,
+       "egl_vendor_selected": 0.184,
+       "font_worker_requested": 0.635,
+       "toolkit_enter": 0.653,
+       "font_worker_start": 1.028,
+       "app_state_start": 1.98,
+       "home_load_scheduled": 8.261,
+       "home_job_start": 8.414,
+       "font_worker_ready": 28.951,
+       "home_feed_decoded": 136.199,
+       "first_frame": 218.545,
+       "home_loaded": 229.622
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.05,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 2.717639,
+       "first_frame": 236.077268,
+       "home_loaded": 247.082267
+      },
+      "compositor_map_ms": 237.08466600146494,
+      "rust_marks_ms": {
+       "main_enter": 0.085,
+       "egl_vendor_selected": 0.199,
+       "font_worker_requested": 0.616,
+       "toolkit_enter": 0.636,
+       "font_worker_start": 0.745,
+       "app_state_start": 2.198,
+       "home_load_scheduled": 8.606,
+       "home_job_start": 8.664,
+       "font_worker_ready": 27.527,
+       "home_feed_decoded": 137.248,
+       "first_frame": 233.375,
+       "home_loaded": 244.38
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.09,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.277413,
+       "first_frame": 239.389668,
+       "home_loaded": 245.518481
+      },
+      "compositor_map_ms": 235.8553669982939,
+      "rust_marks_ms": {
+       "main_enter": 0.094,
+       "egl_vendor_selected": 0.229,
+       "font_worker_requested": 0.695,
+       "toolkit_enter": 0.714,
+       "font_worker_start": 0.818,
+       "app_state_start": 2.73,
+       "home_load_scheduled": 9.799,
+       "home_job_start": 9.84,
+       "font_worker_ready": 28.044,
+       "home_feed_decoded": 129.826,
+       "first_frame": 236.125,
+       "home_loaded": 242.252
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.92,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 2.423188,
+       "first_frame": 215.312348,
+       "home_loaded": 219.877086
+      },
+      "compositor_map_ms": 211.67373500065878,
+      "rust_marks_ms": {
+       "main_enter": 0.062,
+       "egl_vendor_selected": 0.182,
+       "font_worker_requested": 0.602,
+       "toolkit_enter": 0.623,
+       "font_worker_start": 0.646,
+       "app_state_start": 2.336,
+       "home_load_scheduled": 6.367,
+       "home_job_start": 6.427,
+       "font_worker_ready": 29.239,
+       "home_feed_decoded": 133.031,
+       "first_frame": 212.898,
+       "home_loaded": 217.463
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.94,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 2.354039,
+       "first_frame": 219.520194,
+       "home_loaded": 233.169509
+      },
+      "compositor_map_ms": 220.48830600033398,
+      "rust_marks_ms": {
+       "main_enter": 0.084,
+       "egl_vendor_selected": 0.176,
+       "font_worker_requested": 0.552,
+       "toolkit_enter": 0.568,
+       "font_worker_start": 0.575,
+       "app_state_start": 1.824,
+       "home_load_scheduled": 5.205,
+       "home_job_start": 5.253,
+       "font_worker_ready": 14.296,
+       "home_feed_decoded": 128.778,
+       "first_frame": 217.181,
+       "home_loaded": 230.833
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.67,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     }
+    ],
+    "gpui": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 36.72984,
+       "first_frame": 680.003235,
+       "home_loaded": 855.628471
+      },
+      "compositor_map_ms": 684.9796229980711,
+      "rust_marks_ms": {
+       "main_enter": 0.059,
+       "egl_vendor_selected": 1.414,
+       "toolkit_enter": 3.37,
+       "font_registration_start": 31.948,
+       "font_registration_end": 32.028,
+       "component_init_start": 32.042,
+       "component_init_end": 38.904,
+       "window_open_requested": 38.983,
+       "app_state_start": 607.131,
+       "home_load_scheduled": 611.856,
+       "home_job_start": 611.974,
+       "first_frame": 643.288,
+       "window_open_returned": 643.301,
+       "home_feed_decoded": 749.647,
+       "home_loaded": 818.907
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 465.456
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.33,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.826659,
+       "first_frame": 286.981777,
+       "home_loaded": 457.741594
+      },
+      "compositor_map_ms": 290.24628000115626,
+      "rust_marks_ms": {
+       "main_enter": 0.092,
+       "egl_vendor_selected": 0.239,
+       "toolkit_enter": 0.599,
+       "font_registration_start": 24.502,
+       "font_registration_end": 24.569,
+       "component_init_start": 24.582,
+       "component_init_end": 27.002,
+       "window_open_requested": 27.13,
+       "app_state_start": 252.77,
+       "home_load_scheduled": 256.783,
+       "home_job_start": 256.841,
+       "first_frame": 283.165,
+       "window_open_returned": 283.17,
+       "home_feed_decoded": 383.705,
+       "home_loaded": 453.925
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 205.147
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.15,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 4.148018,
+       "first_frame": 270.741074,
+       "home_loaded": 456.292164
+      },
+      "compositor_map_ms": 273.8920270021481,
+      "rust_marks_ms": {
+       "main_enter": 0.083,
+       "egl_vendor_selected": 0.205,
+       "toolkit_enter": 0.549,
+       "font_registration_start": 23.61,
+       "font_registration_end": 23.701,
+       "component_init_start": 23.724,
+       "component_init_end": 27.142,
+       "window_open_requested": 27.338,
+       "app_state_start": 250.035,
+       "home_load_scheduled": 251.86,
+       "home_job_start": 251.861,
+       "first_frame": 266.602,
+       "window_open_returned": 266.607,
+       "home_feed_decoded": 376.864,
+       "home_loaded": 452.153
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 210.884
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.09,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.816171,
+       "first_frame": 281.309936,
+       "home_loaded": 442.261339
+      },
+      "compositor_map_ms": 283.8341440001386,
+      "rust_marks_ms": {
+       "main_enter": 0.087,
+       "egl_vendor_selected": 0.224,
+       "toolkit_enter": 0.611,
+       "font_registration_start": 20.604,
+       "font_registration_end": 20.689,
+       "component_init_start": 20.706,
+       "component_init_end": 23.826,
+       "window_open_requested": 24.031,
+       "app_state_start": 258.519,
+       "home_load_scheduled": 260.493,
+       "home_job_start": 260.56,
+       "first_frame": 276.505,
+       "window_open_returned": 276.512,
+       "home_feed_decoded": 378.992,
+       "home_loaded": 437.455
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 220.64
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.92,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 4.82668,
+       "first_frame": 311.028562,
+       "home_loaded": 480.719604
+      },
+      "compositor_map_ms": 314.4039819999307,
+      "rust_marks_ms": {
+       "main_enter": 0.094,
+       "egl_vendor_selected": 0.24,
+       "toolkit_enter": 0.579,
+       "font_registration_start": 25.574,
+       "font_registration_end": 25.641,
+       "component_init_start": 25.653,
+       "component_init_end": 28.035,
+       "window_open_requested": 28.155,
+       "app_state_start": 273.223,
+       "home_load_scheduled": 275.093,
+       "home_job_start": 275.241,
+       "first_frame": 306.212,
+       "window_open_returned": 306.221,
+       "home_feed_decoded": 402.844,
+       "home_loaded": 475.902
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 234.06
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.85,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.833269,
+       "first_frame": 273.540573,
+       "home_loaded": 460.612918
+      },
+      "compositor_map_ms": 276.7673399976047,
+      "rust_marks_ms": {
+       "main_enter": 0.063,
+       "egl_vendor_selected": 0.191,
+       "toolkit_enter": 0.532,
+       "font_registration_start": 24.641,
+       "font_registration_end": 24.705,
+       "component_init_start": 24.718,
+       "component_init_end": 27.255,
+       "window_open_requested": 27.368,
+       "app_state_start": 251.977,
+       "home_load_scheduled": 253.833,
+       "home_job_start": 253.9,
+       "first_frame": 269.716,
+       "window_open_returned": 269.721,
+       "home_feed_decoded": 385.619,
+       "home_loaded": 456.788
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 213.23
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 3.67,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)",
+      "gpui_adapter": "NVIDIA GeForce RTX 5070 Laptop GPU (driver: NVIDIA, software: false)"
+     }
+    ],
+    "rune": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 3.407383,
+       "home_loaded": 752.121223,
+       "first_frame": 755.48459
+      },
+      "compositor_map_ms": 753.1763979968673,
+      "rust_marks_ms": {
+       "main_enter": 0.077,
+       "egl_vendor_selected": 0.208,
+       "toolkit_enter": 0.844,
+       "app_state_start": 6.033,
+       "home_load_scheduled": 12.286,
+       "home_job_start": 12.409,
+       "home_feed_decoded": 130.53,
+       "home_loaded": 748.719,
+       "first_frame": 752.089
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.15,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 2.999596,
+       "home_loaded": 219.483695,
+       "first_frame": 219.553802
+      },
+      "compositor_map_ms": 220.71452100135502,
+      "rust_marks_ms": {
+       "main_enter": 0.076,
+       "egl_vendor_selected": 0.223,
+       "toolkit_enter": 0.752,
+       "app_state_start": 5.841,
+       "home_load_scheduled": 12.292,
+       "home_job_start": 12.366,
+       "home_feed_decoded": 136.614,
+       "home_loaded": 216.489,
+       "first_frame": 216.558
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.15,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 2.868467,
+       "home_loaded": 221.100039,
+       "first_frame": 221.171925
+      },
+      "compositor_map_ms": 221.98300799936987,
+      "rust_marks_ms": {
+       "main_enter": 0.07,
+       "egl_vendor_selected": 0.192,
+       "toolkit_enter": 0.7,
+       "app_state_start": 4.953,
+       "home_load_scheduled": 12.114,
+       "home_job_start": 12.124,
+       "home_feed_decoded": 141.502,
+       "home_loaded": 218.236,
+       "first_frame": 218.308
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 2.05,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.088456,
+       "home_loaded": 224.155274,
+       "first_frame": 224.771859
+      },
+      "compositor_map_ms": 224.8278869992646,
+      "rust_marks_ms": {
+       "main_enter": 0.074,
+       "egl_vendor_selected": 0.2,
+       "toolkit_enter": 0.698,
+       "app_state_start": 5.501,
+       "home_load_scheduled": 9.456,
+       "home_job_start": 9.499,
+       "home_feed_decoded": 149.748,
+       "home_loaded": 221.072,
+       "first_frame": 221.688
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 2.92,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.218753,
+       "home_loaded": 213.564782,
+       "first_frame": 213.635666
+      },
+      "compositor_map_ms": 214.49476199995843,
+      "rust_marks_ms": {
+       "main_enter": 0.09,
+       "egl_vendor_selected": 0.237,
+       "toolkit_enter": 0.818,
+       "app_state_start": 5.675,
+       "home_load_scheduled": 9.818,
+       "home_job_start": 9.844,
+       "home_feed_decoded": 146.679,
+       "home_loaded": 210.354,
+       "first_frame": 210.425
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 2.85,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 2.728356,
+       "home_loaded": 235.562331,
+       "first_frame": 235.631451
+      },
+      "compositor_map_ms": 235.53971200090018,
+      "rust_marks_ms": {
+       "main_enter": 0.075,
+       "egl_vendor_selected": 0.229,
+       "toolkit_enter": 0.702,
+       "app_state_start": 5.818,
+       "home_load_scheduled": 9.873,
+       "home_job_start": 9.882,
+       "home_feed_decoded": 135.178,
+       "home_loaded": 232.839,
+       "first_frame": 232.907
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 2.94,
+      "prewarm_adapter": "Selected GPU 0: NVIDIA GeForce RTX 5070 Laptop GPU, type: DiscreteGpu, apiVersion: 4211045 (1.4.357), driverVersion: -1693302528 (108.292.256)"
+     }
+    ]
+   }
+  },
+  {
+   "receipt_directory": ".cache/iso-test/out/fair-WQmOOgBp",
+   "setup": {
+    "label": "startup-intel-vulkan-control",
+    "rounds": 6,
+    "apps": [
+     "iced",
+     "gpui",
+     "rune"
+    ],
+    "slots": [
+     "startup:full"
+    ],
+    "max_load": 5.0,
+    "renderer": "intel",
+    "gpu_prewarm": false,
+    "compositor_renderer": "vulkan",
+    "egl_vendor_manifests": null,
+    "fixture_delay_ms": "96",
+    "machine": {
+     "loadavg": [
+      1.63,
+      2.21,
+      2.49
+     ],
+     "ac": true,
+     "governor": "powersave",
+     "energy_performance_preference": "balance_performance",
+     "platform_profile": null
+    },
+    "shipped_defaults": {
+     "iced": "full",
+     "gpui": "full",
+     "rune": "off"
+    },
+    "nproc": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H"
+   },
+   "samples": {
+    "iced": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 2.900771,
+       "first_frame": 106.385558,
+       "home_loaded": 153.540545
+      },
+      "compositor_map_ms": 107.40493800403783,
+      "rust_marks_ms": {
+       "main_enter": 0.066,
+       "egl_vendor_selected": 1.387,
+       "font_worker_requested": 1.693,
+       "toolkit_enter": 1.708,
+       "font_worker_start": 1.767,
+       "app_state_start": 2.923,
+       "home_load_scheduled": 8.125,
+       "home_job_start": 8.264,
+       "font_worker_ready": 35.127,
+       "first_frame": 103.495,
+       "home_feed_decoded": 135.602,
+       "home_loaded": 150.656
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.63
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 3.202396,
+       "first_frame": 77.469269,
+       "home_loaded": 150.216278
+      },
+      "compositor_map_ms": 78.40266599669121,
+      "rust_marks_ms": {
+       "main_enter": 0.069,
+       "egl_vendor_selected": 1.54,
+       "font_worker_requested": 1.814,
+       "toolkit_enter": 1.828,
+       "font_worker_start": 2.062,
+       "app_state_start": 3.047,
+       "home_load_scheduled": 7.131,
+       "home_job_start": 7.279,
+       "font_worker_ready": 37.523,
+       "first_frame": 74.276,
+       "home_feed_decoded": 135.467,
+       "home_loaded": 147.029
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.74
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.028496,
+       "first_frame": 83.621083,
+       "home_loaded": 153.798145
+      },
+      "compositor_map_ms": 84.41882400074974,
+      "rust_marks_ms": {
+       "main_enter": 0.086,
+       "egl_vendor_selected": 1.792,
+       "font_worker_requested": 2.1,
+       "toolkit_enter": 2.115,
+       "font_worker_start": 2.293,
+       "app_state_start": 2.876,
+       "home_load_scheduled": 6.876,
+       "home_job_start": 6.94,
+       "font_worker_ready": 39.279,
+       "first_frame": 80.611,
+       "home_feed_decoded": 136.37,
+       "home_loaded": 150.789
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.84
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.687971,
+       "first_frame": 74.771136,
+       "home_loaded": 151.327439
+      },
+      "compositor_map_ms": 75.525641994318,
+      "rust_marks_ms": {
+       "main_enter": 0.082,
+       "egl_vendor_selected": 1.641,
+       "font_worker_requested": 1.908,
+       "toolkit_enter": 1.923,
+       "font_worker_start": 2.094,
+       "app_state_start": 3.116,
+       "home_load_scheduled": 7.27,
+       "home_job_start": 7.316,
+       "font_worker_ready": 34.61,
+       "first_frame": 71.099,
+       "home_feed_decoded": 136.283,
+       "home_loaded": 147.656
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.84
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.251668,
+       "first_frame": 72.864645,
+       "home_loaded": 149.835817
+      },
+      "compositor_map_ms": 73.57540699740639,
+      "rust_marks_ms": {
+       "main_enter": 0.09,
+       "egl_vendor_selected": 1.727,
+       "font_worker_requested": 2.021,
+       "toolkit_enter": 2.039,
+       "font_worker_start": 2.208,
+       "app_state_start": 3.368,
+       "home_load_scheduled": 7.431,
+       "home_job_start": 7.507,
+       "font_worker_ready": 34.281,
+       "first_frame": 69.631,
+       "home_feed_decoded": 135.11,
+       "home_loaded": 146.599
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.77
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 3.240274,
+       "first_frame": 71.271377,
+       "home_loaded": 145.079002
+      },
+      "compositor_map_ms": 71.93421299598413,
+      "rust_marks_ms": {
+       "main_enter": 0.097,
+       "egl_vendor_selected": 1.56,
+       "font_worker_requested": 1.916,
+       "toolkit_enter": 1.939,
+       "font_worker_start": 2.041,
+       "app_state_start": 3.112,
+       "home_load_scheduled": 7.113,
+       "home_job_start": 7.174,
+       "font_worker_ready": 32.199,
+       "first_frame": 68.042,
+       "home_feed_decoded": 131.036,
+       "home_loaded": 141.855
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.79
+     }
+    ],
+    "gpui": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 4.28886,
+       "first_frame": 238.105745,
+       "home_loaded": 418.709748
+      },
+      "compositor_map_ms": 246.21406300138915,
+      "rust_marks_ms": {
+       "main_enter": 0.08,
+       "egl_vendor_selected": 1.695,
+       "toolkit_enter": 1.911,
+       "font_registration_start": 19.626,
+       "font_registration_end": 19.693,
+       "component_init_start": 19.706,
+       "component_init_end": 22.399,
+       "window_open_requested": 22.599,
+       "app_state_start": 215.032,
+       "home_load_scheduled": 218.092,
+       "home_job_start": 218.158,
+       "first_frame": 233.827,
+       "window_open_returned": 233.832,
+       "home_feed_decoded": 343.787,
+       "home_loaded": 414.431
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 166.748
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.63
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 4.509086,
+       "first_frame": 173.858758,
+       "home_loaded": 318.484562
+      },
+      "compositor_map_ms": 188.3237809961429,
+      "rust_marks_ms": {
+       "main_enter": 0.097,
+       "egl_vendor_selected": 1.503,
+       "toolkit_enter": 1.81,
+       "font_registration_start": 19.944,
+       "font_registration_end": 19.99,
+       "component_init_start": 19.998,
+       "component_init_end": 21.779,
+       "window_open_requested": 21.887,
+       "app_state_start": 119.173,
+       "home_job_start": 126.571,
+       "home_load_scheduled": 126.58,
+       "first_frame": 169.361,
+       "window_open_returned": 169.369,
+       "home_feed_decoded": 239.725,
+       "home_loaded": 313.986
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 72.313
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.74
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 4.410459,
+       "first_frame": 107.641292,
+       "home_loaded": 292.93381
+      },
+      "compositor_map_ms": 115.81362499418901,
+      "rust_marks_ms": {
+       "main_enter": 0.077,
+       "egl_vendor_selected": 1.355,
+       "toolkit_enter": 1.63,
+       "font_registration_start": 20.297,
+       "font_registration_end": 20.363,
+       "component_init_start": 20.379,
+       "component_init_end": 22.954,
+       "window_open_requested": 23.063,
+       "app_state_start": 86.582,
+       "home_load_scheduled": 88.45,
+       "home_job_start": 88.497,
+       "first_frame": 103.242,
+       "window_open_returned": 103.248,
+       "home_feed_decoded": 215.256,
+       "home_loaded": 288.533
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 42.398
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.84
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 4.016414,
+       "first_frame": 130.628138,
+       "home_loaded": 309.477221
+      },
+      "compositor_map_ms": 139.08241000171984,
+      "rust_marks_ms": {
+       "main_enter": 0.082,
+       "egl_vendor_selected": 1.58,
+       "toolkit_enter": 1.873,
+       "font_registration_start": 20.643,
+       "font_registration_end": 20.705,
+       "component_init_start": 20.718,
+       "component_init_end": 23.25,
+       "window_open_requested": 23.374,
+       "app_state_start": 96.694,
+       "home_job_start": 100.971,
+       "home_load_scheduled": 100.981,
+       "first_frame": 126.622,
+       "window_open_returned": 126.627,
+       "home_feed_decoded": 233.379,
+       "home_loaded": 305.471
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 54.793
+      },
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.84
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 5.214471,
+       "first_frame": 133.478634,
+       "home_loaded": 313.361224
+      },
+      "compositor_map_ms": 141.3134859976708,
+      "rust_marks_ms": {
+       "main_enter": 0.098,
+       "egl_vendor_selected": 1.616,
+       "toolkit_enter": 1.847,
+       "font_registration_start": 19.948,
+       "font_registration_end": 20.019,
+       "component_init_start": 20.031,
+       "component_init_end": 22.598,
+       "window_open_requested": 22.728,
+       "app_state_start": 98.809,
+       "home_load_scheduled": 102.68,
+       "home_job_start": 102.696,
+       "first_frame": 128.275,
+       "window_open_returned": 128.28,
+       "home_feed_decoded": 236.549,
+       "home_loaded": 308.158
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 61.081
+      },
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.77
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 4.267846,
+       "first_frame": 131.550997,
+       "home_loaded": 307.225454
+      },
+      "compositor_map_ms": 139.57700900209602,
+      "rust_marks_ms": {
+       "main_enter": 0.089,
+       "egl_vendor_selected": 1.683,
+       "toolkit_enter": 1.929,
+       "font_registration_start": 20.154,
+       "font_registration_end": 20.223,
+       "component_init_start": 20.237,
+       "component_init_end": 22.904,
+       "window_open_requested": 23.03,
+       "app_state_start": 99.082,
+       "home_load_scheduled": 103.178,
+       "home_job_start": 103.268,
+       "first_frame": 127.293,
+       "window_open_returned": 127.298,
+       "home_feed_decoded": 228.518,
+       "home_loaded": 302.968
+      },
+      "rust_durations_ms": {
+       "gpui_wgpu_renderer": 58.425
+      },
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.79
+     }
+    ],
+    "rune": [
+     {
+      "round": 1,
+      "launch_ms": {
+       "main_enter": 3.644481,
+       "home_loaded": 345.279777,
+       "first_frame": 345.477743
+      },
+      "compositor_map_ms": 343.85797000140883,
+      "rust_marks_ms": {
+       "main_enter": 0.062,
+       "egl_vendor_selected": 1.516,
+       "toolkit_enter": 1.844,
+       "app_state_start": 3.228,
+       "home_load_scheduled": 7.403,
+       "home_job_start": 7.642,
+       "home_feed_decoded": 134.696,
+       "home_loaded": 341.652,
+       "first_frame": 341.845
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.63
+     },
+     {
+      "round": 2,
+      "launch_ms": {
+       "main_enter": 2.993989,
+       "first_frame": 54.017811,
+       "home_loaded": 153.166161
+      },
+      "compositor_map_ms": 52.84729900449747,
+      "rust_marks_ms": {
+       "main_enter": 0.077,
+       "egl_vendor_selected": 1.548,
+       "toolkit_enter": 1.886,
+       "app_state_start": 3.545,
+       "home_load_scheduled": 7.665,
+       "home_job_start": 7.792,
+       "first_frame": 51.028,
+       "home_feed_decoded": 139.178,
+       "home_loaded": 150.183
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.74
+     },
+     {
+      "round": 3,
+      "launch_ms": {
+       "main_enter": 3.935283,
+       "first_frame": 64.401084,
+       "home_loaded": 152.278528
+      },
+      "compositor_map_ms": 64.22963500517653,
+      "rust_marks_ms": {
+       "main_enter": 0.088,
+       "egl_vendor_selected": 1.69,
+       "toolkit_enter": 2.032,
+       "app_state_start": 3.817,
+       "home_load_scheduled": 8.181,
+       "home_job_start": 8.401,
+       "first_frame": 60.47,
+       "home_feed_decoded": 136.674,
+       "home_loaded": 148.354
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.74
+     },
+     {
+      "round": 4,
+      "launch_ms": {
+       "main_enter": 3.739068,
+       "first_frame": 54.719223,
+       "home_loaded": 145.055025
+      },
+      "compositor_map_ms": 54.472146002808586,
+      "rust_marks_ms": {
+       "main_enter": 0.105,
+       "egl_vendor_selected": 1.922,
+       "toolkit_enter": 2.262,
+       "app_state_start": 3.535,
+       "home_load_scheduled": 7.812,
+       "home_job_start": 7.914,
+       "first_frame": 50.985,
+       "home_feed_decoded": 130.634,
+       "home_loaded": 141.327
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "iced",
+       "gpui",
+       "rune"
+      ],
+      "host_load_1m": 1.77
+     },
+     {
+      "round": 5,
+      "launch_ms": {
+       "main_enter": 3.799414,
+       "first_frame": 66.199589,
+       "home_loaded": 147.098969
+      },
+      "compositor_map_ms": 65.85207599709975,
+      "rust_marks_ms": {
+       "main_enter": 0.108,
+       "egl_vendor_selected": 1.67,
+       "toolkit_enter": 2.081,
+       "app_state_start": 3.587,
+       "home_load_scheduled": 7.612,
+       "home_job_start": 7.784,
+       "first_frame": 62.416,
+       "home_feed_decoded": 126.936,
+       "home_loaded": 143.314
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "gpui",
+       "rune",
+       "iced"
+      ],
+      "host_load_1m": 1.77
+     },
+     {
+      "round": 6,
+      "launch_ms": {
+       "main_enter": 4.008518,
+       "first_frame": 71.546989,
+       "home_loaded": 158.763979
+      },
+      "compositor_map_ms": 70.48819099873072,
+      "rust_marks_ms": {
+       "main_enter": 0.095,
+       "egl_vendor_selected": 3.507,
+       "toolkit_enter": 4.666,
+       "app_state_start": 6.073,
+       "home_load_scheduled": 11.128,
+       "home_job_start": 11.205,
+       "first_frame": 67.543,
+       "home_feed_decoded": 140.177,
+       "home_loaded": 154.769
+      },
+      "rust_durations_ms": {},
+      "application_order": [
+       "rune",
+       "iced",
+       "gpui"
+      ],
+      "host_load_1m": 1.79
+     }
+    ]
+   }
+  }
+ ]
 }

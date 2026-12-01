@@ -18,24 +18,24 @@ Rules, applied the same way to every app:
 
 | Metric | Definition | iced | GPUI | Rune |
 |---|---|---:|---:|---:|
-| `window_ms` (lower is better) | launch to the desktop mapping the window | **105** ms (87–123, n=10) | 223 ms (171–260, n=10) | **83** ms (70–107, n=10) |
-| `home_ms` (lower is better) | launch to Home drawn with the saved feed | 185 ms (158–201, n=10) | 285 ms (247–341, n=10) | **130** ms (102–160, n=10) |
-| `first_frame_ms` (lower is better) | click on a video to its first frame on screen | **87** ms (76–119, n=10) | **100** ms (79–128, n=10) | **88** ms (77–134, n=10) |
-| `switch_ms` (lower is better) | switch to another video to its first frame | **52** ms (46–72, n=10) | **52** ms (34–66, n=10) | **54** ms (37–223, n=10) |
-| `home_idle_mib` (lower is better) | process-tree PSS while Home sits idle | **139** MiB (129–143, n=10) | 194 MiB (187–202, n=10) | 172 MiB (162–181, n=10) |
-| `peak_mib` (lower is better) | peak PSS over Home, play and switch | **234** MiB (223–239, n=10) | 287 MiB (280–294, n=10) | 252 MiB (241–262, n=10) |
-| `playback_cores` (lower is better) | CPU while a 720p video plays | **0.10** cores (0.08–0.11, n=10) | **0.08** cores (0.07–0.10, n=10) | **0.08** cores (0.07–0.10, n=10) |
-| `software_playback_cores` (lower is better) | CPU when video is forced through the app | **0.49** cores (0.48–0.51, n=9) | **0.51** cores (0.49–0.55, n=9) | **0.48** cores (0.46–0.52, n=9) |
-| `scroll_fps` (higher is better) | frames the app drew per second while scrolling | **164** fps (163–165, n=10) | 138 fps (63–147, n=10) | 62 fps (61–63, n=10) |
-| `scroll_p95_ms` (lower is better) | slowest 5% of frame times while scrolling | **6.7** ms (6.6–6.8, n=10) | 12 ms (9.7–15, n=10) | 19 ms (18–19, n=10) |
-| `scroll_cores` (lower is better) | CPU while scrolling 27 wheel notches | 0.40 cores (0.38–0.42, n=10) | 0.71 cores (0.46–0.76, n=10) | **0.34** cores (0.29–0.35, n=10) |
-| `scroll_cpu_ms_per_frame` (lower is better) | CPU time spent per drawn frame (this run's CPU seconds / its frames) | **2.4** ms (2.3–2.6, n=10) | 5.2 ms (4.7–7.4, n=10) | 5.4 ms (4.7–5.7, n=10) |
-| `scroll_minstr_per_frame` (lower is better) | user-space CPU instructions per drawn frame | **5.8** M (5.7–5.8, n=10) | 16 M (16–23, n=10) | 17 M (16–19, n=10) |
-| `scroll_ginstr_per_s` (lower is better) | user-space CPU instructions per second of scrolling | **0.95** G/s (0.94–0.95, n=10) | 2.2 G/s (1.4–2.3, n=10) | 1.0 G/s (1.00–1.2, n=10) |
-| `refreshes_hit_pct` (higher is better) | share of the panel's 165 refreshes per second the app drew | **99** % (99–100, n=10) | 83 % (38–89, n=10) | 37 % (37–38, n=10) |
-| `first_frame_prewarm_off_ms` (lower is better) | click to first frame with the player not prepared | 254 ms (200–293, n=9) | **174** ms (146–214, n=9) | 296 ms (265–336, n=9) |
-| `home_idle_prewarm_off_mib` (lower is better) | idle Home PSS with the player not prepared | **88** MiB (85–88, n=9) | 156 MiB (154–158, n=9) | 124 MiB (120–126, n=9) |
+| `window_ms` (lower is better) | launch to the desktop mapping the window | 113 ms (102–118, n=10) | 228 ms (196–249, n=10) | **93** ms (71–105, n=10) |
+| `home_ms` (lower is better) | launch to Home drawn with the saved feed | 187 ms (168–199, n=10) | 277 ms (249–321, n=10) | **132** ms (114–149, n=10) |
+| `first_frame_ms` (lower is better) | click on a video to its first frame on screen | **93** ms (80–106, n=10) | 109 ms (86–134, n=10) | **89** ms (78–100, n=10) |
+| `switch_ms` (lower is better) | switch to another video to its first frame | **64** ms (37–79, n=10) | **48** ms (43–64, n=10) | **49** ms (43–67, n=10) |
+| `home_idle_mib` (lower is better) | process-tree PSS while Home sits idle | **135** MiB (132–137, n=10) | 185 MiB (179–187, n=10) | 153 MiB (147–156, n=10) |
+| `peak_mib` (lower is better) | peak PSS over Home, play and switch | **230** MiB (227–232, n=10) | 278 MiB (272–281, n=10) | 237 MiB (234–239, n=10) |
+| `playback_cores` (lower is better) | CPU while a 720p video plays | **0.08** cores (0.07–0.09, n=10) | **0.07** cores (0.06–0.09, n=10) | **0.08** cores (0.06–0.09, n=10) |
+| `software_playback_cores` (lower is better) | CPU when video is forced through the app | **0.44** cores (0.42–0.45, n=10) | **0.47** cores (0.45–0.52, n=10) | **0.43** cores (0.42–0.48, n=10) |
+| `scroll_fps` (higher is better) | frames the app drew per second while scrolling | **163** fps (163–165, n=10) | 161 fps (151–163, n=10) | 163 fps (154–165, n=10) |
+| `scroll_p95_ms` (lower is better) | slowest 5% of frame times while scrolling | **6.6** ms (6.4–6.8, n=10) | 7.5 ms (6.5–9.0, n=10) | 7.2 ms (6.7–8.5, n=10) |
+| `scroll_cores` (lower is better) | CPU while scrolling 27 wheel notches | **0.35** cores (0.31–0.38, n=10) | 0.63 cores (0.55–0.69, n=10) | 0.42 cores (0.40–0.52, n=10) |
+| `scroll_cpu_ms_per_frame` (lower is better) | CPU time spent per drawn frame (this run's CPU seconds / its frames) | **2.2** ms (1.9–2.3, n=10) | 3.9 ms (3.4–4.6, n=10) | 2.6 ms (2.4–3.4, n=10) |
+| `scroll_minstr_per_frame` (lower is better) | user-space CPU instructions per drawn frame | **5.8** M (5.8–5.8, n=10) | 10 M (10–10, n=10) | 8.0 M (7.9–8.2, n=10) |
+| `scroll_ginstr_per_s` (lower is better) | user-space CPU instructions per second of scrolling | **0.95** G/s (0.94–0.95, n=10) | 1.6 G/s (1.6–1.6, n=10) | 1.3 G/s (1.3–1.3, n=10) |
+| `refreshes_hit_pct` (higher is better) | share of the panel's 165 refreshes per second the app drew | **99** % (99–100, n=10) | 97 % (91–99, n=10) | 99 % (93–100, n=10) |
+| `first_frame_prewarm_off_ms` (lower is better) | click to first frame with the player not prepared | 281 ms (187–339, n=10) | **225** ms (194–267, n=10) | 285 ms (244–342, n=10) |
+| `home_idle_prewarm_off_mib` (lower is better) | idle Home PSS with the player not prepared | **92** MiB (89–93, n=10) | 146 MiB (141–153, n=10) | 109 MiB (108–110, n=10) |
 
-Timed-out waits (kept out of the timings, listed here): gpui latency:off round 1 (headful-ac-full-uKiWlAcV), gpui latency:off round 1 (headful-full-73EIpKQj)
+Timed-out waits (kept out of the timings, listed here): gpui latency:off round 1 (headful-latest2-ek48h1l0)
 
 Bold = best median, or a median inside the best app's range (a tie).

@@ -7,6 +7,655 @@
    "definition": "launch to the desktop mapping the window",
    "suite": "latency:full",
    "iced": {
+    "median": 113.29322799974761,
+    "min": 101.52988900154014,
+    "max": 117.60292300095898,
+    "n": 10,
+    "best": false
+   },
+   "gpui": {
+    "median": 227.59118800058786,
+    "min": 195.8037959993817,
+    "max": 248.59874100002344,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 92.65128849983739,
+    "min": 71.1253970002872,
+    "max": 105.19305399793666,
+    "n": 10,
+    "best": true
+   }
+  },
+  "home_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "launch to Home drawn with the saved feed",
+   "suite": "latency:full",
+   "iced": {
+    "median": 186.6320394992724,
+    "min": 168.08458499723514,
+    "max": 198.5049079992724,
+    "n": 10,
+    "best": false
+   },
+   "gpui": {
+    "median": 276.56835050087307,
+    "min": 249.23743200291037,
+    "max": 320.9155739992724,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 131.94665900007277,
+    "min": 114.22907599883585,
+    "max": 148.75366399927242,
+    "n": 10,
+    "best": true
+   }
+  },
+  "first_frame_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "click on a video to its first frame on screen",
+   "suite": "latency:full",
+   "iced": {
+    "median": 93.34999999999991,
+    "min": 80.30000000000018,
+    "max": 106.09999999999945,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 109.34999999999945,
+    "min": 86.5,
+    "max": 133.5,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 89.19999999999982,
+    "min": 77.5,
+    "max": 100.49999999999955,
+    "n": 10,
+    "best": true
+   }
+  },
+  "switch_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "switch to another video to its first frame",
+   "suite": "latency:full",
+   "iced": {
+    "median": 63.85000000000127,
+    "min": 36.79999999999927,
+    "max": 78.89999999999964,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 47.55000000000018,
+    "min": 42.900000000001455,
+    "max": 64.40000000000146,
+    "n": 10,
+    "best": true
+   },
+   "rune": {
+    "median": 48.849999999999454,
+    "min": 42.600000000000364,
+    "max": 67.0,
+    "n": 10,
+    "best": true
+   }
+  },
+  "home_idle_mib": {
+   "unit": "MiB",
+   "lower_is_better": true,
+   "definition": "process-tree PSS while Home sits idle",
+   "suite": "latency:full",
+   "iced": {
+    "median": 135.3369140625,
+    "min": 131.9189453125,
+    "max": 137.0205078125,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 184.79345703125,
+    "min": 179.34375,
+    "max": 186.57421875,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 153.10791015625,
+    "min": 146.8076171875,
+    "max": 155.8994140625,
+    "n": 10,
+    "best": false
+   }
+  },
+  "peak_mib": {
+   "unit": "MiB",
+   "lower_is_better": true,
+   "definition": "peak PSS over Home, play and switch",
+   "suite": "latency:full",
+   "iced": {
+    "median": 230.3916015625,
+    "min": 227.3017578125,
+    "max": 231.6875,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 277.50341796875,
+    "min": 272.49609375,
+    "max": 280.8525390625,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 237.0302734375,
+    "min": 234.1376953125,
+    "max": 239.037109375,
+    "n": 10,
+    "best": false
+   }
+  },
+  "playback_cores": {
+   "unit": "cores",
+   "lower_is_better": true,
+   "definition": "CPU while a 720p video plays",
+   "suite": "latency:full",
+   "iced": {
+    "median": 0.07916338081749799,
+    "min": 0.06999731330478966,
+    "max": 0.08832929322506894,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 0.06916364519906974,
+    "min": 0.06333108037236983,
+    "max": 0.09499350662386125,
+    "n": 10,
+    "best": true
+   },
+   "rune": {
+    "median": 0.07999558775670018,
+    "min": 0.06499695032142525,
+    "max": 0.08666208195365771,
+    "n": 10,
+    "best": true
+   }
+  },
+  "software_playback_cores": {
+   "unit": "cores",
+   "lower_is_better": true,
+   "definition": "CPU when video is forced through the app",
+   "suite": "software:default",
+   "iced": {
+    "median": 0.4416424078489948,
+    "min": 0.4233070066006719,
+    "max": 0.4533204993766755,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 0.4741465356998923,
+    "min": 0.4483197672518962,
+    "max": 0.5249698422324631,
+    "n": 10,
+    "best": true
+   },
+   "rune": {
+    "median": 0.43164663154640354,
+    "min": 0.4233205475711748,
+    "max": 0.4799838151857438,
+    "n": 10,
+    "best": true
+   }
+  },
+  "scroll_fps": {
+   "unit": "fps",
+   "lower_is_better": false,
+   "definition": "frames the app drew per second while scrolling",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 163.45038415280837,
+    "min": 162.71248830011234,
+    "max": 164.55964777170777,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 160.50298892110806,
+    "min": 150.81722737710476,
+    "max": 163.06160445600847,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 162.6916609750919,
+    "min": 154.1706994073788,
+    "max": 164.8706800132045,
+    "n": 10,
+    "best": false
+   }
+  },
+  "scroll_p95_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "slowest 5% of frame times while scrolling",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 6.585030500000144,
+    "min": 6.416579999999783,
+    "max": 6.812827000000077,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 7.458653500000079,
+    "min": 6.528338999999939,
+    "max": 8.958144999999806,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 7.167863000000274,
+    "min": 6.659934999999617,
+    "max": 8.483403000000056,
+    "n": 10,
+    "best": false
+   }
+  },
+  "scroll_cores": {
+   "unit": "cores",
+   "lower_is_better": true,
+   "definition": "CPU while scrolling 27 wheel notches",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 0.35129466109852125,
+    "min": 0.3143274170920261,
+    "max": 0.37714604976340077,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 0.6266096110561945,
+    "min": 0.5509337656223414,
+    "max": 0.6912456254783969,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 0.42335076140874195,
+    "min": 0.3958289479478101,
+    "max": 0.5175994704324468,
+    "n": 10,
+    "best": false
+   }
+  },
+  "scroll_cpu_ms_per_frame": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "CPU time spent per drawn frame (this run's CPU seconds / its frames)",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 2.1566429602143886,
+    "min": 1.9101123595505618,
+    "max": 2.3024830699774266,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 3.910098128951234,
+    "min": 3.378684807256235,
+    "max": 4.583333333333333,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 2.5935787723942623,
+    "min": 2.40990990990991,
+    "max": 3.3573141486810556,
+    "n": 10,
+    "best": false
+   }
+  },
+  "scroll_minstr_per_frame": {
+   "unit": "M",
+   "lower_is_better": true,
+   "definition": "user-space CPU instructions per drawn frame",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 5.785025027564073,
+    "min": 5.7523233573033705,
+    "max": 5.811164149659864,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 10.083798937788018,
+    "min": 10.01396731292517,
+    "max": 10.396032914215686,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 7.951983279441009,
+    "min": 7.874883520179372,
+    "max": 8.208224383693047,
+    "n": 10,
+    "best": false
+   }
+  },
+  "scroll_ginstr_per_s": {
+   "unit": "G/s",
+   "lower_is_better": true,
+   "definition": "user-space CPU instructions per second of scrolling",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 0.9461858920881895,
+    "min": 0.9437869007674973,
+    "max": 0.9476682240434422,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 1.6184798648653724,
+    "min": 1.567900859843132,
+    "max": 1.6328935770156021,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 1.2937164358615525,
+    "min": 1.2654676941266574,
+    "max": 1.2995687795422661,
+    "n": 10,
+    "best": false
+   }
+  },
+  "refreshes_hit_pct": {
+   "unit": "%",
+   "lower_is_better": false,
+   "definition": "share of the panel's 165 refreshes per second the app drew",
+   "suite": "wheel:off",
+   "iced": {
+    "median": 99.06083888048991,
+    "min": 98.61362927279536,
+    "max": 99.73311986164109,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 97.2745387400655,
+    "min": 91.40438022854833,
+    "max": 98.82521482182331,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 98.60100665157084,
+    "min": 93.43678751962351,
+    "max": 99.92162425042696,
+    "n": 10,
+    "best": false
+   }
+  },
+  "first_frame_prewarm_off_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "click to first frame with the player not prepared",
+   "suite": "latency:off",
+   "iced": {
+    "median": 280.9000000000001,
+    "min": 187.0,
+    "max": 339.10000000000036,
+    "n": 10,
+    "best": false
+   },
+   "gpui": {
+    "median": 225.4000000000001,
+    "min": 193.60000000000036,
+    "max": 267.39999999999964,
+    "n": 10,
+    "best": true
+   },
+   "rune": {
+    "median": 284.95000000000005,
+    "min": 244.19999999999982,
+    "max": 342.40000000000055,
+    "n": 10,
+    "best": false
+   }
+  },
+  "home_idle_prewarm_off_mib": {
+   "unit": "MiB",
+   "lower_is_better": true,
+   "definition": "idle Home PSS with the player not prepared",
+   "suite": "latency:off",
+   "iced": {
+    "median": 91.7978515625,
+    "min": 89.2958984375,
+    "max": 92.5341796875,
+    "n": 10,
+    "best": true
+   },
+   "gpui": {
+    "median": 145.9853515625,
+    "min": 140.6181640625,
+    "max": 152.5380859375,
+    "n": 10,
+    "best": false
+   },
+   "rune": {
+    "median": 109.166015625,
+    "min": 108.2578125,
+    "max": 109.6279296875,
+    "n": 10,
+    "best": false
+   }
+  }
+ },
+ "timeouts": [
+  "gpui latency:off round 1 (headful-latest2-ek48h1l0)"
+ ],
+ "startup_rig_96ms": {
+  "gpui": {
+   "home_request_ms": {
+    "median": 141.2134475,
+    "min": 104.59909400000001,
+    "max": 151.31570499999998,
+    "n": 10
+   },
+   "window_mapped_ms": {
+    "median": 172.41532299885876,
+    "min": 134.77604500076268,
+    "max": 193.3603929974197,
+    "n": 10
+   },
+   "home_drawn_ms": {
+    "median": 355.012832,
+    "min": 320.406094,
+    "max": 371.41047599999996,
+    "n": 10
+   },
+   "feed_to_home_ms": {
+    "median": 82.67649999999998,
+    "min": 80.51599999999996,
+    "max": 86.57999999999998,
+    "n": 10
+   },
+   "renderer_ms": {
+    "median": 85.18299999999999,
+    "min": 51.968,
+    "max": 95.476,
+    "n": 10
+   }
+  },
+  "iced": {
+   "home_request_ms": {
+    "median": 11.90147,
+    "min": 11.850634,
+    "max": 12.482136,
+    "n": 10
+   },
+   "window_mapped_ms": {
+    "median": 107.64040450158063,
+    "min": 84.02722500250093,
+    "max": 114.60668399740825,
+    "n": 10
+   },
+   "home_drawn_ms": {
+    "median": 155.937797,
+    "min": 146.272716,
+    "max": 164.381428,
+    "n": 10
+   },
+   "feed_to_home_ms": {
+    "median": 14.599499999999992,
+    "min": 11.12700000000001,
+    "max": 23.230999999999995,
+    "n": 10
+   }
+  },
+  "rune": {
+   "home_request_ms": {
+    "median": 12.490489,
+    "min": 12.121799,
+    "max": 13.093063999999998,
+    "n": 10
+   },
+   "window_mapped_ms": {
+    "median": 77.57104600023013,
+    "min": 74.29797399890958,
+    "max": 79.71397200162755,
+    "n": 10
+   },
+   "home_drawn_ms": {
+    "median": 155.73147649999999,
+    "min": 153.300038,
+    "max": 160.344246,
+    "n": 10
+   },
+   "feed_to_home_ms": {
+    "median": 12.066999999999993,
+    "min": 11.467000000000013,
+    "max": 13.264999999999986,
+    "n": 10
+   }
+  }
+ },
+ "chromium_startup": {
+  "browser_main": {
+   "median": 107.7,
+   "min": 94.4,
+   "max": 134.5,
+   "n": 5
+  },
+  "gpu_process_main": {
+   "median": 184.7,
+   "min": 167.8,
+   "max": 216.9,
+   "n": 5
+  },
+  "profile_created": {
+   "median": 219.0,
+   "min": 199.5,
+   "max": 246.0,
+   "n": 5
+  },
+  "navigation_start": {
+   "median": 245.8,
+   "min": 224.6,
+   "max": 282.5,
+   "n": 5
+  },
+  "first_browser_frame": {
+   "median": 384.7,
+   "min": 318.8,
+   "max": 424.4,
+   "n": 5
+  },
+  "first_contentful_paint": {
+   "median": 874.7,
+   "min": 779.8,
+   "max": 903.3,
+   "n": 5
+  },
+  "largest_contentful_paint": {
+   "median": 2643.7,
+   "min": 2545.4,
+   "max": 2735.3,
+   "n": 5
+  },
+  "window_mapped": {
+   "median": 632.5,
+   "min": 572.8,
+   "max": 643.8,
+   "n": 5
+  }
+ },
+ "chromium_reference": {
+  "window_ms": {
+   "median": 641.5,
+   "min": 436.1,
+   "max": 809.8,
+   "n": 5,
+   "source": "real screen, fresh browser"
+  },
+  "home_ms": {
+   "median": 1038.6,
+   "min": 800.9,
+   "max": 1213.3,
+   "n": 5,
+   "source": "real screen, first paint of live Home"
+  },
+  "first_frame_ms": {
+   "median": 1236.0219250040245,
+   "min": 1147.4105170054827,
+   "max": 1304.413514008047,
+   "n": 10,
+   "source": "real screen, live stream"
+  },
+  "home_idle_mib": {
+   "median": 736.5263671875,
+   "min": 732.0517578125,
+   "max": 738.236328125,
+   "n": 5,
+   "source": "test screen"
+  },
+  "peak_mib": {
+   "median": 1045.74853515625,
+   "min": 995.7587890625,
+   "max": 1070.8359375,
+   "n": 10,
+   "source": "real screen, live journey"
+  },
+  "scroll_fps": {
+   "median": 59.3,
+   "min": 58.4,
+   "max": 59.8,
+   "n": 5,
+   "source": "60 Hz test screen"
+  },
+  "scroll_cpu_ms_per_frame": {
+   "median": 11.051301393502953,
+   "n": 5,
+   "source": "test screen, median cores \u00f7 median fps"
+  }
+ },
+ "before_update": {
+  "window_ms": {
+   "unit": "ms",
+   "lower_is_better": true,
+   "definition": "launch to the desktop mapping the window",
+   "suite": "latency:full",
+   "iced": {
     "median": 105.2706959999341,
     "min": 87.0210090006367,
     "max": 123.3829680004419,
@@ -461,193 +1110,8 @@
    }
   }
  },
- "timeouts": [
+ "before_update_timeouts": [
   "gpui latency:off round 1 (headful-ac-full-uKiWlAcV)",
   "gpui latency:off round 1 (headful-full-73EIpKQj)"
- ],
- "startup_rig_96ms": {
-  "iced": {
-   "home_request_ms": {
-    "median": 10.329789,
-    "min": 8.967732,
-    "max": 12.739638000000001,
-    "n": 5
-   },
-   "window_mapped_ms": {
-    "median": 83.27832099894295,
-    "min": 81.96203099942068,
-    "max": 93.04126200004248,
-    "n": 5
-   },
-   "home_drawn_ms": {
-    "median": 147.057515,
-    "min": 140.756638,
-    "max": 155.55954000000003,
-    "n": 5
-   },
-   "feed_to_home_ms": {
-    "median": 11.557999999999993,
-    "min": 7.021000000000015,
-    "max": 16.40700000000001,
-    "n": 5
-   }
-  },
-  "gpui": {
-   "home_request_ms": {
-    "median": 94.818991,
-    "min": 92.023482,
-    "max": 97.919022,
-    "n": 5
-   },
-   "window_mapped_ms": {
-    "median": 121.37564899967401,
-    "min": 117.69862800065312,
-    "max": 132.0322009996744,
-    "n": 5
-   },
-   "home_drawn_ms": {
-    "median": 302.146482,
-    "min": 291.334523,
-    "max": 306.851991,
-    "n": 5
-   },
-   "feed_to_home_ms": {
-    "median": 74.81299999999996,
-    "min": 73.679,
-    "max": 77.33099999999999,
-    "n": 5
-   },
-   "renderer_ms": {
-    "median": 43.201,
-    "min": 42.868,
-    "max": 45.754,
-    "n": 5
-   }
-  },
-  "rune": {
-   "home_request_ms": {
-    "median": 11.420988,
-    "min": 10.828729,
-    "max": 12.31997,
-    "n": 5
-   },
-   "window_mapped_ms": {
-    "median": 59.01067399827298,
-    "min": 49.58865399748902,
-    "max": 62.36855200040736,
-    "n": 5
-   },
-   "home_drawn_ms": {
-    "median": 150.73697,
-    "min": 148.27065,
-    "max": 157.853304,
-    "n": 5
-   },
-   "feed_to_home_ms": {
-    "median": 10.870000000000005,
-    "min": 10.588999999999999,
-    "max": 11.780000000000001,
-    "n": 5
-   }
-  }
- },
- "chromium_startup": {
-  "browser_main": {
-   "median": 107.7,
-   "min": 94.4,
-   "max": 134.5,
-   "n": 5
-  },
-  "gpu_process_main": {
-   "median": 184.7,
-   "min": 167.8,
-   "max": 216.9,
-   "n": 5
-  },
-  "profile_created": {
-   "median": 219.0,
-   "min": 199.5,
-   "max": 246.0,
-   "n": 5
-  },
-  "navigation_start": {
-   "median": 245.8,
-   "min": 224.6,
-   "max": 282.5,
-   "n": 5
-  },
-  "first_browser_frame": {
-   "median": 384.7,
-   "min": 318.8,
-   "max": 424.4,
-   "n": 5
-  },
-  "first_contentful_paint": {
-   "median": 874.7,
-   "min": 779.8,
-   "max": 903.3,
-   "n": 5
-  },
-  "largest_contentful_paint": {
-   "median": 2643.7,
-   "min": 2545.4,
-   "max": 2735.3,
-   "n": 5
-  },
-  "window_mapped": {
-   "median": 632.5,
-   "min": 572.8,
-   "max": 643.8,
-   "n": 5
-  }
- },
- "chromium_reference": {
-  "window_ms": {
-   "median": 641.5,
-   "min": 436.1,
-   "max": 809.8,
-   "n": 5,
-   "source": "real screen, fresh browser"
-  },
-  "home_ms": {
-   "median": 1038.6,
-   "min": 800.9,
-   "max": 1213.3,
-   "n": 5,
-   "source": "real screen, first paint of live Home"
-  },
-  "first_frame_ms": {
-   "median": 1236.0219250040245,
-   "min": 1147.4105170054827,
-   "max": 1304.413514008047,
-   "n": 10,
-   "source": "real screen, live stream"
-  },
-  "home_idle_mib": {
-   "median": 736.5263671875,
-   "min": 732.0517578125,
-   "max": 738.236328125,
-   "n": 5,
-   "source": "test screen"
-  },
-  "peak_mib": {
-   "median": 1045.74853515625,
-   "min": 995.7587890625,
-   "max": 1070.8359375,
-   "n": 10,
-   "source": "real screen, live journey"
-  },
-  "scroll_fps": {
-   "median": 59.3,
-   "min": 58.4,
-   "max": 59.8,
-   "n": 5,
-   "source": "60 Hz test screen"
-  },
-  "scroll_cpu_ms_per_frame": {
-   "median": 11.051301393502953,
-   "n": 5,
-   "source": "test screen, median cores \u00f7 median fps"
-  }
- }
+ ]
 }
