@@ -1709,6 +1709,8 @@ fn begin_load(
         }
         let found = if let Some(streams) = prepared {
             Ok(streams)
+        } else if shared.preview {
+            crate::resolve::resolve_for_preview(&id, height, audio.as_deref()).await
         } else {
             crate::resolve::resolve_with_audio(&id, height, audio.as_deref()).await
         };

@@ -1,8 +1,8 @@
 //! The root view: navigation, data loading, input routing, the scroll tick and the frame hook.
 //!
 //! The window is split into views so a frame only redoes what changed:
-//! - `TopBar` and `Rail` are cached views: reused unless they are notified.
-//! - `PageView` draws the current page (chips, blocks, scrollbar). It is cached too; anything
+//! - `TopBar`, `Rail` and the Home topic bar are cached independently of the scrolling feed.
+//! - `PageView` draws the current page (blocks and scrollbar). It is cached too; anything
 //!   that changes the page calls `content_changed`, which notifies it.
 //! - `PlayerView` is a sibling of the page, positioned over the page's player block. A video
 //!   frame notifies only it (and so the cheap root), never the page.
@@ -70,9 +70,20 @@ pub struct PageView {
 }
 
 impl Render for PageView {
-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         match self.app.upgrade() {
-            Some(app) => app.update(cx, |app, cx| app.render_page(window, cx)),
+            Some(app) => app.update(cx, |app, cx| app.render_page(cx)),
+            None => div().into_any_element(),
+        }
+    }
+}
+
+struct ChipsView(WeakEntity<NtApp>);
+
+impl Render for ChipsView {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        match self.0.upgrade() {
+            Some(app) => app.update(cx, |app, cx| app.render_chips(window, cx)),
             None => div().into_any_element(),
         }
     }
@@ -86,11 +97,13 @@ pub struct NtApp {
     pub images: ImageCache,
     pub prefs: Prefs,
     pub page_view: Entity<PageView>,
+    chips_view: Entity<ChipsView>,
     pub top_bar: Entity<TopBar>,
     pub rail: Entity<Rail>,
     pub player: Entity<PlayerView>,
     pub preview: Entity<crate::preview::HoverPreview>,
     pub hover_video: Option<(PageId, usize)>,
+    video_hint: Option<((PageId, usize), String)>,
     pub focus: FocusHandle,
     pub geo: Geo,
     pub offset: f64,
@@ -113,7 +126,6 @@ pub struct NtApp {
     /// Horizontal scroll of the chip bar, and how far it can go.
     pub chips_x: f32,
     pub chips_max: f32,
-    pub chip_widths: Vec<f32>,
     _subs: Vec<Subscription>,
 }
 
@@ -124,7 +136,8 @@ impl NtApp {
         }
         let prefs = Prefs::load();
         let me = cx.entity().downgrade();
-        let page_view = cx.new(|_| PageView { app: me });
+        let page_view = cx.new(|_| PageView { app: me.clone() });
+        let chips_view = cx.new(|_| ChipsView(me));
         let top_bar = cx.new(|cx| TopBar::new(window, cx));
         let rail = cx.new(|_| Rail { selected: None });
         let autoplay = prefs.autoplay;
@@ -175,11 +188,13 @@ impl NtApp {
             images: ImageCache::default(),
             prefs,
             page_view,
+            chips_view,
             top_bar,
             rail,
             player,
             preview,
             hover_video: None,
+            video_hint: None,
             focus,
             geo: Geo {
                 win_w: 1280.0,
@@ -203,10 +218,10 @@ impl NtApp {
             toast: None,
             chips_x: 0.0,
             chips_max: 0.0,
-            chip_widths: Vec::new(),
             _subs: subs,
         };
         app.replace_root(Root::Home, window, cx);
+        metrics::startup_mark("home_load_scheduled");
         if let Some(resume) = library()
             .last_played()
             .filter(|v| v.position.is_finite() && v.position > 0.0)
@@ -258,6 +273,10 @@ impl NtApp {
         cx.notify();
     }
 
+    fn chips_changed(&self, cx: &mut Context<Self>) {
+        self.chips_view.update(cx, |_, cx| cx.notify());
+    }
+
     pub fn hover_card(
         &mut self,
         row: (PageId, usize),
@@ -266,6 +285,7 @@ impl NtApp {
         active: bool,
         cx: &mut Context<Self>,
     ) {
+        self.hover_video_hint(row, id, active);
         if !self.is_top(row.0) || self.overlay != Overlay::None || self.menu.is_some() {
             return;
         }
@@ -281,7 +301,40 @@ impl NtApp {
         }
     }
 
+    pub fn hover_video_hint(&mut self, row: (PageId, usize), id: &str, active: bool) {
+        let same = self
+            .video_hint
+            .as_ref()
+            .is_some_and(|(hint_row, hint_id)| *hint_row == row && hint_id == id);
+        if !active {
+            if same {
+                self.clear_video_hint();
+            }
+            return;
+        }
+        if same
+            || self.overlay != Overlay::None
+            || self.menu.is_some()
+            || self.fullscreen
+            || !self
+                .top()
+                .is_some_and(|page| page.id == row.0 && !page.scroll.needs_frame())
+        {
+            return;
+        }
+        self.clear_video_hint();
+        nt_core::resolve::hint_video(id, nt_core::resolve::HOVER_PREFETCH_DWELL);
+        self.video_hint = Some((row, id.to_string()));
+    }
+
+    fn clear_video_hint(&mut self) {
+        if let Some((_, id)) = self.video_hint.take() {
+            nt_core::resolve::cancel_pending_hint(&id);
+        }
+    }
+
     pub fn clear_hover(&mut self, cx: &mut Context<Self>) {
+        self.clear_video_hint();
         if self.hover_video.take().is_some() {
             self.preview.update(cx, |p, cx| p.stop(cx));
             self.content_changed(cx);
@@ -447,6 +500,7 @@ impl NtApp {
         self.offset = self.top().map(|p| p.scroll.offset()).unwrap_or(0.0);
         self.menu = None;
         self.overlay = Overlay::None;
+        self.chips_changed(cx);
         self.content_changed(cx);
     }
 
@@ -542,6 +596,7 @@ impl NtApp {
             let id = page.id;
             self.offset = 0.0;
             self.start_load(id, cx);
+            self.chips_changed(cx);
             self.content_changed(cx);
         }
     }
@@ -775,7 +830,7 @@ impl NtApp {
                     self.spawn_feed(id, req, job, marks::HOME_LOADED, "home feed", cx);
                 } else if *topic == 0 || chip.is_some() {
                     let job = client().home_feed();
-                    self.spawn_job(id, req, job, cx, |a, id, result, _| {
+                    self.spawn_job(id, req, job, cx, |a, id, result, cx| {
                         let Some(page) = a.page_mut(id) else { return };
                         match result {
                             Ok(f) => {
@@ -791,8 +846,8 @@ impl NtApp {
                                 page.status = Load::Ready;
                                 page.text.clear_titles();
                                 if a.is_top(id) {
-                                    a.chip_widths.clear();
                                     a.chips_x = 0.0;
+                                    a.chips_changed(cx);
                                 }
                                 a.mark_if_top(id, marks::HOME_LOADED);
                             }
@@ -1746,7 +1801,7 @@ impl NtApp {
         let x = (self.chips_x + dx).clamp(0.0, self.chips_max.max(0.0));
         if x != self.chips_x {
             self.chips_x = x;
-            self.content_changed(cx);
+            self.chips_changed(cx);
         }
     }
 
@@ -2155,7 +2210,11 @@ impl Measure for WindowMeasure<'_> {
 
 impl Render for NtApp {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let home = self.top().is_some_and(Page::is_home);
         probe::begin(cx, &[Layer::Overlay, Layer::CardMenu]);
+        if !home {
+            probe::begin(cx, &[Layer::Chips]);
+        }
         self.preview.update(cx, |p, _| p.free_retired(window));
         self.images.begin_frame();
         if !self.top().is_some_and(Page::is_watch) {
@@ -2282,6 +2341,18 @@ impl Render for NtApp {
                         .h(px(ch)),
                 ),
             );
+            if home {
+                root = root.child(
+                    self.chips_view.clone().cached(
+                        StyleRefinement::default()
+                            .absolute()
+                            .left(px(cx0))
+                            .top(px(TOP_BAR_H))
+                            .w(px(cw))
+                            .h(px(CHIPS_H)),
+                    ),
+                );
+            }
         }
 
         // The player sits over the page's player block, clipped to the page area.

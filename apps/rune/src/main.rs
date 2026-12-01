@@ -43,8 +43,10 @@ fn install_panic_hook() {
 }
 
 fn main() {
+    nt_core::metrics::startup_mark("main_enter");
     // SAFETY: the process is still single-threaded and the toolkit and EGL are uninitialized.
     unsafe { nt_core::gpu::select_egl_vendor() };
+    nt_core::metrics::startup_mark("egl_vendor_selected");
 
     probe::init();
     nt_core::metrics::init("rune");
@@ -85,6 +87,7 @@ fn main() {
         let h = h.clone();
         nt_core::autopilot::set_waker(move || h.update_if(|s, tx| s.drain_autopilot(tx)));
     }
+    nt_core::metrics::startup_mark("toolkit_enter");
     app.on_frame_encoded(|f| {
         // Encoded, submitted and presented: the closest hook to presentation Rune offers.
         if f.outcome() == FrameOutcome::Drawn {

@@ -332,6 +332,7 @@ impl<'a, M: Clone + 'a> Widget<M, Theme, Renderer> for Scroller<'a, M> {
         renderer: &Renderer,
         limits: &layout::Limits,
     ) -> layout::Node {
+        nt_core::metrics::trace_update("layout");
         let size = limits.max();
         let width_key: f32 = self.lanes.iter().map(|l| l.1).sum();
         if self.model.heights_width.get() != width_key {

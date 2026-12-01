@@ -97,6 +97,26 @@ pub fn now() -> f64 {
     metrics().start.elapsed().as_secs_f64()
 }
 
+/// Record an opt-in startup landmark on a clock that starts at Rust main entry.
+/// Unlike init, this does not start a thread before GPU environment selection.
+pub fn startup_mark(stage: &str) {
+    static START: OnceLock<Option<Instant>> = OnceLock::new();
+    let start = START.get_or_init(|| std::env::var_os("NT_TRACE").map(|_| Instant::now()));
+    if let Some(start) = start {
+        #[cfg(target_os = "linux")]
+        if matches!(
+            stage,
+            "main_enter" | marks::FIRST_FRAME | marks::HOME_LOADED
+        ) {
+            trace_monotonic("NT_STARTUP_CLOCK", stage);
+        }
+        eprintln!(
+            "NT_STARTUP {stage} {:.3}",
+            start.elapsed().as_secs_f64() * 1000.0
+        );
+    }
+}
+
 /// Call first thing in `main`. Starts the sampler (only when `NT_AUTOPILOT` or `NT_METRICS` is set,
 /// so a normal launch pays nothing) and records how long the process took to get here.
 pub fn init(app: &str) {
@@ -132,6 +152,7 @@ pub fn init(app: &str) {
 
 /// Call once per presented frame.
 pub fn frame() {
+    trace_update("draw");
     let t = now();
     let mut s = lock();
     let first = s.frames.is_empty();
@@ -141,6 +162,33 @@ pub fn frame() {
         trace("frame", t);
     }
 }
+
+/// Optional renderer trace on the same monotonic clock as Linux screencopy.
+#[cfg(target_os = "linux")]
+pub fn trace_update(stage: &str) {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    if !*ENABLED.get_or_init(|| std::env::var_os("NT_TRACE_UPDATES").is_some()) {
+        return;
+    }
+    trace_monotonic("NT_UPDATE", stage);
+}
+
+#[cfg(target_os = "linux")]
+fn trace_monotonic(prefix: &str, stage: &str) {
+    let mut time = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    if unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut time) } == 0 {
+        eprintln!(
+            "{prefix} {stage} {}",
+            time.tv_sec * 1_000_000_000 + time.tv_nsec
+        );
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+pub fn trace_update(_stage: &str) {}
 
 /// Called by the player for every picture it renders.
 pub(crate) fn video_frame() {
@@ -158,6 +206,9 @@ pub fn mark(name: &str) {
     metrics().mark_cv.notify_all();
     if first {
         trace(name, t);
+        if matches!(name, marks::FIRST_FRAME | marks::HOME_LOADED) {
+            startup_mark(name);
+        }
     }
 }
 

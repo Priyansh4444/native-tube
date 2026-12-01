@@ -12,6 +12,7 @@ pub enum Layer {
     Suggestions,
     Rail,
     Page,
+    Chips,
     Player,
     Settings,
     PlayerMenu,
@@ -81,7 +82,7 @@ pub fn targets(
     };
     let targets = probe.0.borrow();
     let drawn = |layer| match layer {
-        Page | Chrome => !fullscreen,
+        Page | Chips | Chrome => !fullscreen,
         Rail => rail && !fullscreen,
         Player => player_visible,
         Settings => player_visible && menu == Some("settings"),

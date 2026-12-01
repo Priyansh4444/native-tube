@@ -210,6 +210,7 @@ pub fn rail_width(app: &App) -> f32 {
 // ---------------------------------------------------------------------------------------------
 
 pub fn view(app: &App) -> El<'_> {
+    nt_core::metrics::trace_update("view");
     static FIRST: std::sync::Once = std::sync::Once::new();
     FIRST.call_once(|| crate::scroller::trace_event("first_view"));
     app.images.begin_view();

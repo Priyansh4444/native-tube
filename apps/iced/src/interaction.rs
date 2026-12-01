@@ -232,10 +232,13 @@ impl Widget<Message, Theme, Renderer> for Control<'_> {
             }
         }
         if let Some(message) = &self.preload {
-            let point = cursor.position_over(layout.bounds());
+            let point = cursor
+                .position_over(layout.bounds())
+                .filter(|p| viewport.contains(*p));
             match event {
                 Event::Mouse(mouse::Event::CursorMoved { .. }) => {
-                    state.dwell = point.map(|p| (p, Instant::now() + Duration::from_millis(250)));
+                    state.dwell =
+                        point.map(|p| (p, Instant::now() + nt_core::resolve::HOVER_PREFETCH_DWELL));
                     if let Some((_, at)) = state.dwell {
                         shell.request_redraw_at(at);
                     }

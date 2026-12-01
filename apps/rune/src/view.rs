@@ -17,6 +17,7 @@ use rune_kit::{Spinner, TextInput};
 use std::sync::OnceLock;
 
 pub fn view(s: &App, cx: &mut Cx<App>) -> El {
+    nt_core::metrics::trace_update("view");
     if crate::probe::enabled() {
         s.scene_version.set(s.scene_version.get() + 1);
     }
@@ -1257,6 +1258,7 @@ fn viewport(s: &App, scale: f32) -> El {
         .min_h(0.0)
         .clip_soft(0.0)
         .on_layout(|s: &mut App, r: [f32; 4]| {
+            nt_core::metrics::trace_update("layout");
             s.vw = r[2];
             s.vh = r[3];
         })
@@ -1447,6 +1449,7 @@ fn card(s: &App, v: &Video, i: usize, b: &Block, with_channel: bool, scale: f32)
         );
     }
     let id = v.id.clone();
+    let page = s.top().id;
     let width = px(w, scale);
     if with_channel {
         if v.channel_avatar.is_some() {
@@ -1485,7 +1488,10 @@ fn card(s: &App, v: &Video, i: usize, b: &Block, with_channel: bool, scale: f32)
         .w(w)
         .hover_group()
         .on_secondary_press(context_menu(v))
-        .on_hover_change(move |s: &mut App, on, tx| s.preview.hover(&id, width, on, tx))
+        .on_hover_change(move |s: &mut App, on, tx| {
+            s.hover_video_hint(page, &id, on);
+            s.preview.hover(&id, width, on, tx);
+        })
         // YouTube's hover box: #272727, radius 12, 8 px past the card on every side, behind it.
         .child(
             el().key("tint")
@@ -1545,6 +1551,8 @@ fn list_row(
     scale: f32,
 ) -> El {
     let tok = t();
+    let page = s.top().id;
+    let id = v.id.clone();
     let mut chan = row().gap(8.0).py(12.0).center_y().cursor(Cursor::Pointer);
     if v.channel_avatar.is_some() {
         chan = chan.child(avatar(s, v.channel_avatar.as_deref(), 24.0, scale));
@@ -1590,6 +1598,7 @@ fn list_row(
         .h(th)
         .gap(16.0)
         .hover_group()
+        .on_hover_change(move |s: &mut App, on, _: &mut Tx| s.hover_video_hint(page, &id, on))
         .on_secondary_press(context_menu(v))
         .child(target(
             focus(

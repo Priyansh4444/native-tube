@@ -1,6 +1,5 @@
-//! The page view's content: chip bar, the virtualized scroller, its blocks and the scrollbar.
-//! Rendered inside `PageView` (a cached view) with `NtApp` as the context, so every listener
-//! acts on the app directly.
+//! The independent Home topic bar and scrolling page content. Both render with
+//! `NtApp` as the context, so listeners act on the app directly.
 
 use crate::app::{NtApp, Overlay, now};
 use crate::chrome::focus_ring;
@@ -363,27 +362,11 @@ fn spinner_block(ctx: &Ctx, b: &Block) -> AnyElement {
 }
 
 impl NtApp {
-    pub fn render_page(&mut self, window: &mut Window, cx: &mut Cx) -> AnyElement {
+    pub fn render_page(&mut self, cx: &mut Cx) -> AnyElement {
+        nt_core::metrics::trace_update("page_view");
         probe::begin(cx, &[Layer::Page]);
         let geo = self.geo;
         let t = now();
-        let dynamic = self
-            .top()
-            .map(|p| p.home_chips.as_slice())
-            .unwrap_or_default();
-        let labels: Vec<String> = if !self.top().is_some_and(Page::is_home) {
-            Vec::new()
-        } else if dynamic.is_empty() {
-            TOPICS.iter().map(|t| t.title.to_owned()).collect()
-        } else {
-            dynamic.iter().map(|t| t.label.clone()).collect()
-        };
-        if self.chip_widths.len() != labels.len() {
-            self.chip_widths = labels
-                .iter()
-                .map(|label| measure_width(window, label, 14.0, 500) + 24.0)
-                .collect();
-        }
         let NtApp {
             stack,
             images,
@@ -400,10 +383,6 @@ impl NtApp {
         let vh = geo.viewport_h(home);
         let cw = geo.content_w(watch);
         let offset = *offset as f32;
-        let topic = match page.kind {
-            Kind::Home { topic } => Some(topic),
-            _ => None,
-        };
         // Feed rows are rebuilt on every scroll frame, so only build rows that can paint.
         // Prefetch images beyond the viewport without building their interactive trees.
         // Watch keeps its existing overscan for the player and related content.
@@ -484,29 +463,51 @@ impl NtApp {
         }
         let sb = scrollbar(self, vh, content_h, top, t, cx);
         area = area.children(sb);
-        let mut root = div()
+        div()
             .id("content")
             .tab_group()
             .tab_index(4)
             .tab_stop(false)
             .relative()
-            .size_full();
-        if let Some(topic) = topic {
-            root = root.child(self.chips_bar(topic, &labels, cw, geo.pad(), cx));
-        }
-        root.child(area).into_any_element()
+            .size_full()
+            .child(area)
+            .child(
+                canvas(
+                    |_, _, _| {
+                        nt_core::metrics::trace_update("layout");
+                    },
+                    |_, _, _, _| {},
+                )
+                .absolute()
+                .size_0(),
+            )
+            .into_any_element()
     }
 
-    fn chips_bar(
-        &mut self,
-        selected: usize,
-        labels: &[String],
-        cw: f32,
-        pad: f32,
-        cx: &mut Cx,
-    ) -> AnyElement {
-        let total: f32 = self.chip_widths.iter().sum::<f32>()
-            + 12.0 * (self.chip_widths.len().saturating_sub(1)) as f32;
+    pub fn render_chips(&mut self, window: &mut Window, cx: &mut Cx) -> AnyElement {
+        nt_core::metrics::trace_update("chips_view");
+        probe::begin(cx, &[Layer::Chips]);
+        let Some(page) = self.top() else {
+            return div().into_any_element();
+        };
+        let Kind::Home { topic: selected } = page.kind else {
+            return div().into_any_element();
+        };
+        let labels: Vec<_> = if page.home_chips.is_empty() {
+            TOPICS.iter().map(|topic| topic.title.to_owned()).collect()
+        } else {
+            page.home_chips
+                .iter()
+                .map(|chip| chip.label.clone())
+                .collect()
+        };
+        let widths: Vec<_> = labels
+            .iter()
+            .map(|label| measure_width(window, label, 14.0, 500) + 24.0)
+            .collect();
+        let cw = self.geo.content_w(false);
+        let pad = self.geo.pad();
+        let total = widths.iter().sum::<f32>() + 12.0 * (widths.len().saturating_sub(1)) as f32;
         let avail = cw - 2.0 * pad;
         self.chips_max = (total - avail).max(0.0);
         self.chips_x = self.chips_x.clamp(0.0, self.chips_max);
@@ -518,16 +519,15 @@ impl NtApp {
             .left(px(pad - x))
             .flex()
             .gap(px(12.0));
-        for (i, label) in labels.iter().enumerate() {
+        for (i, (label, width)) in labels.into_iter().zip(widths).enumerate() {
             let on = i == selected;
-            let width = self.chip_widths.get(i).copied().unwrap_or(0.0);
             let on_screen = chip_x + width > 0.0 && chip_x < cw;
             chip_x += width + 12.0;
             row = row.child(
                 div()
                     .id(("chip", i))
                     .when(on_screen, |d| d.tab_index(0).focus_visible(focus_ring))
-                    .children(target(cx, Layer::Page, "chip", label.as_str()))
+                    .children(target(cx, Layer::Chips, "chip", label.as_str()))
                     .flex_none()
                     .h(px(32.0))
                     .px(px(12.0))
@@ -539,7 +539,7 @@ impl NtApp {
                     .when(!on, |d| d.hover(|s| s.bg(fill_hover())))
                     .on_click(cx.listener(move |this, _, _, cx| this.select_topic(i, cx)))
                     .child(txt(
-                        label.clone(),
+                        label,
                         14.0,
                         20.0,
                         W500,
@@ -583,6 +583,9 @@ impl NtApp {
         };
         div()
             .id("chips")
+            .tab_group()
+            .tab_index(3)
+            .tab_stop(false)
             .absolute()
             .left_0()
             .top_0()
@@ -1953,8 +1956,12 @@ fn compact_row(ctx: &mut Ctx, index: usize, cx: &mut Cx) -> AnyElement {
         return div().into_any_element();
     };
     let pic = thumb(ctx, v, (COMPACT_THUMB_W, COMPACT_THUMB_H), 8.0, index, cx);
+    let hover_id = v.id.clone();
     div()
         .id(("rel", index))
+        .on_hover(cx.listener(move |a, active: &bool, _, _| {
+            a.hover_video_hint((page_id, index), &hover_id, *active);
+        }))
         .when(ctx.tab, |d| d.tab_index(0).focus_visible(focus_ring))
         .children(target(cx, Layer::Page, "related", v.title.as_str()))
         .group("rel")

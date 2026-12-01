@@ -1672,6 +1672,8 @@ pub fn playlist_row(s: &App, page: &Page, index: usize, scale: f32) -> El {
 pub fn compact(s: &App, v: &Video, i: usize, b: &Block, scale: f32) -> El {
     let tok = t();
     let open = v.clone();
+    let page = s.top().id;
+    let id = v.id.clone();
     // Navigation freezes the outgoing page at its presented offset. Do not reject a
     // selected recommendation just because the wheel animation still has velocity.
     let go = move |s: &mut App, tx: &mut Tx| s.open_video(open.clone(), tx);
@@ -1687,6 +1689,9 @@ pub fn compact(s: &App, v: &Video, i: usize, b: &Block, scale: f32) -> El {
                 .role("link")
                 .label(v.title.clone())
                 .hover_group()
+                .on_hover_change(move |s: &mut App, on, _: &mut Tx| {
+                    s.hover_video_hint(page, &id, on);
+                })
                 .cursor(Cursor::Pointer)
                 .press(Color::BLACK.alpha(0.1))
                 .on_press_tx(go)

@@ -5,6 +5,7 @@
 //! network and saves every answer; `replay` (the default when the directory is
 //! set) answers only from the directory and fails on anything unrecorded;
 //! `auto` replays what it has and records the rest.
+//! `NT_FIXTURE_DELAY_MS` adds the same response delay to each replayed hit.
 
 use crate::error::{Error, Result};
 use std::path::PathBuf;
@@ -20,6 +21,7 @@ pub enum Mode {
 pub struct Fixtures {
     dir: PathBuf,
     mode: Mode,
+    delay: std::time::Duration,
     /// Every key asked for, so tests can check which requests a call makes.
     #[cfg(test)]
     pub(crate) asked: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
@@ -34,13 +36,22 @@ impl Fixtures {
             _ => Mode::Replay,
         };
         let _ = std::fs::create_dir_all(&dir);
-        Some(Fixtures::new(dir, mode))
+        let mut fixtures = Fixtures::new(dir, mode);
+        if mode == Mode::Replay
+            && let Some(ms) = std::env::var("NT_FIXTURE_DELAY_MS")
+                .ok()
+                .and_then(|value| value.parse().ok())
+        {
+            fixtures.delay = std::time::Duration::from_millis(ms);
+        }
+        Some(fixtures)
     }
 
     pub(crate) fn new(dir: PathBuf, mode: Mode) -> Fixtures {
         Fixtures {
             dir,
             mode,
+            delay: std::time::Duration::ZERO,
             #[cfg(test)]
             asked: Default::default(),
         }
@@ -51,7 +62,7 @@ impl Fixtures {
     }
 
     /// `Ok(None)` means "go to the network".
-    pub fn lookup(&self, key: &str) -> Result<Option<bytes::Bytes>> {
+    pub async fn lookup(&self, key: &str) -> Result<Option<bytes::Bytes>> {
         #[cfg(test)]
         self.asked
             .lock()
@@ -61,7 +72,12 @@ impl Fixtures {
             return Ok(None);
         }
         match std::fs::read(self.path(key)) {
-            Ok(b) => Ok(Some(b.into())),
+            Ok(b) => {
+                if !self.delay.is_zero() {
+                    tokio::time::sleep(self.delay).await;
+                }
+                Ok(Some(b.into()))
+            }
             Err(_) if self.mode == Mode::Auto => Ok(None),
             Err(_) => Err(Error::Fixture(key.chars().take(160).collect())),
         }

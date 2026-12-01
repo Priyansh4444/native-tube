@@ -82,6 +82,7 @@ fn prewarm_fonts() {
     let _ = std::thread::Builder::new()
         .name("nt-fonts".into())
         .spawn(|| {
+            nt_core::metrics::startup_mark("font_worker_start");
             let fs = iced::advanced::graphics::text::font_system();
             if let Ok(mut fs) = fs.write() {
                 for bytes in [
@@ -93,12 +94,15 @@ fn prewarm_fonts() {
                 }
             }
             scroller::trace_event("fonts_ready");
+            nt_core::metrics::startup_mark("font_worker_ready");
         });
 }
 
 fn main() -> iced::Result {
+    nt_core::metrics::startup_mark("main_enter");
     // SAFETY: the process is still single-threaded and the toolkit and EGL are uninitialized.
     unsafe { nt_core::gpu::select_egl_vendor() };
+    nt_core::metrics::startup_mark("egl_vendor_selected");
 
     nt_core::metrics::init("iced");
     install_panic_hook();
@@ -108,6 +112,7 @@ fn main() -> iced::Result {
     clock::init();
     scroller::trace_event("main");
     prewarm_fonts();
+    nt_core::metrics::startup_mark("font_worker_requested");
 
     let window = window::Settings {
         size: Size::new(1280.0, 800.0),
@@ -123,6 +128,7 @@ fn main() -> iced::Result {
         ..Default::default()
     };
 
+    nt_core::metrics::startup_mark("toolkit_enter");
     iced::application(app::App::boot, app::App::update, app::App::view)
         .title("NativeTube")
         .subscription(app::App::subscription)

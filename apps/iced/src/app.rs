@@ -125,7 +125,6 @@ pub enum Message {
     Open(ListRef, usize, u64),
     /// Mouse pressed on a card: start loading its video before the click completes.
     Preload(ListRef, usize, u64),
-    PreloadExpire(u64),
     PreviewEnter(PreviewTarget),
     PreviewLeave(PreviewTarget),
     PreviewReady(PreviewTarget, Result<(), String>),
@@ -589,12 +588,9 @@ pub struct App {
     scrub_request: u64,
     pub toast: Option<(String, u64)>,
     toast_seq: u64,
-    /// URL resolution is speculative. Only opening a Watch page starts the media.
-    preload: Option<String>,
     pub resume_offer: Option<nt_core::LastPlayed>,
     pub preview: Option<PreviewTarget>,
     pub preview_frame: Option<Arc<VideoFrame>>,
-    preload_seq: u64,
 }
 
 /// A plain sentence for an error; the raw text goes to stderr.
@@ -631,6 +627,7 @@ pub fn last_cursor() -> Point {
 
 impl App {
     pub fn boot() -> (App, Task<Message>) {
+        nt_core::metrics::startup_mark("app_state_start");
         crate::scroller::trace_event("boot");
         let mut app = App {
             pages: Vec::new(),
@@ -693,13 +690,12 @@ impl App {
             scrub_request: 0,
             toast: None,
             toast_seq: 0,
-            preload: None,
             preview: None,
             preview_frame: None,
             resume_offer: library().last_played().filter(|p| p.position > 0.0),
-            preload_seq: 0,
         };
         let task = app.replace_root(Root::Home);
+        nt_core::metrics::startup_mark("home_load_scheduled");
         mark_on_next_frame(marks::FIRST_FRAME);
         let scale = window::latest()
             .and_then(window::scale_factor)
@@ -1187,7 +1183,6 @@ impl App {
                 return;
             }
         };
-        self.preload = None;
         // The core starts the stream at the saved offset and adopts matching preparation.
         let geo = crate::view::watch_geo(self);
         p.set_target_size(
@@ -1222,8 +1217,7 @@ impl App {
     }
 
     pub fn can_preload(&self) -> bool {
-        self.playing_page.is_none()
-            && !self.fullscreen
+        !self.fullscreen
             && self.card_menu.is_none()
             && !self.sugg_open
             && !self.shortcuts
@@ -1243,31 +1237,12 @@ impl App {
         else {
             return Task::none();
         };
-        if self.preload.as_ref() == Some(&video.id) {
-            return Task::none();
+        nt_core::resolve::hint_video(&video.id, Duration::ZERO);
+        if self.playing_page.is_none() && ext::player().is_ok() {
+            self.surface_needed()
+        } else {
+            Task::none()
         }
-        let id = video.id.clone();
-        let Ok(p) = ext::player() else {
-            return Task::none();
-        };
-        let geo = crate::view::watch_geo(self);
-        p.set_target_size(
-            (geo.player_w * self.scale) as u32,
-            (geo.player_h * self.scale) as u32,
-        );
-        p.prepare_next(Some(&id));
-        crate::scroller::trace_event("preload");
-        self.preload_seq += 1;
-        let seq = self.preload_seq;
-        self.preload = Some(id);
-        let attach = self.surface_needed();
-        Task::batch([
-            attach,
-            Task::future(async move {
-                tokio::time::sleep(Duration::from_millis(2500)).await;
-                Message::PreloadExpire(seq)
-            }),
-        ])
     }
 
     /// The video the open card menu is for, if it is still where it was; closes the menu.
@@ -2034,16 +2009,6 @@ impl App {
                     self.preview_frame = ext::preview_frame(&video.id);
                 } else {
                     self.stop_preview();
-                }
-                Task::none()
-            }
-            Message::PreloadExpire(seq) => {
-                if seq == self.preload_seq
-                    && self.preload.take().is_some()
-                    && self.playing_page.is_none()
-                    && let Some(p) = ext::existing_player()
-                {
-                    p.prepare_next(None);
                 }
                 Task::none()
             }

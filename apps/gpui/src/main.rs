@@ -71,23 +71,30 @@ fn install_panic_hook() {
 }
 
 fn main() {
+    nt_core::metrics::startup_mark("main_enter");
     // SAFETY: the process is still single-threaded and the toolkit and EGL are uninitialized.
     unsafe { nt_core::gpu::select_egl_vendor() };
+    nt_core::metrics::startup_mark("egl_vendor_selected");
 
     nt_core::metrics::init("gpui");
     nt_core::autopilot::start();
     install_panic_hook();
 
+    nt_core::metrics::startup_mark("toolkit_enter");
     gpui_platform::application()
         .with_assets(icons::AppAssets)
         .run(|cx| {
+            nt_core::metrics::startup_mark("font_registration_start");
             if let Err(e) = cx
                 .text_system()
                 .add_fonts(ROBOTO.iter().map(|b| Cow::Borrowed(*b)).collect())
             {
                 eprintln!("nt-gpui: can't load the bundled Roboto: {e}");
             }
+            nt_core::metrics::startup_mark("font_registration_end");
+            nt_core::metrics::startup_mark("component_init_start");
             gpui_component::init(cx);
+            nt_core::metrics::startup_mark("component_init_end");
             apply_theme(cx);
             cx.bind_keys([
                 KeyBinding::new("ctrl-q", Quit, None),
@@ -120,7 +127,9 @@ fn main() {
                 low_power_frame_interval: None,
                 ..Default::default()
             };
+            nt_core::metrics::startup_mark("window_open_requested");
             let opened = cx.open_window(options, |window, cx| {
+                nt_core::metrics::startup_mark("app_state_start");
                 let view = cx.new(|cx| app::NtApp::new(window, cx));
                 let app = view.downgrade();
                 window.on_window_should_close(cx, move |_, cx| {
@@ -129,6 +138,7 @@ fn main() {
                 });
                 cx.new(|cx| Root::new(view, window, cx))
             });
+            nt_core::metrics::startup_mark("window_open_returned");
             if let Err(e) = opened {
                 eprintln!("nt-gpui: can't open a window: {e}");
                 cx.quit();

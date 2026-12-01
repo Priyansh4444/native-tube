@@ -174,6 +174,7 @@ pub struct App {
     pub images: Images,
     pub video: VideoState,
     pub preview: crate::preview::Preview,
+    video_hint: Option<(u64, String)>,
     #[cfg(target_os = "linux")]
     pub native_video: crate::wayland_video::NativeVideo,
     pub progress: Progress,
@@ -199,6 +200,7 @@ pub struct App {
 }
 
 pub fn init() -> App {
+    nt_core::metrics::startup_mark("app_state_start");
     let mut app = App {
         root: home_page(0),
         stack: Vec::new(),
@@ -226,6 +228,7 @@ pub fn init() -> App {
         images: Images::default(),
         video: VideoState::default(),
         preview: Default::default(),
+        video_hint: None,
         #[cfg(target_os = "linux")]
         native_video: Default::default(),
         progress: Progress::default(),
@@ -254,6 +257,7 @@ pub fn init() -> App {
     {
         entry.title = video.title;
     }
+    nt_core::metrics::startup_mark("home_load_scheduled");
     app
 }
 
@@ -269,6 +273,47 @@ impl App {
 
     pub fn top(&self) -> &Page {
         self.stack.last().unwrap_or(&self.root)
+    }
+
+    pub fn hover_video_hint(&mut self, page: u64, id: &str, active: bool) {
+        let same = self
+            .video_hint
+            .as_ref()
+            .is_some_and(|(hint_page, hint_id)| *hint_page == page && hint_id == id);
+        if !active {
+            if same {
+                self.clear_video_hint();
+            }
+            return;
+        }
+        if same
+            || self.top().id != page
+            || self.top().scroll.anim.needs_frame()
+            || self.video_hint_blocked()
+        {
+            return;
+        }
+        self.clear_video_hint();
+        nt_core::resolve::hint_video(id, nt_core::resolve::HOVER_PREFETCH_DWELL);
+        self.video_hint = Some((page, id.to_string()));
+    }
+
+    fn clear_video_hint(&mut self) {
+        if let Some((_, id)) = self.video_hint.take() {
+            nt_core::resolve::cancel_pending_hint(&id);
+        }
+    }
+
+    fn video_hint_blocked(&self) -> bool {
+        self.fullscreen
+            || self.sugg_open
+            || self.search_filters_open
+            || self.card_menu.is_some()
+            || self.player_menu.is_some()
+            || self.video.menu != Menu::Closed
+            || self.shortcuts
+            || self.guide_over
+            || self.queue_open
     }
 
     pub fn top_mut(&mut self) -> &mut Page {
@@ -413,6 +458,7 @@ impl App {
     /// Leaving the top page: a watch page stops playback and remembers where it was.
     fn leave_top(&mut self, tx: &mut Tx, continuing_watch: bool) {
         tx.instant();
+        self.clear_video_hint();
         self.preview.cancel();
         #[cfg(target_os = "linux")]
         self.native_video.hide();
@@ -1466,6 +1512,7 @@ impl App {
 
     pub fn on_wheel(&mut self, e: WheelEvent, tx: &mut Tx) -> bool {
         let t = at(tx.input_time());
+        self.clear_video_hint();
         let preview_closed = self.preview.cancel();
         // A scroll closes an open menu (as YouTube's do); that one event needs a view run.
         if self.card_menu.take().is_some() | self.player_menu.take().is_some() {
@@ -2129,6 +2176,9 @@ impl App {
             // Expose the already-presenting child in the same frame as the state change.
             tx.instant();
             commit = true;
+        }
+        if self.video_hint_blocked() {
+            self.clear_video_hint();
         }
         if self.card_menu.is_some() || self.shortcuts || self.guide_over || self.queue_open {
             commit |= self.preview.cancel();

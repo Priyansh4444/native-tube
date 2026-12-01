@@ -15,7 +15,7 @@ use crate::captions::{CaptionLanguage, CaptionTrack, parse_captions};
 use crate::error::{Error, Result};
 use crate::storyboard::{Storyboard, parse_storyboard};
 use serde_json::{Value, json};
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
 use tokio::sync::Mutex;
 
@@ -142,6 +142,114 @@ pub fn default_max_height() -> u32 {
         .unwrap_or(1080)
 }
 
+/// A deliberate hover signals likely navigation. Use a single short-lived candidate
+/// and fetch the player response before opening Watch.
+pub const HOVER_PREFETCH_DWELL: Duration = Duration::from_millis(250);
+const HINT_TTL: Duration = Duration::from_secs(5);
+
+struct PlayerResponse {
+    body: Value,
+    visitor_ms: f64,
+    player_ms: f64,
+}
+
+type PlayerHintResult = Result<Arc<PlayerResponse>>;
+
+struct VideoHint {
+    id: String,
+    scheduled: Instant,
+    dwell: Duration,
+    response: tokio::task::JoinHandle<PlayerHintResult>,
+    preview: tokio::sync::watch::Receiver<Option<Arc<PlayerResponse>>>,
+}
+
+impl VideoHint {
+    fn ready_for(&self, id: &str) -> bool {
+        let elapsed = self.scheduled.elapsed();
+        self.id == id && elapsed >= self.dwell && elapsed < HINT_TTL
+    }
+}
+
+fn video_hint() -> std::sync::MutexGuard<'static, Option<VideoHint>> {
+    static HINT: std::sync::Mutex<Option<VideoHint>> = std::sync::Mutex::new(None);
+    HINT.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Replaces the speculative candidate. Use a zero dwell only when the input
+/// handler has already verified intent, such as a deliberate hover or a press.
+pub fn hint_video(id: &str, dwell: Duration) {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    let enabled = *ENABLED.get_or_init(|| {
+        std::env::var("NT_HOVER_PREFETCH").as_deref() != Ok("0")
+            && std::env::var_os("NT_VIDEO_OVERRIDE").is_none_or(|path| path.is_empty())
+            && crate::fixtures::Fixtures::from_env().is_none()
+    });
+    if !enabled || id.is_empty() {
+        return;
+    }
+    let Ok(runtime) = crate::client::try_runtime() else {
+        return;
+    };
+    let mut slot = video_hint();
+    if slot.as_ref().is_some_and(|hint| {
+        hint.id == id
+            && hint.scheduled.elapsed() < HINT_TTL
+            && (dwell != Duration::ZERO || hint.scheduled.elapsed() >= hint.dwell)
+    }) {
+        return;
+    }
+    if let Some(old) = slot.take() {
+        old.response.abort();
+    }
+    let target = id.to_owned();
+    let scheduled = Instant::now();
+    let (publish, preview) = tokio::sync::watch::channel(None);
+    let response = runtime.spawn(async move {
+        tokio::time::sleep_until(tokio::time::Instant::from_std(scheduled + dwell)).await;
+        crate::metrics::mark("hover_prefetch_started");
+        let metadata = Arc::new(
+            tokio::time::timeout(Duration::from_secs(2), player_response(&target))
+                .await
+                .map_err(|_| Error::Cancelled)??,
+        );
+        let _ = publish.send(Some(metadata.clone()));
+        Ok(metadata)
+    });
+    *slot = Some(VideoHint {
+        id: id.to_owned(),
+        scheduled,
+        dwell,
+        response,
+        preview,
+    });
+}
+
+/// Cancel brief hovers. Once the request starts, leave a short window for the
+/// click to adopt it even if clicking unmounts the card first.
+pub fn cancel_pending_hint(id: &str) {
+    let mut slot = video_hint();
+    if slot
+        .as_ref()
+        .is_some_and(|hint| hint.id == id && hint.scheduled.elapsed() < hint.dwell)
+        && let Some(hint) = slot.take()
+    {
+        hint.response.abort();
+    }
+}
+
+fn take_video_hint(id: &str) -> Option<tokio::task::JoinHandle<PlayerHintResult>> {
+    let mut slot = video_hint();
+    if slot.as_ref()?.id != id {
+        return None;
+    }
+    let hint = slot.take()?;
+    if hint.ready_for(id) {
+        return Some(hint.response);
+    }
+    hint.response.abort();
+    None
+}
+
 /// Find the streams for a video.
 /// `max_height` caps the video stream (see [`HEIGHTS`]).
 pub async fn resolve(video_id: &str, max_height: u32) -> Result<Streams> {
@@ -154,12 +262,66 @@ pub(crate) async fn resolve_with_audio(
     max_height: u32,
     audio_track: Option<&str>,
 ) -> Result<Streams> {
+    if let Some(hint) = take_video_hint(video_id)
+        && let Ok(Ok(response)) = hint.await
+        && let Ok(streams) = pick_with_audio(&response.body, max_height, audio_track)
+    {
+        crate::metrics::mark("hover_prefetch_used");
+        return Ok(streams);
+    }
+    resolve_unhinted(video_id, max_height, audio_track).await
+}
+
+/// A preview can reuse the same player response. It selects its own low-resolution
+/// stream and leaves the candidate in place for Watch to adopt.
+pub(crate) async fn resolve_for_preview(
+    video_id: &str,
+    max_height: u32,
+    audio_track: Option<&str>,
+) -> Result<Streams> {
+    let pending = video_hint()
+        .as_ref()
+        .filter(|hint| hint.ready_for(video_id))
+        .map(|hint| hint.preview.clone());
+    if let Some(mut receiver) = pending {
+        let metadata = receiver
+            .wait_for(Option::is_some)
+            .await
+            .ok()
+            .and_then(|value| value.clone());
+        if let Some(metadata) = metadata
+            && let Ok(streams) = pick_with_audio(&metadata.body, max_height, audio_track)
+        {
+            crate::metrics::mark("hover_prefetch_preview_used");
+            return Ok(streams);
+        }
+    }
+    resolve_unhinted(video_id, max_height, audio_track).await
+}
+
+async fn resolve_unhinted(
+    video_id: &str,
+    max_height: u32,
+    audio_track: Option<&str>,
+) -> Result<Streams> {
+    let response = player_response(video_id).await?;
+    let mut streams = pick_with_audio(&response.body, max_height, audio_track)?;
+    streams.visitor_ms = response.visitor_ms;
+    streams.player_ms = response.player_ms;
+    Ok(streams)
+}
+
+async fn player_response(video_id: &str) -> Result<PlayerResponse> {
     let fixtures = crate::fixtures::Fixtures::from_env();
     let key = format!("POST player VISIONOS {video_id}");
     if let Some(f) = &fixtures
-        && let Some(hit) = f.lookup(&key)?
+        && let Some(hit) = f.lookup(&key).await?
     {
-        return pick_with_audio(&serde_json::from_slice(&hit)?, max_height, audio_track);
+        return Ok(PlayerResponse {
+            body: serde_json::from_slice(&hit)?,
+            visitor_ms: 0.0,
+            player_ms: 0.0,
+        });
     }
     let (visitor, visitor_ms) = visitor_data().await?;
     let started = Instant::now();
@@ -202,10 +364,11 @@ pub(crate) async fn resolve_with_audio(
     if let Some(path) = std::env::var_os("NT_DUMP_PLAYER") {
         let _ = std::fs::write(path, v.to_string());
     }
-    let mut streams = pick_with_audio(&v, max_height, audio_track)?;
-    streams.visitor_ms = visitor_ms;
-    streams.player_ms = player_ms;
-    Ok(streams)
+    Ok(PlayerResponse {
+        body: v,
+        visitor_ms,
+        player_ms,
+    })
 }
 
 fn detail(v: &Value, pointer: &str) -> String {
@@ -502,6 +665,66 @@ impl AudioTrack {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pointer_hint_is_adopted_only_by_matching_unexpired_selection() {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_time()
+            .build()
+            .unwrap();
+        let seed = |elapsed: Duration, dwell| VideoHint {
+            id: "target".to_owned(),
+            scheduled: Instant::now()
+                .checked_sub(elapsed)
+                .unwrap_or_else(Instant::now),
+            dwell,
+            response: runtime.spawn(std::future::pending()),
+            preview: tokio::sync::watch::channel(None).1,
+        };
+
+        *video_hint() = Some(seed(HOVER_PREFETCH_DWELL, HOVER_PREFETCH_DWELL));
+        assert!(take_video_hint("other").is_none());
+        take_video_hint("target").unwrap().abort();
+        assert!(take_video_hint("target").is_none());
+
+        *video_hint() = Some(seed(Duration::ZERO, Duration::from_secs(1)));
+        cancel_pending_hint("other");
+        assert!(video_hint().is_some());
+        cancel_pending_hint("target");
+        assert!(video_hint().is_none());
+
+        *video_hint() = Some(seed(Duration::ZERO, Duration::from_secs(1)));
+        assert!(take_video_hint("target").is_none());
+        assert!(video_hint().is_none());
+
+        *video_hint() = Some(seed(HINT_TTL, Duration::ZERO));
+        assert!(take_video_hint("target").is_none());
+        assert!(video_hint().is_none());
+
+        let metadata = Arc::new(PlayerResponse {
+            body: serde_json::from_str(include_str!("testdata/visionos-loudness.json")).unwrap(),
+            visitor_ms: 0.0,
+            player_ms: 0.0,
+        });
+        let (_publish, preview) = tokio::sync::watch::channel(Some(metadata.clone()));
+        let watch_metadata = metadata.clone();
+        *video_hint() = Some(VideoHint {
+            id: "target".to_owned(),
+            scheduled: Instant::now(),
+            dwell: Duration::ZERO,
+            response: runtime.spawn(async { Ok(watch_metadata) }),
+            preview,
+        });
+        let preview_stream = runtime
+            .block_on(resolve_for_preview("target", 360, None))
+            .unwrap();
+        assert!(preview_stream.height <= 360);
+        let shared = runtime
+            .block_on(take_video_hint("target").unwrap())
+            .unwrap()
+            .unwrap();
+        assert!(Arc::ptr_eq(&shared, &metadata));
+    }
 
     #[test]
     fn youtube_loudness_from_recorded_player() {

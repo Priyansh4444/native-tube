@@ -202,7 +202,7 @@ impl Client {
     pub(crate) async fn get_bytes_if_present(&self, url: &str) -> Result<Option<bytes::Bytes>> {
         let key = format!("GET {url}");
         if let Some(f) = &self.fixtures
-            && let Some(hit) = f.lookup(&key)?
+            && let Some(hit) = f.lookup(&key).await?
         {
             return Ok(Some(hit));
         }
@@ -251,7 +251,7 @@ impl Client {
         // The key leaves out the context so a client-version bump doesn't invalidate recordings.
         let key = format!("POST {endpoint} {}", canonical_json(&body));
         if let Some(f) = &self.fixtures
-            && let Some(hit) = f.lookup(&key)?
+            && let Some(hit) = f.lookup(&key).await?
         {
             return Ok(serde_json::from_slice(&hit)?);
         }
@@ -301,7 +301,7 @@ impl Client {
         );
         let key = format!("GET {url}");
         if let Some(f) = &self.fixtures
-            && let Some(hit) = f.lookup(&key)?
+            && let Some(hit) = f.lookup(&key).await?
         {
             return crate::transcripts::parse(&hit, query, page);
         }
@@ -418,13 +418,16 @@ impl Client {
     pub fn home(&self, topic: &str) -> Job<Page<Video>> {
         let (this, topic) = (self.clone(), topic.to_string());
         Job::spawn(async move {
+            crate::metrics::startup_mark("home_job_start");
             let cached = this.fixtures.is_none().then(|| home_cache_path(&topic));
             if let Some(path) = &cached
                 && let Some(page) = read_fresh(path, HOME_CACHE_SECS)
             {
+                crate::metrics::startup_mark("home_job_cache_hit");
                 return Ok(visible_videos(page));
             }
             let page = this.home_raw(topic).await?;
+            crate::metrics::startup_mark("home_feed_decoded");
             if let Some(path) = cached
                 && let Ok(json) = serde_json::to_vec(&page)
             {
