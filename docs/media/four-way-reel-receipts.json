@@ -1,525 +1,122 @@
 {
- "recording_profile": "Updated-framework release binaries (.cache/media/target/LATEST) and Chromium on live YouTube, one take each in the isolated rig, composed by tools/viz/four_way_reel.py",
- "recording_directory": ".cache/iso-test/out/four-way-latest-AOFd5Zzc",
- "chromium_version": "Chromium 158.0.8127.88 Arch Linux",
+ "method": "Compose the four-way walkthrough reel from tools/iso-test/four-way recordings.\n\nLayout: a 2x2 grid with iced, GPUI and Rune, and Chromium in the bottom right. The four\nrecordings are cut into the same four stages (scroll, search, open a video, go back and open a\nsecond video), and every stage starts on the same instant in all four quadrants: the scroll's\nfirst wheel notch, or the click that starts the stage. Each quadrant then plays in real time.\n\nOn screen:\n- a counter per quadrant that runs from the click and freezes when that app is done, then turns\n  the app's colour; the first app done gets a mint ring and a \"fastest\" tag;\n- the input itself: a ripple where the virtual pointer clicked, and a wheel chip while scrolling;\n- an end card with every stage's filmed result, the best one in mint.\n\nAnchors come from the recording: clock-pair (wall and monotonic clocks read together just before\nthe recorder started), receipt.json scroll.start_epoch_ms, and the click row of each stage's\ntimer CSV. Finish times come from the timer's own frames, captured with the same clock:\n- search: the first frame after the click that already matches the settled results;\n- open: the first frame whose video area matches the first-picture template (templates.npz);\n- second video: the first non-black picture in the video area after the page changed.\nScroll shows the CPU cores the client used during the 27 wheel notches (receipt.json).",
+ "recording": ".cache/iso-test/out/four-way-latest-AOFd5Zzc",
  "clients": {
   "iced": {
-   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-iced/screen.mkv",
-   "stage_anchor_s": {
-    "scroll": 4.817,
-    "search": 9.582,
-    "open": 13.678,
-    "switch": 18.215
+   "anchor_s": {
+    "scroll": 4.817113856,
+    "search": 9.700143387,
+    "open": 13.794448859,
+    "switch": 18.331682332
    },
-   "receipt": {
-    "client": "iced",
-    "profile": "fresh",
-    "prewarm": "full",
-    "max_requested_height": 720,
-    "query": "blender big buck bunny",
-    "scroll": {
-     "start_epoch_ms": 1796147124050.5784,
-     "wall_s": 2.8540122900012648,
-     "cpu_cores": 0.09460365708512081,
-     "cpu_seconds": 0.27,
-     "notches": [
-      15,
-      -12
-     ],
-     "interval_ms": 100
-    },
-    "wheel_request_epoch_ms": 1796147124050.5784,
-    "target": {
-     "kind": "row",
-     "label": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
-     "rect": [
-      128.0,
-      128.0,
-      1096.0,
-      246.0
-     ]
-    },
-    "result_count": 20,
-    "target_settle_ms": 1100,
-    "watch_state": {
-     "page": "watch",
-     "video": {
-      "captions": null,
-      "duration": 634.5666666666666,
-      "first_frame": true,
-      "id": "aqz-KE-bpKQ",
-      "muted": true,
-      "paused": false,
-      "position": 3.0,
-      "status": "ready"
-     },
-     "error": null
-    },
-    "status": "complete",
-    "related_options": [
-     "Oscar's Oasis - January COMPILATION",
-     "Animal Planet OLED Demo HDR 8K Ultra HD Dolby Vision\u2122 60fps",
-     "big buck bunny [HD]",
-     "Tom & Jerry in Full Screen | Tom & Jerry Classic Cartoon Compilation | @wbkids",
-     "The Incredible Details of GTA6's Key Lento",
-     "OSTAP UKRAINETS: On the language rollback, Carpathian horror, and the curse of Dostoevsky",
-     "THE ULTIMATE 8K ANIMAL ADVENTURE 60FPS 8K ULTRA HD",
-     "Cosmos Laundromat - First Cycle. Official Blender Foundation release."
+   "cores": 0.09460365708512081,
+   "finish_ms": {
+    "search": 613.58824,
+    "open": 733.849458,
+    "switch": 721.178389
+   },
+   "clicks": {
+    "search": [
+     955.2000122070312,
+     28.0
     ],
-    "switch_target": {
-     "kind": "row",
-     "label": "Big Buck Bunny",
-     "rect": [
-      128.0,
-      390.0,
-      1096.0,
-      246.0
-     ]
-    },
-    "switch_playback": {
-     "captions": null,
-     "duration": 596.4583333333333,
-     "first_frame": true,
-     "id": "YE7VzlLtp-4",
-     "muted": true,
-     "paused": false,
-     "position": 5.0,
-     "status": "ready"
-    }
-   }
+    "open": [
+     676.0,
+     251.0
+    ],
+    "switch": [
+     278.0,
+     513.0
+    ]
+   },
+   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-iced/screen.mkv"
   },
   "gpui": {
-   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-gpui/screen.mkv",
-   "stage_anchor_s": {
-    "scroll": 5.198,
-    "search": 9.964,
-    "open": 14.03,
-    "switch": 18.586
+   "anchor_s": {
+    "scroll": 5.197501696,
+    "search": 10.085179375,
+    "open": 14.148462492,
+    "switch": 18.701584202
    },
-   "receipt": {
-    "client": "gpui",
-    "profile": "fresh",
-    "prewarm": "full",
-    "max_requested_height": 720,
-    "query": "blender big buck bunny",
-    "scroll": {
-     "start_epoch_ms": 1796147148427.2124,
-     "wall_s": 2.849762912999722,
-     "cpu_cores": 0.10878097914246743,
-     "cpu_seconds": 0.31,
-     "notches": [
-      15,
-      -12
-     ],
-     "interval_ms": 100
-    },
-    "wheel_request_epoch_ms": 1796147148427.2124,
-    "target": {
-     "kind": "row",
-     "rect": [
-      128.0,
-      124.0,
-      1096.0,
-      246.0
-     ],
-     "label": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film"
-    },
-    "result_count": 20,
-    "target_settle_ms": 1100,
-    "watch_state": {
-     "page": "watch",
-     "video": {
-      "id": "aqz-KE-bpKQ",
-      "status": "ready",
-      "position": 3.0,
-      "duration": 634.5666666666666,
-      "paused": false,
-      "muted": true,
-      "first_frame": true,
-      "captions": null,
-      "caption_lift": 0.0
-     },
-     "error": null
-    },
-    "status": "complete",
-    "related_options": [
-     "Big Buck Bunny \u0e01\u0e32\u0e23\u0e4c\u0e15\u0e39\u0e19 \u202a\u0e41\u0e2d\u0e19\u0e34\u0e40\u0e21\u0e0a\u0e31\u0e48\u0e19 Animation Foundation Short Film  Thailand",
-     "Tom & Jerry in Full Screen | Tom & Jerry Classic Cartoon Compilation | @wbkids",
-     "Treasure in a Bottle \u2013 Pikmin Short Movie",
-     "How I Met My Bestie | #031 x Polar Bear Full Story | SEALOOK Official",
-     "CGI 3D Animation Short Film HD \"The Wishgranter\" by Wishgranter Team | CGMeetup",
-     "The Good Dinosaur -  Best Scenes",
-     "The Lost Penguin | A Short Story.",
-     "Dr Seuss' The Grinch | 'You're a Mean One' | Extended Preview | Mini Moments"
+   "cores": 0.10878097914246743,
+   "finish_ms": {
+    "search": 567.568933,
+    "open": 332.235691,
+    "switch": 419.21869
+   },
+   "clicks": {
+    "search": [
+     927.5,
+     28.0
     ],
-    "switch_target": {
-     "kind": "row",
-     "rect": [
-      128.0,
-      386.0,
-      1096.0,
-      246.0
-     ],
-     "label": "Big Buck Bunny"
-    },
-    "switch_playback": {
-     "id": "YE7VzlLtp-4",
-     "status": "ready",
-     "position": 5.0,
-     "duration": 596.4583333333333,
-     "paused": false,
-     "muted": true,
-     "first_frame": true,
-     "captions": null,
-     "caption_lift": 0.0
-    }
-   }
+    "open": [
+     676.0,
+     247.0
+    ],
+    "switch": [
+     278.0,
+     509.0
+    ]
+   },
+   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-gpui/screen.mkv"
   },
   "rune": {
-   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-rune/screen.mkv",
-   "stage_anchor_s": {
-    "scroll": 4.822,
-    "search": 9.65,
-    "open": 13.715,
-    "switch": 18.267
+   "anchor_s": {
+    "scroll": 4.821769216,
+    "search": 9.769331495,
+    "open": 13.836537981,
+    "switch": 18.390024063
    },
-   "receipt": {
-    "client": "rune",
-    "profile": "fresh",
-    "prewarm": "full",
-    "max_requested_height": 720,
-    "query": "blender big buck bunny",
-    "scroll": {
-     "start_epoch_ms": 1796147172404.1665,
-     "wall_s": 2.853907409000385,
-     "cpu_cores": 0.12964681293903535,
-     "cpu_seconds": 0.37,
-     "notches": [
-      15,
-      -12
-     ],
-     "interval_ms": 100
-    },
-    "wheel_request_epoch_ms": 1796147172404.1665,
-    "target": {
-     "kind": "row",
-     "rect": [
-      128.0,
-      134.0,
-      438.0,
-      246.0
-     ],
-     "label": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film"
-    },
-    "result_count": 20,
-    "target_settle_ms": 1100,
-    "watch_state": {
-     "page": "watch",
-     "video": {
-      "id": "aqz-KE-bpKQ",
-      "status": "ready",
-      "position": 3.0,
-      "duration": 634.6,
-      "paused": false,
-      "muted": true,
-      "first_frame": true,
-      "captions": null,
-      "audio_track": null,
-      "audio_label": null,
-      "caption_lift": 0.0
-     },
-     "error": null
-    },
-    "status": "complete",
-    "related_options": [
-     "big buck bunny [HD]",
-     "Tom & Jerry in Full Screen | Tom & Jerry Classic Cartoon Compilation | @wbkids",
-     "Cosmos Laundromat - First Cycle. Official Blender Foundation release.",
-     "SNOW BEAR - A Hand-Drawn Animated Short Film (4K) by Aaron Blaise",
-     "Why Do Humans Love Cats So Much",
-     "Big Buck Bunny \u0e01\u0e32\u0e23\u0e4c\u0e15\u0e39\u0e19 \u202a\u0e41\u0e2d\u0e19\u0e34\u0e40\u0e21\u0e0a\u0e31\u0e48\u0e19 Animation Foundation Short Film  Thailand",
-     "Treasure in a Bottle \u2013 Pikmin Short Movie",
-     "How I Met My Bestie | #031 x Polar Bear Full Story | SEALOOK Official"
+   "cores": 0.12964681293903535,
+   "finish_ms": {
+    "search": 676.913146,
+    "open": 497.004886,
+    "switch": 736.150473
+   },
+   "clicks": {
+    "search": [
+     928.0,
+     28.0
     ],
-    "switch_target": {
-     "kind": "row",
-     "rect": [
-      128.0,
-      396.0,
-      438.0,
-      246.0
-     ],
-     "label": "Big Buck Bunny"
-    },
-    "switch_playback": {
-     "id": "YE7VzlLtp-4",
-     "status": "ready",
-     "position": 4.0,
-     "duration": 596.5,
-     "paused": false,
-     "muted": true,
-     "first_frame": true,
-     "captions": null,
-     "audio_track": null,
-     "audio_label": null,
-     "caption_lift": 0.0
-    }
-   }
+    "open": [
+     347.0,
+     257.0
+    ],
+    "switch": [
+     278.0,
+     519.0
+    ]
+   },
+   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-rune/screen.mkv"
   },
   "chromium": {
-   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-chromium/screen.mkv",
-   "stage_anchor_s": {
-    "scroll": 9.803,
-    "search": 13.528,
-    "open": 17.576,
-    "switch": 22.05
+   "anchor_s": {
+    "scroll": 9.802978816,
+    "search": 13.649129498,
+    "open": 17.693948506,
+    "switch": 22.167137646
    },
-   "receipt": {
-    "client": "chromium",
-    "profile": "fresh",
-    "query": "blender big buck bunny",
-    "target_settle_ms": 1100,
-    "scroll": {
-     "start_epoch_ms": 1796147201385.8484,
-     "wall_s": 2.851468503002252,
-     "cpu_cores": 0.6102118954384347,
-     "cpu_seconds": 1.74,
-     "notches": [
-      15,
-      -12
-     ],
-     "interval_ms": 100
-    },
-    "wheel_request_epoch_ms": 1796147201385.8484,
-    "refined_result_url": "https://www.youtube.com/results?search_query=blender+big+buck+bunny+official",
-    "search_target": {
-     "x": 642,
-     "y": 125,
-     "id": "aqz-KE-bpKQ",
-     "label": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
-     "result_count": 39,
-     "dark": true
-    },
-    "target": {
-     "x": 642,
-     "y": 125,
-     "id": "aqz-KE-bpKQ",
-     "label": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
-     "result_count": 39,
-     "dark": true
-    },
-    "search_wait_ms": 9190.89924,
-    "page": {
-     "playerId": "aqz-KE-bpKQ",
-     "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-     "position": 3.775803,
-     "receipts": [
-      {
-       "kind": "click",
-       "at": 1796147209348.3,
-       "id": "aqz-KE-bpKQ"
-      },
-      {
-       "kind": "content-frame",
-       "at": 1796147209647.5,
-       "id": "aqz-KE-bpKQ",
-       "playerId": "aqz-KE-bpKQ",
-       "mediaTime": 0,
-       "presentedAt": 1796147209644.8,
-       "width": 854,
-       "height": 480
-      }
-     ]
-    },
-    "browser_marker_ms": 296.5,
-    "first_frame_px": [
-     854,
-     480
+   "cores": 0.6102118954384347,
+   "finish_ms": {
+    "search": 838.345885,
+    "open": 532.115665,
+    "switch": 524.537473
+   },
+   "clicks": {
+    "search": [
+     884,
+     28
     ],
-    "status": "complete",
-    "related_options": [
-     {
-      "id": "t0Q2otsqC4I",
-      "title": "21:38"
-     },
-     {
-      "id": "t0Q2otsqC4I",
-      "title": "Tom & Jerry in Full Screen | Tom & Jerry Classic Cartoon Compilation | @wbkids"
-     },
-     {
-      "id": "ZswTSQRWO3I",
-      "title": "9:57"
-     },
-     {
-      "id": "ZswTSQRWO3I",
-      "title": "Big Buck Bunny \u0e01\u0e32\u0e23\u0e4c\u0e15\u0e39\u0e19 \u202a\u0e41\u0e2d\u0e19\u0e34\u0e40\u0e21\u0e0a\u0e31\u0e48\u0e19 Animation Foundation Short Film  Thailand"
-     },
-     {
-      "id": "wpnb9mJ83SU",
-      "title": "8:01"
-     },
-     {
-      "id": "wpnb9mJ83SU",
-      "title": "Treasure in a Bottle \u2013 Pikmin Short Movie"
-     },
-     {
-      "id": "Y-rmzh0PI3c",
-      "title": "12:11"
-     },
-     {
-      "id": "Y-rmzh0PI3c",
-      "title": "Cosmos Laundromat - First Cycle. Official Blender Foundation release."
-     },
-     {
-      "id": "KOEU0h6nOG4",
-      "title": "3:00:26New"
-     },
-     {
-      "id": "KOEU0h6nOG4",
-      "title": "Snoopy\u2019s Peaceful Christmas Snow Ride \u2744\ufe0fRelaxing Christmas Jazz for Stress Relief & Peaceful Moments"
-     },
-     {
-      "id": "u1nRANVMkJU",
-      "title": "12:45"
-     },
-     {
-      "id": "u1nRANVMkJU",
-      "title": "Big Buck Bunny 4K QA 2"
-     },
-     {
-      "id": "YHv3R29-3qc",
-      "title": "47:50"
-     },
-     {
-      "id": "YHv3R29-3qc",
-      "title": "Pingu Cooks His Favorite Meals \ud83d\udc27 | Pingu - Official Channel | Cartoons For Kids"
-     },
-     {
-      "id": "tVnbMc-87Wk",
-      "title": "15:54"
-     },
-     {
-      "id": "tVnbMc-87Wk",
-      "title": "Owner Has NEW Challenges  For  Dogs And Cats EVERY DAY"
-     },
-     {
-      "id": "rwOuv0SgH2c",
-      "title": "5:20"
-     },
-     {
-      "id": "rwOuv0SgH2c",
-      "title": "Parcialmente nublado"
-     },
-     {
-      "id": "ZSn3Tvc7jQU",
-      "title": "10:35"
-     },
-     {
-      "id": "ZSn3Tvc7jQU",
-      "title": "Big Buck Bunny 1080p 60fps, 4K UHD 60fps"
-     },
-     {
-      "id": "xOXolSQcEb4",
-      "title": "11:46"
-     },
-     {
-      "id": "xOXolSQcEb4",
-      "title": "SNOW BEAR - A Hand-Drawn Animated Short Film (4K) by Aaron Blaise"
-     },
-     {
-      "id": "vE57fPUAQh0",
-      "title": "23:57"
-     },
-     {
-      "id": "vE57fPUAQh0",
-      "title": "The Good Dinosaur -  Best Scenes"
-     },
-     {
-      "id": "QIEDq8wQ9OA",
-      "title": "29:57"
-     }
+    "open": [
+     642,
+     125
     ],
-    "switch_target": {
-     "x": 642,
-     "y": 422,
-     "id": "YE7VzlLtp-4",
-     "label": "Big Buck Bunny",
-     "result_count": 99,
-     "dark": true
-    },
-    "switch_observation": {
-     "id": "YE7VzlLtp-4",
-     "position": 5.17353,
-     "receipts": [
-      {
-       "kind": "click",
-       "at": 1796147209348.3,
-       "id": "aqz-KE-bpKQ"
-      },
-      {
-       "kind": "content-frame",
-       "at": 1796147209647.5,
-       "id": "aqz-KE-bpKQ",
-       "playerId": "aqz-KE-bpKQ",
-       "mediaTime": 0,
-       "presentedAt": 1796147209644.8,
-       "width": 854,
-       "height": 480
-      },
-      {
-       "kind": "click",
-       "at": 1796147213757.1,
-       "id": "YE7VzlLtp-4"
-      },
-      {
-       "kind": "content-frame",
-       "at": 1796147214022.8,
-       "id": "YE7VzlLtp-4",
-       "playerId": "YE7VzlLtp-4",
-       "mediaTime": 0,
-       "presentedAt": 1796147214021.7,
-       "width": 1280,
-       "height": 720
-      }
-     ]
-    },
-    "switch_playback": {
-     "id": "YE7VzlLtp-4",
-     "position": 5.17353,
-     "receipts": [
-      {
-       "kind": "click",
-       "at": 1796147209348.3,
-       "id": "aqz-KE-bpKQ"
-      },
-      {
-       "kind": "content-frame",
-       "at": 1796147209647.5,
-       "id": "aqz-KE-bpKQ",
-       "playerId": "aqz-KE-bpKQ",
-       "mediaTime": 0,
-       "presentedAt": 1796147209644.8,
-       "width": 854,
-       "height": 480
-      },
-      {
-       "kind": "click",
-       "at": 1796147213757.1,
-       "id": "YE7VzlLtp-4"
-      },
-      {
-       "kind": "content-frame",
-       "at": 1796147214022.8,
-       "id": "YE7VzlLtp-4",
-       "playerId": "YE7VzlLtp-4",
-       "mediaTime": 0,
-       "presentedAt": 1796147214021.7,
-       "width": 1280,
-       "height": 720
-      }
-     ]
-    }
-   }
+    "switch": [
+     642,
+     422
+    ]
+   },
+   "source": ".cache/iso-test/out/four-way-latest-AOFd5Zzc/01-chromium/screen.mkv"
   }
  }
 }
