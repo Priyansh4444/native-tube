@@ -178,6 +178,7 @@ def flat(numbers):
         keys[f"prewarm.idle_cost_mib.{app}"] = real["home_idle_mib"][app]["median"] - real["home_idle_prewarm_off_mib"][app]["median"]
         keys[f"prewarm.first_frame_saved_ms.{app}"] = real["first_frame_prewarm_off_ms"][app]["median"] - real["first_frame_ms"][app]["median"]
         keys[f"real.refresh_every_nth.{app}"] = 165 / real["scroll_fps"][app]["median"]
+        keys[f"real.home_after_window_ms.{app}"] = real["home_ms"][app]["median"] - real["window_ms"][app]["median"]
     for name in ("idle_cost_mib", "first_frame_saved_ms"):
         vals = [keys[f"prewarm.{name}.{a}"] for a in APPS]
         keys[f"prewarm.{name}.min"], keys[f"prewarm.{name}.max"] = min(vals), max(vals)

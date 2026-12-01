@@ -26,7 +26,13 @@ Here's my laptop's real 165 Hz screen, with the same saved feed and video for ev
 [MEDIA: real-screen.png]
 Caption: 10 repeat launches per app on the 165 Hz screen. Mint is the best median, or a tie: a median inside the best app's spread. Memory is real RAM used (PSS).
 
-No runaway winner. Rune got to Home first. iced used the least memory and was the only one to keep up with the screen while scrolling. Opening a video was a dead heat. GPUI came last on startup and memory, and part of that is on me: our GPUI app asks for Home late and moves every card itself while scrolling. More on both below.
+No runaway winner, and each lead has a reason:
+
+- **Rune got to Home first.** Its window was ready first, and Home landed ~48 ms after it (iced took ~79 ms).
+- **iced used the least memory.** It carries the least code: the smallest binary (~30 MiB against ~54 for GPUI and ~45 for Rune) and the fewest dependencies. Even with the player not started, it idles at ~88 MiB.
+- **iced kept up with the screen while scrolling.** Its scroller slides cards that are already laid out, so a frame costs ~2.4 ms of CPU and fits easily inside the 6.1 ms a 165 Hz screen allows.
+- **Opening a video was a dead heat.** All three hand the click to the same shared player.
+- **GPUI came last on startup and memory.** Part of that is on me: our GPUI app asks for Home late and moves every card itself while scrolling. More on both below.
 
 Chromium, on live YouTube, took ~632 ms to show a window and ~875 ms to paint the page. It's a yardstick, not a racer: it runs the whole YouTube web app over the real network, which is vastly more work than reading a saved feed.
 
@@ -48,11 +54,11 @@ Every UI does three jobs: **View** (what's on screen), **Layout** (where it goes
 [MEDIA: FrameworkUpdates-explainer.mp4]
 Caption: One YouTube scroll traced through iced, GPUI and Rune: what each one rebuilds, lays out and draws.
 
-If you come from the web, like me:
+Here's what happens when you nudge the Home feed down a little, in web terms:
 
-- **iced feels like React.** Every event becomes a message, state updates, and the UI description gets rebuilt. For small scrolls our scroller skips that and slides the existing cards, like a CSS transform.
-- **GPUI feels like a store with explicit subscriptions.** You call `notify()` on the thing that changed, and only views that read it rerun. Our page view moved every card itself, so every scroll tick reran View and Layout. That's our design, not a GPUI limit.
-- **Rune feels like Solid.** The scroll offset is a live value bound straight to the feed's position, like a signal wired to a style. Small scrolls skip View and Layout.
+- **iced is Redux all the way down.** The scroll becomes an action, one reducer (`update`) changes the state, and `view()` rebuilds the description of the whole window from that state, like re-rendering from the root. iced then works out what changed. Our custom scroller skips that loop for small scrolls and slides the existing cards, like a CSS transform.
+- **GPUI is closer to observable stores (think MobX) where you announce changes yourself.** You call `notify()` on the model that changed, and only the views watching it re-render. Our page view owned every card's position, so every scroll tick notified it and reran View and Layout for the whole feed. That's our design, not a GPUI limit.
+- **Rune is Solid.** The scroll offset is a signal wired straight to the feed's transform. A small scroll never touches View or Layout. Only crossing into a new row of cards rebuilds anything.
 
 [MEDIA: scroll-budget.png]
 Caption: Each app's slowest frames against the 6.1 ms a 165 Hz screen allows. The thin bar is one traced frame cycle: who is waiting, the desktop or the app.
@@ -80,25 +86,9 @@ GPUI was the easiest to steer. Ask the agent for a floating control or to move t
 
 Claude Opus wrote all three first builds in under an hour each. GPT Sol did most of the later fixing and benchmarking, and Gemini Neon reviewed and helped write. Everything after the first build took ~three weeks of on-and-off sessions.
 
-Bugs in our code, the agents' fault. Most come from Opus's first builds:
+And the agents broke plenty. GPUI crashed mid-update. Fonts went missing. Clicks did nothing. Cmd+Q didn't quit. At one point their test tool hijacked my cursor. The full list, with who broke what and how it got fixed, plus the real framework bugs we hit, is in the repo: [What the agents got wrong](https://github.com/Priyansh4444/native-tube/blob/main/docs/blog/what-the-agents-got-wrong.md)
 
-- **"It just crashed."** GPUI hard-crashed: *cannot update PlayerView while it is already being updated*. Opus hid the cursor by sending a fake keystroke from inside an update. Fixed by pushing the work to the next tick. iced's design wouldn't even let you write that.
-- **Hovering the seek bar showed... nothing.** Until the mouse moved again (GPUI).
-- **Clicking a recommendation in Rune did... nothing.** A scroll guard swallowed clicks while the list was still easing. Now the row just opens.
-- **Cmd+Q didn't quit.** In any of the three. A friend found it.
-- **Thumbnails looked low-res.** Fetched at a fixed size. Now they match the screen.
-- **"I can't access my PC."** The agents' test tool parked my real cursor on an invisible screen. Tests now run on isolated screens with a virtual mouse.
-- **Lint errors silenced with `#[allow]`** (Rust's `eslint-disable`). I said no. Every one is fixed in code now.
-- **Our early Mac builds showed no text in GPUI and dots in iced.** Only Rune was readable. Zed runs GPUI on Macs every day, so that's on our build, not GPUI.
-- **A browser benchmark measured a sleeping tab.** Opus, the same model that researched this post, timed YouTube in a background tab running at ~1 fps. Redone with real mouse-wheel input.
-
-Real framework and platform issues we hit:
-
-- **GPUI on Linux lost its bold fonts.** The app now bundles separate font files.
-- **GPUI's touchpad momentum never kicked in.** Its Linux window layer dropped the "fingers lifted" event that starts it. We patched it locally.
-
-[MEDIA: framework-bugs.png]
-Caption: Recorded frontend incidents per framework, mostly agent mistakes in our code. A count, not a ranking.
+If you maintain one of these frameworks: a lot of apps are about to be written by agents. The cheapest wins we found were errors that name their own fix, public APIs for the things agents otherwise fake, and built-in headless screenshots like Rune's. The repo doc has the specifics. Please take a look.
 
 ## Would I even read this post next time?
 
