@@ -1,4 +1,4 @@
-# Fact-check of the two takes (neon.md, carbon.md)
+# Fact-check of the two early article drafts (removed; see git history for docs/blog/takes/neon.md and carbon.md)
 
 Checked 2026-11-24 against the evidence set in the take brief, the raw receipts beside it, the
 Cargo.lock files, `git` line counts and the source. Read-only: nothing was built or launched.
