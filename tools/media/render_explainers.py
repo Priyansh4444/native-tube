@@ -133,14 +133,13 @@ def startup_gantt():
         STAGE = stages(APP[app])
         bar(d, sx(0), sx(m["main_enter"]), ya, h, STAGE["boot"])
         if app == "gpui":
-            bar(d, sx(m["main_enter"]), sx(m["font_registration_start"]), ya, h, (20, 20, 20), outline="#5a5a5a")
-            bar(d, sx(m["font_registration_start"]), sx(m["window_open_requested"]), ya, h, STAGE["toolkit"])
+            # GPUI's app and toolkit setup, fonts and components included, until it asks for a window
+            bar(d, sx(m["main_enter"]), sx(m["window_open_requested"]), ya, h, STAGE["toolkit"])
             bar(d, sx(m["window_open_requested"]), sx(m["first_frame"]), ya, h, STAGE["gpu"])
             r_end = m["app_state_start"]
             bar(d, sx(r_end - durs["gpui_wgpu_renderer"]), sx(r_end), ya + 6, h - 12, shade(APP[app], 0.62))
-            text(d, (sx(m["main_enter"]) + 6, ya - 26), "untimed", 19, DIM)
             text(d, ((sx(r_end - durs["gpui_wgpu_renderer"]) + sx(r_end)) / 2, ya - 26),
-                 f"renderer ~{durs['gpui_wgpu_renderer']:.0f} ms", 19, MUTED, anchor="ma")
+                 f"GPU setup ~{durs['gpui_wgpu_renderer']:.0f} ms", 19, MUTED, anchor="ma")
         else:
             bar(d, sx(m["main_enter"]), sx(m["toolkit_enter"]), ya, h, STAGE["toolkit"])
             bar(d, sx(m["toolkit_enter"]), sx(m["first_frame"]), ya, h, STAGE["gpu"])
@@ -236,9 +235,9 @@ def scroll_profile():
         ("gpu", "GPU submission (wgpu + Mesa driver)", ("GPU API (wgpu)", "GPU driver (Mesa)")),
         ("libc", "Copies and allocation", ("libc (copies, allocation)", "Other threads")),
     )
-    hot = {"iced": "hottest toolkit code: glyph-cache lookups and per-frame text prepare",
-           "rune": "hottest toolkit code: RuntimeCore::build when a new band of cards mounts",
-           "gpui": "hottest toolkit code: BoundsTree::insert, every element's hitbox, every frame"}
+    hot = {"iced": "most of its own time: text and handing work to the GPU",
+           "rune": "most of its own time: rebuilding cards when a new band scrolls in",
+           "gpui": "most of its own time: style, layout and hit-testing for every visible card, every frame"}
     order = sorted(prof, key=lambda a: prof[a]["cpu_ms_per_frame"])
     bench = json.loads((MEDIA / "thumbnail-resize-bench.json").read_text())["results"]
     im, d = header(250 + 3 * 150 + 90 + 330, "Where scroll CPU goes",
@@ -273,11 +272,11 @@ def scroll_profile():
     # The grey bar, up close: one Home thumbnail through each path (pinned benchmark).
     yt = top + 3 * 150 + 110
     text(d, (64, yt), "One Home thumbnail, three ways", 34, WHITE, "Bold")
-    text(d, (64, yt + 46), "Decode, crop and size a 480x360 poster for a 384 px card · pinned benchmark · lower is better", 22, MUTED)
+    text(d, (64, yt + 46), "Decoded and sized for a Home card · lower is better", 22, MUTED)
     panel(d, (40, yt + 90, W - 40, yt + 90 + 3 * 56 + 30))
-    ways = (("Today: CPU resize (image crate)", "current: crop + resize 384 (image)", "#5c5c5c"),
-            ("SIMD resize (fast_image_resize)", "crop + resize 384 (fast_image_resize)", MINT),
-            ("No CPU resize, the GPU scales it", "crop, no resize (GPU scales)", MINT))
+    ways = (("Today: resized on the CPU", "current: crop + resize 384 (image)", "#5c5c5c"),
+            ("SIMD resize", "crop + resize 384 (fast_image_resize)", MINT),
+            ("Let the GPU scale it", "crop, no resize (GPU scales)", MINT))
     tlimit = 4.0
     tx = lambda ms: 520 + (W - 260 - 520) * ms / tlimit
     for k, (label, key, colour) in enumerate(ways):
@@ -289,9 +288,37 @@ def scroll_profile():
     im.save(OUT / "scroll-profile.png")
 
 
+def test_setup():
+    """The machine and method behind every number, as a card (the article keeps numbers out of its text)."""
+    numbers = json.loads((MEDIA / "article-numbers.json").read_text())
+    n = numbers["real_screen"]["window_ms"]["iced"]["n"]
+    rows = (
+        ("Laptop", "HP OMEN Slim 16 · Intel Core Ultra 7 255H, 16 cores · 32 GB RAM"),
+        ("GPU", "Intel Arc integrated graphics for every app · the RTX card wasn't used"),
+        ("Screen", "Built-in 1920×1200 panel at 165 Hz for the main table"),
+        ("Test screen", "A private 1280×800 60 Hz screen in a container, for startup and CPU profiles"),
+        ("System", "Omarchy (Arch Linux) · Hyprland · Wayland · plugged in, balanced power"),
+        ("Data", "Rust apps: one saved feed and one 720p clip · Chromium and the opening video: live YouTube"),
+        ("Runs", f"{n} warm launches per app per test · order rotated · cold first round dropped"),
+        ("Summary", "Median, with the min–max spread · ties when a median falls in the best app's range"),
+        ("Input", "A virtual mouse sends the same clicks and wheel notches to every app · sound muted"),
+    )
+    im, d = header(250 + len(rows) * 78 + 40, "How I tested", "Same laptop, same inputs, same data for every Rust app")
+    top = 200
+    panel(d, (40, top, W - 40, top + len(rows) * 78 + 20))
+    for k, (label, value) in enumerate(rows):
+        y = top + 24 + k * 78
+        if k:
+            d.line((64, y - 14, W - 64, y - 14), fill=GRID, width=1)
+        text(d, (72, y + 8), label, 27, WHITE, "Bold")
+        text(d, (330, y + 8), value, 27, MUTED)
+    im.save(OUT / "test-setup.png")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     startup_gantt()
     scroll_budget()
     scroll_profile()
-    print("wrote startup-gantt.png, scroll-budget.png, scroll-profile.png (real-screen.png: render_real_screen.py)")
+    test_setup()
+    print("wrote startup-gantt.png, scroll-budget.png, scroll-profile.png, test-setup.png (real-screen.png: render_real_screen.py)")
