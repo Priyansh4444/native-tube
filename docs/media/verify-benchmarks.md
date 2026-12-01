@@ -8,7 +8,8 @@ Every number in the X post ([template](../blog/x-post.tmpl.md) → [rendered](..
 python tools/media/article_numbers.py --extract .cache/iso-test/out/<headful run>   # raw samples -> headful-165-runs.json
 python tools/media/article_numbers.py                                               # -> article-numbers.json / .md
 python tools/media/article_numbers.py --render docs/blog/x-post.tmpl.md docs/blog/x-post.md
-python tools/media/render_explainers.py    # startup-gantt.png, scroll-budget.png, real-screen.png (Pillow)
+python tools/media/render_explainers.py    # startup-gantt.png, scroll-budget.png (Pillow)
+python tools/media/render_real_screen.py   # real-screen.png, with the Chromium reference column
 ```
 
 The same rules apply to every app:

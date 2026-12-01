@@ -600,5 +600,54 @@
    "max": 643.8,
    "n": 5
   }
+ },
+ "chromium_reference": {
+  "window_ms": {
+   "median": 645.40673828125,
+   "min": 623.640869140625,
+   "max": 711.132080078125,
+   "n": 5,
+   "source": "test screen, fresh browser"
+  },
+  "home_ms": {
+   "median": 1665.137939453125,
+   "min": 1599.945068359375,
+   "max": 1836.366455078125,
+   "n": 5,
+   "source": "test screen, live empty Home"
+  },
+  "first_frame_ms": {
+   "median": 1236.0219250040245,
+   "min": 1147.4105170054827,
+   "max": 1304.413514008047,
+   "n": 10,
+   "source": "real screen, live stream"
+  },
+  "home_idle_mib": {
+   "median": 736.5263671875,
+   "min": 732.0517578125,
+   "max": 738.236328125,
+   "n": 5,
+   "source": "test screen"
+  },
+  "peak_mib": {
+   "median": 1045.74853515625,
+   "min": 995.7587890625,
+   "max": 1070.8359375,
+   "n": 10,
+   "source": "real screen, live journey"
+  },
+  "scroll_fps": {
+   "median": 59.3,
+   "min": 58.4,
+   "max": 59.8,
+   "n": 5,
+   "source": "60 Hz test screen"
+  },
+  "scroll_cpu_ms_per_frame": {
+   "median": 11.051301393502953,
+   "n": 5,
+   "source": "test screen, median cores \u00f7 median fps"
+  }
  }
 }

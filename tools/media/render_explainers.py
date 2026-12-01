@@ -3,7 +3,6 @@
 
 - startup-gantt.png: what each client does between launch and a drawn Home (Gantt).
 - scroll-budget.png: one scroll frame on the laptop's 165 Hz panel against its frame budget.
-- real-screen.png: the matched comparison on the real panel, ranges shown, ties highlighted.
 
 Run: python tools/media/render_explainers.py  (writes docs/media/charts/)
 """
@@ -200,44 +199,8 @@ def scroll_budget():
     im.save(OUT / "scroll-budget.png")
 
 
-# --------------------------------------------------------------------------- real-screen card
-
-def real_screen():
-    hs = json.loads((MEDIA / "article-numbers.json").read_text())["real_screen"]
-    rows = [("Window appears", "window_ms", "ms", 0, True), ("Home ready", "home_ms", "ms", 0, True),
-            ("Click to first frame", "first_frame_ms", "ms", 0, True),
-            ("Home idle memory", "home_idle_mib", "MiB", 0, True),
-            ("Playback peak memory", "peak_mib", "MiB", 0, True),
-            ("Scroll frame rate", "scroll_fps", "fps", 0, False),
-            ("Scroll CPU per frame", "scroll_cpu_ms_per_frame", "ms", 1, True),
-            ("Video playback CPU", "playback_cores", "cores", 2, True)]
-    im, d = header(150 + 110 + len(rows) * 96 + 120, "On the real laptop screen",
-                   "165 Hz panel · same saved feed and clip · median of 10 runs")
-    cols = {"iced": 760, "gpui": 1090, "rune": 1420}
-    y = 190
-    text(d, (64, y), "Metric", 26, DIM, "Medium")
-    for app, x in cols.items():
-        text(d, (x, y), NAME[app], 30, APP[app], "Bold", anchor="ra")
-    y += 64
-    for label, key, unit, digits, lower in rows:
-        m = hs[key]
-        d.rounded_rectangle((48, y - 12, W - 48, y + 76), 12, fill=PANEL)
-        text(d, (72, y), label, 30, WHITE, "Medium")
-        text(d, (72, y + 40), "lower is better" if lower else "higher is better", 20, DIM)
-        for app, x in cols.items():
-            v = m[app]
-            tie = v["best"]  # best median, or a range overlapping it (computed in article_numbers.py)
-            color = MINT if tie else WHITE
-            text(d, (x, y), f"~{v['median']:.{digits}f} {unit}", 32, color, "Bold" if tie else "Regular", anchor="ra")
-            text(d, (x, y + 42), f"{v['min']:.{digits}f}–{v['max']:.{digits}f}", 21, "#9a9a9a", anchor="ra")
-        y += 96
-    text(d, (64, y + 20), "Mint = best or tied · grey = min–max", 22, "#c8c8c8")
-    im.save(OUT / "real-screen.png")
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     startup_gantt()
     scroll_budget()
-    real_screen()
-    print("wrote", ", ".join(p.name for p in (OUT / "startup-gantt.png", OUT / "scroll-budget.png", OUT / "real-screen.png")))
+    print("wrote startup-gantt.png, scroll-budget.png (real-screen.png: render_real_screen.py)")
