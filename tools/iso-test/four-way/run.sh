@@ -41,6 +41,9 @@ for ((r=$1;r<=$2;r++)); do
         mkdir -p "$run"
         now=$(date +%s%N)
         printf '%s\n' "$now" > "$run/recording-request-ns"
+        # Wall and monotonic clocks at the same instant, so receipts (wall clock) and the
+        # click timers (monotonic) can both be placed on the recording's timeline.
+        python -c 'import time; print(time.time_ns(), time.monotonic_ns())' > "$run/clock-pair"
         /capture-recorder -o HEADLESS-1 -D -r 60 -c libx264 -p preset=ultrafast -p threads=1 -x yuv420p -y \
             -f "$run/screen.mkv" >"$run/recording.log" 2>&1 &
         recorder=$!
