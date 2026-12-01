@@ -23,6 +23,7 @@ Scroll shows the CPU cores the client used during the 27 wheel notches (receipt.
 Usage: python tools/viz/four_way_reel.py RECORDING_DIR OUT.mp4 [--receipts OUT.json]
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,9 @@ STAGES = (("scroll", "Scroll the results", "Mouse wheel · CPU used", 3.0),
           ("open", "Open a video", "Click → first picture", 1.5),
           ("switch", "Back, then open a second video", "Click → first picture", 1.4))
 BEFORE = 0.35
+# Slow motion per stage: a click stage is over in well under a second, so it plays at a third of
+# real speed; the scroll at half. Counters and freeze points stay in real milliseconds.
+SLOW = {"scroll": 2, "search": 3, "open": 3, "switch": 3}
 W, GRID, BAND, QW, QH, SCALE = 1920, 1200, 120, 960, 600, 0.75   # quadrants show the 1280x800 screen at 0.75
 H = GRID + BAND                                            # a title band under the grid
 TEMPLATES = Path(__file__).resolve().parents[2] / "tools/iso-test/four-way/templates.npz"
@@ -134,11 +138,16 @@ def circle(r):
 
 
 class Overlay:
-    def __init__(self):
+    """Times passed in are real seconds; `slow` stretches them onto the slowed-down clip."""
+
+    def __init__(self, slow=1):
         self.lines = []
+        self.slow = slow
 
     def add(self, layer, start, end, text):
-        self.lines.append(f"Dialogue: {layer},{ts(start)},{ts(end)},Base,,0,0,0,,{text}")
+        k = self.slow
+        text = re.sub(r"\\t\((\d+),(\d+),", lambda m: f"\\t({int(m[1]) * k},{int(m[2]) * k},", text)
+        self.lines.append(f"Dialogue: {layer},{ts(start * k)},{ts(end * k)},Base,,0,0,0,,{text}")
 
     def box(self, x, y, w, h, start, end, fill, alpha=0x40, layer=1, border=None):
         bord = f"\\bord3\\3c{ass_colour(border)}" if border else "\\bord0"
@@ -159,7 +168,7 @@ class Overlay:
 
 
 def stage_overlay(stage, label, length, runs, number):
-    o = Overlay()
+    o = Overlay(SLOW[stage])
     done = {app: runs[app]["cores"] if stage == "scroll" else runs[app]["finish_ms"][stage] for app, _ in APPS}
     best = min(done, key=done.get)
     black, white = (0, 0, 0), (255, 255, 255)
@@ -184,7 +193,7 @@ def stage_overlay(stage, label, length, runs, number):
         frozen = BEFORE + done[app] / 1000
         o.box(bx, by, bw, bh, 0, frozen, black, 0x30)
         o.text(bx + bw - 22, by + 6, "0 ms", 0, BEFORE, 62, colour, an=9)
-        t, step = 0.0, 1 / 30
+        t, step = 0.0, 1 / (30 * SLOW[stage])
         while BEFORE + t < frozen:
             o.text(bx + bw - 22, by + 6, f"{t * 1000:,.0f} ms", BEFORE + t, min(frozen, BEFORE + t + step), 62, colour, an=9)
             t += step
@@ -202,7 +211,9 @@ def stage_overlay(stage, label, length, runs, number):
                                        f"\\t(0,400,\\1a&HFF&)}}{circle(10)}")
     title = dict((s[0], s[1]) for s in STAGES)[stage]
     o.text(W // 2, GRID + 18, f"{number} / {len(STAGES)} · {title}", 0, length, 44, white, an=8, layer=7)
-    o.text(W // 2, GRID + 72, label, 0, length, 32, (170, 170, 170), an=8, layer=7)
+    speed = {2: "½", 3: "⅓"}.get(SLOW[stage], f"1/{SLOW[stage]}")
+    o.text(W // 2, GRID + 72, f"{label} · slowed to {speed} speed, counters in real time", 0, length, 32,
+           (170, 170, 170), an=8, layer=7)
     return o
 
 
@@ -214,7 +225,7 @@ def stage_clip(runs, number, stage, label, after, tmp):
     for i, (app, _) in enumerate(APPS):
         start = max(0.0, runs[app]["anchor_s"][stage] - BEFORE)
         inputs += ["-ss", f"{start:.3f}", "-t", f"{length:.3f}", "-i", str(runs[app]["dir"] / "screen.mkv")]
-        filters.append(f"[{i}:v]setpts=PTS-STARTPTS,fps=60,scale={QW}:{QH}:flags=lanczos[q{i}]")
+        filters.append(f"[{i}:v]setpts={SLOW[stage]}*(PTS-STARTPTS),fps=60,scale={QW}:{QH}:flags=lanczos[q{i}]")
     overlay = stage_overlay(stage, label, length, runs, number)
     ass = tmp / f"{stage}.ass"
     overlay.write(ass)
@@ -223,7 +234,7 @@ def stage_clip(runs, number, stage, label, after, tmp):
     path = tmp / f"{stage}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]",
                     "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "60",
-                    "-t", f"{length:.3f}", str(path)], check=True)
+                    "-t", f"{length * SLOW[stage]:.3f}", str(path)], check=True)
     return path
 
 
