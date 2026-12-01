@@ -8,6 +8,7 @@ Run: python tools/media/render_explainers.py  (writes docs/media/charts/)
 """
 
 import json
+import math
 from pathlib import Path
 from statistics import median
 
@@ -109,14 +110,16 @@ def startup_gantt():
     native, delay = startup_medians()
     chrome = json.loads((MEDIA / "chromium-startup-trace.json").read_text())["milestones"]
     c = {k: v["median"] for k, v in chrome.items()}
+    runs = min(n for _, _, n in native.values())
     im, d = header(1250, "What it takes to show YouTube's Home",
-                   f"Test rig · Intel GPU · saved feed + {delay} ms simulated network · median of 5 launches")
+                   f"Test rig · Intel GPU · saved feed + {delay} ms simulated network · median of {runs} launches")
     g = stages("#b8b8b8")
     legend(d, 64, 170, [(g["boot"], "Process start"), (g["toolkit"], "Toolkit setup"),
                         (g["gpu"], "Window and GPU setup"), (g["data"], "Fetch and parse the feed"),
                         (g["draw"], "Build and draw Home")])
     panel(d, (40, 226, W - 40, 226 + 3 * 150 + 40))
-    x0, x1, limit = 300, W - 230, 320
+    latest = max(m["main_enter"] + m["home_loaded"] for m, _, _ in native.values())
+    x0, x1, limit = 300, W - 230, max(320, 40 * math.ceil(latest / 40) + 40)
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
     top = 250
     axis(d, x0, x1, top - 10, top + 3 * 150 - 30, limit, 40)
@@ -190,15 +193,14 @@ def scroll_budget():
                    "Time between frames, slowest 5% · lower is better · "
                    f"median of {hs['scroll_fps']['iced']['n']} runs")
     budget = 1000 / 165
-    x0, x1, limit = 640, W - 330, 22
+    x0, x1, limit = 640, W - 330, 12
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
     top = 230
     panel(d, (40, top - 70, W - 40, top + 3 * 150 - 10))
     reruns = {"iced": "Draw only", "gpui": "View + Layout + Draw", "rune": "Draw only"}
     cards = {"iced": 12, "gpui": 12, "rune": 15}
-    for ms, label, color in ((budget, "165 Hz budget 6.1 ms", MINT), (1000 / 60, "60 Hz budget 16.7 ms", "#444444")):
-        d.line((sx(ms), top - 20, sx(ms), top + 3 * 150 - 30), fill=color, width=3)
-        text(d, (sx(ms), top - 50), label, 21, MINT if color == MINT else DIM, anchor="ma")
+    d.line((sx(budget), top - 20, sx(budget), top + 3 * 150 - 30), fill=MINT, width=3)
+    text(d, (sx(budget), top - 50), "165 Hz budget 6.1 ms", 21, MINT, anchor="ma")
     for i, app in enumerate(("iced", "gpui", "rune")):
         y = top + i * 150
         p95, fps = hs["scroll_p95_ms"][app], hs["scroll_fps"][app]
