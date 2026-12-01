@@ -299,7 +299,7 @@ def test_setup():
         ("Test screen", "A private 1280×800 60 Hz screen in a container, for startup and CPU profiles"),
         ("System", "Omarchy (Arch Linux) · Hyprland · Wayland · plugged in, balanced power"),
         ("Data", "Rust apps: one saved feed and one 720p clip · Chromium and the opening video: live YouTube"),
-        ("Runs", f"{n} warm launches per app per test · order rotated · cold first round dropped"),
+        ("Runs", f"Release builds · {n} warm launches per app per test · order rotated · cold round dropped"),
         ("Summary", "Median, with the min–max spread · ties when a median falls in the best app's range"),
         ("Input", "A virtual mouse sends the same clicks and wheel notches to every app · sound muted"),
     )

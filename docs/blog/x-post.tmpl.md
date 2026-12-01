@@ -15,13 +15,20 @@ Then I opened the first build and tried the search box. I clicked. The search ic
 Great start.
 
 [MEDIA: four-way-v2.mp4]
-Caption: All four apps doing the same clicks on live YouTube in one filmed take. The ring marks each click, and the counter stops when that app finishes.
+Caption: All four apps doing the same clicks on live YouTube in one filmed take, in slow motion. The ring marks each click, and the counter stops when that app finishes.
 
 Quick ground rules: AI agents did most of the typing. It's a barely stable personal experiment, not a product, not meant for daily use, and not affiliated with Google or YouTube. Code: [github.com/Priyansh4444/native-tube](https://github.com/Priyansh4444/native-tube)
 
+## How I tested
+
+[MEDIA: test-setup.png]
+Caption: One laptop, the same inputs for every app, and repeat runs summarized by their median.
+
+Everything ran on my everyday laptop, plugged in, with nothing else running. The Rust apps all read the same saved feed and play the same clip, so the network can't pick a winner. A virtual mouse clicks and scrolls exactly the same way in every app, and each test repeats with the order rotated.
+
 ## So... which one is fastest?
 
-Here's my laptop's own screen, with the same saved feed and video for every app so the network can't pick a winner.
+Here's the main table, on the laptop's own screen.
 
 [MEDIA: real-screen.png]
 Caption: Repeat launches per app on the laptop's own screen. Mint is the best median, or a tie: a median inside the best app's spread.
@@ -56,8 +63,8 @@ Caption: One YouTube scroll traced through iced, GPUI and Rune: what each one re
 
 Here's what happens when you nudge the Home feed down a little, in web terms:
 
-- **iced is Redux all the way down.** The scroll becomes an action, one reducer (`update`) changes the state, and `view()` rebuilds the description of the whole window from that state, like re-rendering from the root. iced then works out what changed. Our custom scroller skips that loop for small scrolls and slides the existing cards, like a CSS transform.
-- **GPUI is closer to observable stores (think MobX) where you announce changes yourself.** You call `notify()` on the model that changed, and only the views watching it re-render. Our page view owned every card's position, so every scroll tick notified it and reran View and Layout for every mounted card. That's mostly our design.
+- **iced is Redux all the way down.** The scroll becomes an action, one reducer changes the state, and the whole window's description is rebuilt from that state, like re-rendering from the root. iced then works out what changed. Our custom scroller skips that loop for small scrolls and slides the existing cards, like a CSS transform.
+- **GPUI is closer to observable stores (think MobX) where you announce changes yourself.** You flag the model that changed, and only the views watching it re-render. Our page view owned every card's position, so every scroll tick notified it and reran View and Layout for every mounted card. That's mostly our design.
 - **Rune is Solid.** The scroll offset is a signal wired straight to the feed's transform. A small scroll never touches View or Layout. Only crossing into the next band of cards rebuilds anything.
 
 [MEDIA: scroll-budget.png]
@@ -68,19 +75,19 @@ Here's the surprise, in the faded bottom row. The version of Rune I first built 
 ## So where does the CPU actually go?
 
 [MEDIA: scroll-profile.png]
-Caption: CPU per drawn frame while scrolling, split by what was running, sampled with perf. The grey bar is my shared thumbnail code, not a framework.
+Caption: CPU per drawn frame while scrolling, split by what was running, sampled with a CPU profiler. The grey bar is my shared thumbnail code, not a framework.
 
 The funniest part of this chart is the grey bar. It's not a framework. It's me.
 
-My shared thumbnail code takes a big slice of scroll CPU in all three apps. It downloads YouTube's thumbnail, crops it and shrinks it to card size on the CPU with a generic resizer, and the resize is most of that time. The bottom panel shows the same thumbnail through a SIMD resizer, or skipping the CPU resize and letting the GPU scale it while drawing: both are far cheaper. I'm making the CPU do work a GPU does for free. It doesn't change the ranking, but it's the cheapest win in the whole project.
+My shared thumbnail code takes a big slice of scroll CPU in all three apps. It downloads YouTube's thumbnail, crops it and shrinks it to card size on the CPU, and the shrinking is most of that time. The bottom panel shows the same thumbnail with a SIMD resize, or letting the GPU scale it: both are far cheaper. I'm making the CPU do work a GPU does for free. It doesn't change the ranking, but it's the cheapest win in the whole project.
 
 Past my mess, the frameworks split the way their rendering models predict:
 
-- **iced does the least toolkit work.** Its time goes to GPU submission, glyph-cache lookups and re-preparing text for the GPU every frame, even when the text only moved.
-- **Rune moves one transform, like a CSS translate, so most frames are nearly free.** The cost comes in bursts: whenever the scroll crosses into a new band of cards, `RuntimeCore::build` rebuilds every card around the screen. Smaller bands or reusing keyed cards would spread it out.
-- **GPUI re-renders the mounted cards every scroll tick.** It redoes style, Taffy layout and re-inserts every element's hitbox (`BoundsTree::insert` is the hottest function). GPUI only reuses a cached view whose bounds didn't change, and scrolled content moves every frame. That's partly my design and partly that GPUI has no retained transform for a moving subtree.
+- **iced does the least toolkit work.** Its time goes to drawing text and handing work to the GPU, and it re-prepares text every frame even when the text only moved.
+- **Rune moves one transform, like a CSS translate, so most frames are nearly free.** The cost comes in bursts: whenever the scroll crosses into a new band of cards, Rune rebuilds every card around the screen. Smaller bands or reusing cards would spread it out.
+- **GPUI re-renders the visible cards every scroll tick.** It redoes their style, layout and hit-testing every frame. GPUI can only reuse work for things that didn't move, and scrolled content moves every frame. That's partly my design and partly that GPUI has no cheap way to just slide a whole section.
 
-HarfRust text shaping also shows up in iced and GPUI. Their text library keeps only a small cache of shaping plans, and a feed with several weights and scripts probably thrashes it. That one is still a hypothesis.
+Text shaping (turning characters into positioned letters) also shows up in iced and GPUI while scrolling. Their text library keeps only a small cache for it, and a feed mixing font weights and languages probably overflows it. That one is still a hypothesis.
 
 ## The player was the bigger win
 
