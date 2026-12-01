@@ -24,6 +24,25 @@ NAME = {"iced": "iced", "gpui": "GPUI", "rune": "Rune", "chromium": "Chromium"}
 STAGE = {"boot": "#5a5a5a", "toolkit": "#9a9a9a", "unknown": "#3a3a3a", "gpu": "#4fd1ff",
          "data": "#b98cff", "draw": "#4fe3b0", "net": "#6f5aa8"}
 W = 1600
+CARD, BORDER = "#0d0d0d", "#2a2a2a"
+
+
+def hexrgb(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) if isinstance(c, str) else c
+
+
+def shade(c, k):
+    """k < 1 darkens toward black; the stage is told apart by shade, the app by hue."""
+    r, g, b = hexrgb(c)
+    return (int(r * k), int(g * k), int(b * k))
+
+
+def stages(c):
+    return {"boot": shade(c, 0.28), "toolkit": shade(c, 0.45), "gpu": hexrgb(c), "data": shade(c, 0.62), "draw": (236, 236, 236)}
+
+
+def panel(d, box):
+    d.rounded_rectangle(box, 22, fill=CARD, outline=BORDER, width=2)
 
 
 def font(size, weight="Regular"):
@@ -90,11 +109,13 @@ def startup_gantt():
     native, delay = startup_medians()
     chrome = json.loads((MEDIA / "chromium-startup-trace.json").read_text())["milestones"]
     c = {k: v["median"] for k, v in chrome.items()}
-    im, d = header(1220, "What it takes to show YouTube's Home",
+    im, d = header(1250, "What it takes to show YouTube's Home",
                    f"Test rig · Intel GPU · saved feed + {delay} ms simulated network · median of 5 launches")
-    legend(d, 64, 170, [(STAGE["boot"], "Process start"), (STAGE["toolkit"], "Toolkit setup"),
-                        (STAGE["gpu"], "Window and GPU setup"), (STAGE["data"], "Fetch and parse the feed"),
-                        (STAGE["draw"], "Build and draw Home")])
+    g = stages("#b8b8b8")
+    legend(d, 64, 170, [(g["boot"], "Process start"), (g["toolkit"], "Toolkit setup"),
+                        (g["gpu"], "Window and GPU setup"), (g["data"], "Fetch and parse the feed"),
+                        (g["draw"], "Build and draw Home")])
+    panel(d, (40, 226, W - 40, 226 + 3 * 150 + 40))
     x0, x1, limit = 300, W - 230, 320
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
     top = 250
@@ -106,13 +127,14 @@ def startup_gantt():
         text(d, (64, y + 50), "window", 21, DIM)
         text(d, (64, y + 86), "Home data", 21, DIM)
         ya, yb, h = y + 44, y + 80, 28
+        STAGE = stages(APP[app])
         bar(d, sx(0), sx(m["main_enter"]), ya, h, STAGE["boot"])
         if app == "gpui":
-            bar(d, sx(m["main_enter"]), sx(m["font_registration_start"]), ya, h, STAGE["unknown"], outline="#5a5a5a")
+            bar(d, sx(m["main_enter"]), sx(m["font_registration_start"]), ya, h, (20, 20, 20), outline="#5a5a5a")
             bar(d, sx(m["font_registration_start"]), sx(m["window_open_requested"]), ya, h, STAGE["toolkit"])
             bar(d, sx(m["window_open_requested"]), sx(m["first_frame"]), ya, h, STAGE["gpu"])
             r_end = m["app_state_start"]
-            bar(d, sx(r_end - durs["gpui_wgpu_renderer"]), sx(r_end), ya + 6, h - 12, "#1f86b0")
+            bar(d, sx(r_end - durs["gpui_wgpu_renderer"]), sx(r_end), ya + 6, h - 12, shade(APP[app], 0.62))
             text(d, (sx(m["main_enter"]) + 6, ya - 26), "untimed", 19, DIM)
             text(d, ((sx(r_end - durs["gpui_wgpu_renderer"]) + sx(r_end)) / 2, ya - 26),
                  f"renderer ~{durs['gpui_wgpu_renderer']:.0f} ms", 19, MUTED, anchor="ma")
@@ -135,6 +157,8 @@ def startup_gantt():
     d.line((64, yc - 30, W - 64, yc - 30), fill=GRID, width=2)
     text(d, (64, yc), "Chromium, same laptop, live YouTube", 34, APP["chromium"], "Bold")
     text(d, (64, yc + 46), "Own scale · real network · median of 5 launches", 22, MUTED)
+    panel(d, (40, yc + 82, W - 40, yc + 360))
+    STAGE = stages(APP["chromium"])
     cx0, cx1, climit = 300, W - 80, 1000
     cs = lambda ms: cx0 + (cx1 - cx0) * ms / climit
     rows = [("browser", 110), ("GPU process", 160), ("window", 210), ("page", 260)]
@@ -148,7 +172,7 @@ def startup_gantt():
     bar(d, cs(c["gpu_process_main"]), cs(c["first_browser_frame"]), ya + 50, h, STAGE["gpu"])
     diamond(d, cs(c["window_mapped"]), ya + 100 + h / 2, 11, WHITE)
     text(d, (cs(c["window_mapped"]) + 18, ya + 100), f"~{c['window_mapped']:.0f} ms", 22, MUTED)
-    bar(d, cs(c["navigation_start"]), cs(c["first_contentful_paint"]), ya + 150, h, APP["chromium"])
+    bar(d, cs(c["navigation_start"]), cs(c["first_contentful_paint"]), ya + 150, h, STAGE["data"])
     text(d, (cs(c["first_contentful_paint"]) + 12, ya + 150), f"first paint ~{c['first_contentful_paint']:.0f} ms", 24, WHITE, "Medium")
     text(d, (cs(c["navigation_start"]) - 8, ya + 152), f"navigates at ~{c['navigation_start']:.0f}", 20, MUTED, anchor="ra")
     im.save(OUT / "startup-gantt.png")
@@ -169,6 +193,7 @@ def scroll_budget():
     x0, x1, limit = 640, W - 330, 22
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
     top = 230
+    panel(d, (40, top - 70, W - 40, top + 3 * 150 - 10))
     reruns = {"iced": "Draw only", "gpui": "View + Layout + Draw", "rune": "Draw only"}
     cards = {"iced": 12, "gpui": 12, "rune": 15}
     for ms, label, color in ((budget, "165 Hz budget 6.1 ms", MINT), (1000 / 60, "60 Hz budget 16.7 ms", "#444444")):
@@ -189,7 +214,7 @@ def scroll_budget():
         bar(d, sx(0), sx(pc["compositor_answer_ms"]), ty, 16, "#5a5a5a")
         bar(d, sx(pc["compositor_answer_ms"]), sx(pc["compositor_answer_ms"] + pc["app_wait_after_answer_ms"]), ty, 16, APP[app])
         label = f"desktop ~{pc['compositor_answer_ms']:.0f} ms · app waits ~{pc['app_wait_after_answer_ms']:.0f} ms"
-        d.rectangle((sx(0) - 4, ty + 20, sx(0) + d.textlength(label, font=font(19)) + 6, ty + 46), fill=BG)
+        d.rectangle((sx(0) - 4, ty + 20, sx(0) + d.textlength(label, font=font(19)) + 6, ty + 46), fill=CARD)
         text(d, (sx(0), ty + 22), label, 19, MUTED)
         lx = sx(max(p95["median"], p95["max"])) + 18
         text(d, (lx, y + 2), f"~{p95['median']:.1f} ms", 30, WHITE, "Bold")
