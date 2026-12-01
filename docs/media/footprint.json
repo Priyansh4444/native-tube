@@ -1,0 +1,13 @@
+{
+ "method": "Stripped size (strip -o) of the exact release binaries benchmarked on the real screen (.cache/media/target/UPDATED, SHA256SUMS verified), and package counts from each app's Cargo.lock.",
+ "stripped_mib": {
+  "iced": 29.6431884765625,
+  "gpui": 53.892784118652344,
+  "rune": 44.838523864746094
+ },
+ "cargo_lock_packages": {
+  "iced": 480,
+  "gpui": 813,
+  "rune": 521
+ }
+}

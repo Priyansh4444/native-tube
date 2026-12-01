@@ -138,9 +138,11 @@ def chromium_reference():
     trials = [t for t in live["trials"] if t["client"] == "chromium" and t["status"] == "complete"
               and (t["power"].get("ac") if isinstance(t["power"], dict) else t["power"]) == "AC"]
     rig = lambda k: summary(ref[k]["samples"])
+    real = json.loads((MEDIA / "chromium-startup-real-screen.json").read_text())["milestones"]
+    pick = lambda k: {kk: real[k][kk] for kk in ("median", "min", "max", "n")}
     out = {
-        "window_ms": rig("window_ms") | {"source": "test screen, fresh browser"},
-        "home_ms": rig("home_ms") | {"source": "test screen, live empty Home"},
+        "window_ms": pick("window_mapped") | {"source": "real screen, fresh browser"},
+        "home_ms": pick("first_contentful_paint") | {"source": "real screen, first paint of live Home"},
         "first_frame_ms": summary([t["metrics"]["open_pointer_to_picture_window_ms"] for t in trials]) | {"source": "real screen, live stream"},
         "home_idle_mib": rig("home_idle_pss_mib") | {"source": "test screen"},
         "peak_mib": summary([t["metrics"]["journey_pss_peak_mib"] for t in trials]) | {"source": "real screen, live journey"},
@@ -183,6 +185,10 @@ def flat(numbers):
     for app, v in pacing.items():
         keys[f"pacing.desktop_ms.{app}"] = v["compositor_answer_ms"]
         keys[f"pacing.wait_ms.{app}"] = v["app_wait_after_answer_ms"]
+    foot = json.loads((MEDIA / "footprint.json").read_text())
+    for app in APPS:
+        keys[f"footprint.binary_mib.{app}"] = foot["stripped_mib"][app]
+        keys[f"footprint.packages.{app}"] = foot["cargo_lock_packages"][app]
     keys["runs.timeouts"] = len(numbers["timeouts"])
     keys["runs.n_min"] = min(c[a]["n"] for c in real.values() for a in APPS)
     keys["runs.n_max"] = max(c[a]["n"] for c in real.values() for a in APPS)

@@ -1,0 +1,110 @@
+{
+ "method": "Chromium 158 --trace-startup on the live Hyprland session (laptop's own 165 Hz panel, AC), fresh signed-out profile, live YouTube Home. Six rounds, round 1 held out. Window map from Hyprland's openwindow event on the same monotonic clock.",
+ "runner": "tools/iso-test/web-headful.py",
+ "milestones": {
+  "browser_main": {
+   "median": 131.8,
+   "min": 123.3,
+   "max": 180.5,
+   "n": 5,
+   "samples": [
+    131.8,
+    125.5,
+    123.3,
+    152.7,
+    180.5
+   ]
+  },
+  "gpu_process_main": {
+   "median": 256.0,
+   "min": 189.5,
+   "max": 354.8,
+   "n": 5,
+   "samples": [
+    314.4,
+    230.5,
+    189.5,
+    256.0,
+    354.8
+   ]
+  },
+  "profile_created": {
+   "median": 316.7,
+   "min": 224.6,
+   "max": 441.7,
+   "n": 5,
+   "samples": [
+    399.1,
+    276.5,
+    224.6,
+    316.7,
+    441.7
+   ]
+  },
+  "navigation_start": {
+   "median": 390.4,
+   "min": 260.4,
+   "max": 502.7,
+   "n": 5,
+   "samples": [
+    456.5,
+    332.4,
+    260.4,
+    390.4,
+    502.7
+   ]
+  },
+  "first_browser_frame": {
+   "median": 574.8,
+   "min": 386.8,
+   "max": 712.4,
+   "n": 5,
+   "samples": [
+    618.7,
+    511.1,
+    386.8,
+    574.8,
+    712.4
+   ]
+  },
+  "first_contentful_paint": {
+   "median": 1038.6,
+   "min": 800.9,
+   "max": 1213.3,
+   "n": 5,
+   "samples": [
+    1126.4,
+    969.4,
+    800.9,
+    1038.6,
+    1213.3
+   ]
+  },
+  "largest_contentful_paint": {
+   "median": 3196.1,
+   "min": 2663.9,
+   "max": 4241.5,
+   "n": 5,
+   "samples": [
+    3130.0,
+    3345.7,
+    2663.9,
+    3196.1,
+    4241.5
+   ]
+  },
+  "window_mapped": {
+   "median": 641.5,
+   "min": 436.1,
+   "max": 809.8,
+   "n": 5,
+   "samples": [
+    655.2,
+    570.9,
+    436.1,
+    641.5,
+    809.8
+   ]
+  }
+ }
+}
