@@ -184,47 +184,46 @@ def startup_gantt():
 # --------------------------------------------------------------------------- scroll budget
 
 def scroll_budget():
-    hs = json.loads((MEDIA / "article-numbers.json").read_text())["real_screen"]
-    pacing = json.loads((MEDIA / "wayland-frame-pacing.json").read_text())["apps"]
-    runs = [r for r in json.loads((MEDIA / "headful-165-runs.json").read_text())["runs"]
-            if (r["suite"], r["condition"], r["app"]) == ("wheel", "off", "gpui") and r["round"] != 1]
-    slow = sum(1 for r in runs if r["wheel.fps"] < 0.6 * hs["scroll_fps"]["gpui"]["median"])
-    im, d = header(760, "Scrolling on a 165 Hz laptop screen",
+    numbers = json.loads((MEDIA / "article-numbers.json").read_text())
+    hs, before = numbers["real_screen"], numbers["before_update"]
+    trace = json.loads((MEDIA / "wayland-frame-pacing.json").read_text())
+    pacing, pacing_before = trace["apps"], trace["before_update"]["apps"]
+    rows = [(app, NAME[app], hs, pacing, APP[app]) for app in ("iced", "gpui", "rune")]
+    rows.append(("rune", "Rune, before its update", before, pacing_before, shade(APP["rune"], 0.5)))
+    im, d = header(250 + len(rows) * 150 + 80, "Scrolling on a 165 Hz laptop screen",
                    "Time between frames, slowest 5% · lower is better · "
                    f"median of {hs['scroll_fps']['iced']['n']} runs")
-    budget = 1000 / 165
-    x0, x1, limit = 640, W - 330, 12
+    x0, x1, limit = 640, W - 330, 21
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
     top = 230
-    panel(d, (40, top - 70, W - 40, top + 3 * 150 - 10))
-    reruns = {"iced": "Draw only", "gpui": "View + Layout + Draw", "rune": "Draw only"}
-    cards = {"iced": 12, "gpui": 12, "rune": 15}
-    d.line((sx(budget), top - 20, sx(budget), top + 3 * 150 - 30), fill=MINT, width=3)
-    text(d, (sx(budget), top - 50), "165 Hz budget 6.1 ms", 21, MINT, anchor="ma")
-    for i, app in enumerate(("iced", "gpui", "rune")):
+    bottom = top + len(rows) * 150
+    panel(d, (40, top - 70, W - 40, bottom - 10))
+    for ms, label, colour in ((1000 / 165, "165 Hz budget 6.1 ms", MINT), (1000 / 60, "60 Hz 16.7 ms", "#444444")):
+        d.line((sx(ms), top - 20, sx(ms), bottom - 30), fill=colour, width=3)
+        text(d, (sx(ms), top - 50), label, 21, MINT if colour == MINT else DIM, anchor="ma")
+    for i, (app, name, data, pace, colour) in enumerate(rows):
         y = top + i * 150
-        p95, fps = hs["scroll_p95_ms"][app], hs["scroll_fps"][app]
-        cpu = hs["scroll_cpu_ms_per_frame"][app]
-        hit = hs["refreshes_hit_pct"][app]
-        text(d, (64, y), NAME[app], 36, APP[app], "Bold")
+        p95, fps = data["scroll_p95_ms"][app], data["scroll_fps"][app]
+        cpu, hit = data["scroll_cpu_ms_per_frame"][app], data["refreshes_hit_pct"][app]
+        text(d, (64, y), name, 36 if data is hs else 30, colour, "Bold")
         text(d, (64, y + 50), f"draws ~{hit['median']:.0f}% of refreshes", 24, WHITE)
         text(d, (64, y + 84), f"~{cpu['median']:.1f} ms CPU per frame", 24, MUTED)
-        bar(d, sx(0), sx(p95["median"]), y + 6, 40, APP[app])
+        bar(d, sx(0), sx(p95["median"]), y + 6, 40, colour)
         d.line((sx(p95["min"]), y + 26, sx(p95["max"]), y + 26), fill=WHITE, width=3)
-        pc = pacing[app]
+        pc = pace[app]
         ty = y + 58
         bar(d, sx(0), sx(pc["compositor_answer_ms"]), ty, 16, "#5a5a5a")
-        bar(d, sx(pc["compositor_answer_ms"]), sx(pc["compositor_answer_ms"] + pc["app_wait_after_answer_ms"]), ty, 16, APP[app])
+        bar(d, sx(pc["compositor_answer_ms"]), sx(pc["compositor_answer_ms"] + pc["app_wait_after_answer_ms"]), ty, 16, colour)
         label = f"desktop ~{pc['compositor_answer_ms']:.0f} ms · app waits ~{pc['app_wait_after_answer_ms']:.0f} ms"
         d.rectangle((sx(0) - 4, ty + 20, sx(0) + d.textlength(label, font=font(19)) + 6, ty + 46), fill=CARD)
         text(d, (sx(0), ty + 22), label, 19, MUTED)
-        lx = sx(max(p95["median"], p95["max"])) + 18
+        lx = sx(max(p95["median"], p95["max"], pc["compositor_answer_ms"] + pc["app_wait_after_answer_ms"])) + 18
+        fps_label = f"~{fps['median']:.0f} fps (range {fps['min']:.0f}–{fps['max']:.0f})"
+        d.rectangle((lx - 6, y, lx + d.textlength(fps_label, font=font(22)) + 8, y + 70), fill=CARD)
         text(d, (lx, y + 2), f"~{p95['median']:.1f} ms", 30, WHITE, "Bold")
-        text(d, (lx, y + 40), f"~{fps['median']:.0f} fps (range {fps['min']:.0f}–{fps['max']:.0f})", 22, MUTED)
-    yb = top + 3 * 150 - 20
-    legend(d, 64, yb + 34, [("#5a5a5a", "Desktop ready for the next frame"), (MUTED, "App waits before drawing (one traced cycle)")])
+        text(d, (lx, y + 40), fps_label, 22, MUTED)
+    legend(d, 64, bottom + 24, [("#5a5a5a", "Desktop ready for the next frame"), (MUTED, "App waits before drawing (one traced cycle)")])
     im.save(OUT / "scroll-budget.png")
-
 
 def scroll_profile():
     """CPU per drawn frame while scrolling, split by what was running (docs/media/scroll-profile.json)."""
@@ -241,7 +240,8 @@ def scroll_profile():
            "rune": "hottest toolkit code: RuntimeCore::build when a new band of cards mounts",
            "gpui": "hottest toolkit code: BoundsTree::insert, every element's hitbox, every frame"}
     order = sorted(prof, key=lambda a: prof[a]["cpu_ms_per_frame"])
-    im, d = header(250 + 3 * 150 + 90, "Where scroll CPU goes",
+    bench = json.loads((MEDIA / "thumbnail-resize-bench.json").read_text())["results"]
+    im, d = header(250 + 3 * 150 + 90 + 330, "Where scroll CPU goes",
                    "CPU per drawn frame while scrolling, split by what was running · test rig · lower is better")
     x0, x1, limit = 300, W - 200, 4.5
     sx = lambda ms: x0 + (x1 - x0) * ms / limit
@@ -270,6 +270,22 @@ def scroll_profile():
     legend_items = [("#5c5c5c", "Thumbnails (shared core)"), (MUTED, "Toolkit"), (shade("#b8b8b8", 0.62), "Text"),
                     (shade("#b8b8b8", 0.38), "GPU submission"), ("#2e2e2e", "Copies, allocation")]
     legend(d, 64, top + 3 * 150 + 30, legend_items)
+    # The grey bar, up close: one Home thumbnail through each path (pinned benchmark).
+    yt = top + 3 * 150 + 110
+    text(d, (64, yt), "One Home thumbnail, three ways", 34, WHITE, "Bold")
+    text(d, (64, yt + 46), "Decode, crop and size a 480x360 poster for a 384 px card · pinned benchmark · lower is better", 22, MUTED)
+    panel(d, (40, yt + 90, W - 40, yt + 90 + 3 * 56 + 30))
+    ways = (("Today: CPU resize (image crate)", "current: crop + resize 384 (image)", "#5c5c5c"),
+            ("SIMD resize (fast_image_resize)", "crop + resize 384 (fast_image_resize)", MINT),
+            ("No CPU resize, the GPU scales it", "crop, no resize (GPU scales)", MINT))
+    tlimit = 4.0
+    tx = lambda ms: 520 + (W - 260 - 520) * ms / tlimit
+    for k, (label, key, colour) in enumerate(ways):
+        ms = bench[key]["median_ms"]
+        yy = yt + 112 + k * 56
+        text(d, (64, yy + 4), label, 24, WHITE if k == 0 else MUTED)
+        bar(d, tx(0), tx(ms), yy, 34, colour)
+        text(d, (tx(ms) + 14, yy + 2), f"~{ms:.1f} ms", 26, WHITE, "Bold")
     im.save(OUT / "scroll-profile.png")
 
 

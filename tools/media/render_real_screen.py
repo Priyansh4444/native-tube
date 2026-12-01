@@ -14,11 +14,17 @@ ROWS = (
     ("window_ms", "Window appears", "Launch → window on screen", "ms", 0),
     ("home_ms", "Home ready", "Launch → Home drawn", "ms", 0),
     ("first_frame_ms", "Click to first frame", "720p clip · player prepared", "ms", 0),
+    ("switch_ms", "Switch video", "Next video → its first frame", "ms", 0),
     ("home_idle_mib", "Home idle memory", "Real RAM used (PSS)", "MiB", 0),
     ("peak_mib", "Playback peak memory", "Home, play and switch", "MiB", 0),
     ("scroll_fps", "Scroll frame rate", "27 wheel notches · higher is better", "fps", 0),
     ("scroll_cpu_ms_per_frame", "Scroll CPU per frame", "CPU time per drawn frame", "ms", 1),
-    ("playback_cores", "Video playback CPU", "720p clip playing", "cores", 2),
+)
+PLAYER = (
+    ("playback_cores", "Video CPU, own video layer", "720p clip · shipped path", "cores", 2),
+    ("software_playback_cores", "Video CPU, via the app", "Same clip · copied through RAM", "cores", 2),
+    ("first_frame_prewarm_off_ms", "First frame, cold player", "Player not prepared on Home", "ms", 0),
+    ("home_idle_prewarm_off_mib", "Home idle memory, no player", "Player not prepared · PSS", "MiB", 0),
 )
 
 
@@ -32,19 +38,22 @@ def main():
         ("Chromium · live reference", 360, CLIENTS[3][2], "right"),
     ]
     rows = []
-    for key, label, detail, unit, digits in ROWS:
-        row = [(label, detail, None, True)]
-        for app in ("iced", "gpui", "rune"):
-            cell = real[key][app]
-            row.append((f"~{cell['median']:,.{digits}f} {unit}", f"{cell['min']:,.{digits}f}–{cell['max']:,.{digits}f}",
-                        MINT if cell["best"] else None, cell["best"]))
-        ref = browser.get(key)
-        if ref:
-            spread = f" · {ref['min']:,.{digits}f}–{ref['max']:,.{digits}f}" if "min" in ref else ""
-            row.append((f"~{ref['median']:,.{digits}f} {unit}", f"{ref['source']}{spread}", None, False))
-        else:
-            row.append(("not isolated", "live playback mixes in the page", MUTED, False))
-        rows.append(row)
+    for section, table in ((None, ROWS), ("Player", PLAYER)):
+        if section:
+            rows.append([(section, "", MUTED, True), "", "", "", ""])
+        for key, label, detail, unit, digits in table:
+            row = [(label, detail, None, True)]
+            for app in ("iced", "gpui", "rune"):
+                cell = real[key][app]
+                row.append((f"~{cell['median']:,.{digits}f} {unit}", f"{cell['min']:,.{digits}f}–{cell['max']:,.{digits}f}",
+                            MINT if cell["best"] else None, cell["best"]))
+            ref = browser.get(key)
+            if ref:
+                spread = f" · {ref['min']:,.{digits}f}–{ref['max']:,.{digits}f}" if "min" in ref else ""
+                row.append((f"~{ref['median']:,.{digits}f} {unit}", f"{ref['source']}{spread}", None, False))
+            else:
+                row.append(("not isolated", "live page mixes in", MUTED, False))
+            rows.append(row)
     foot = json.loads((ROOT / "docs/media/footprint.json").read_text())
     rows.append([("Project footprint", "", MUTED, True), "", "", "", ""])
     for label, detail, key, fmt in (("Release binary", "Stripped, as benchmarked", "stripped_mib", "{:.0f} MiB"),
@@ -55,7 +64,7 @@ def main():
         rows.append([(label, detail, None, True),
                      *((fmt.format(round(vals[a]) if key == "stripped_mib" else vals[a]), None,
                         MINT if vals[a] == low else None, vals[a] == low) for a in ("iced", "gpui", "rune")),
-                     ("—", "not comparable", MUTED, False)])
+                     ("n/a", "not comparable", MUTED, False)])
     n = real["window_ms"]["iced"]["n"]
     render_table(ROOT / "docs/media/charts/real-screen.png", "On the real laptop screen",
                  f"165 Hz panel · Intel GPU · same saved feed and clip for the Rust apps · median of {n} runs",
