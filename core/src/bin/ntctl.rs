@@ -187,7 +187,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                 for v in &result.transcripts.items {
                     if let Some(moment) = &v.moment {
                         println!(
-                            "{} {} [{}] {} · {} — {}",
+                            "{} {} [{}] {} · {}: {}",
                             v.id,
                             v.title,
                             moment.label,
@@ -196,7 +196,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                             moment.snippet
                         );
                     } else {
-                        println!("{} {} — {}", v.id, v.title, v.channel);
+                        println!("{} {} ({})", v.id, v.title, v.channel);
                     }
                 }
                 println!(
