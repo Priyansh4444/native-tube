@@ -56,5 +56,4 @@ diff --git a/crates/rune/src/runtime/commit/flatten.rs b/crates/rune/src/runtime
 
 The standalone release binary reproduced the panic on NT-RUNE at `flatten.rs:259:9`.
 The app's off-screen Stats capture shows all nine rows after the workaround.
-[Reproduction log](/tmp/native-tube-rune-round/wrapped-livetext-runtime.log)
-[Stats capture](/tmp/native-tube-rune-round/final-stats.png)
+The reproduction log and the Stats capture were saved to a scratch directory outside the repo, so they are not linked here.
