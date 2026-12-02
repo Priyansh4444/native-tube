@@ -61,7 +61,7 @@ The receipt check confirms that each recorded player advanced on the expected up
 
 ## Interpret the numbers
 
-- **Live playback** uses the display endpoint for all four clients. First play runs from clicking the first designated upload in search results to the recognizable opening logo. Second play runs from clicking the other upload after returning to results to its opening sky shot. The second clip fades in. Chromium’s earlier frame callback has a separate counter and can precede the on-screen landmark.
+- **Live playback** uses the display endpoint for all four clients. First play runs from clicking the first designated upload in search results to the recognizable opening logo. Second play runs from clicking the other upload after returning to results to its opening sky shot. The second clip fades in. Chromium's earlier frame callback has a separate counter and can precede the on-screen landmark.
 - **Native startup** separates window map, Home paint, and first picture from the player. The local player test prewarms the player. The font A/B changes one iced startup setting and leaves the cause of the cross-toolkit gap open.
 - **CPU and memory** in the cost card cover launch through second play. CPU counters cover user-space work across the app process tree. PSS splits shared pages proportionally. Intel GPU memory is sampled resident shared system memory attributed to DRM clients and can overlap process RAM.
 - **Slow-motion footage** illustrates renderer events. The GPUI benchmark uses separate runs with tracing disabled. The [renderer guide](../../tools/viz/README.md) describes the trace hooks and how to rebuild the clip.

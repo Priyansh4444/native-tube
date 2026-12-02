@@ -20,9 +20,9 @@ of libmpv and its video surface. **Hover prefetch** has a separate switch
 (NT_HOVER_PREFETCH=0). After a deliberate hover, NativeTube can fetch one
 candidate's player metadata early. The foreground player chooses the requested
 quality and audio from that response and starts loading media on selection.
-This resembles Chromium’s
+This resembles Chromium's
 [hover-triggered navigation preparation](https://chromium.googlesource.com/chromium/src/+/b00b2ac5354a3ef83420fd0fe392040071a7a738/content/browser/preloading/preloading_decider.cc#310).
-YouTube’s browser-side prefetch state was unobserved in the live comparison.
+YouTube's browser-side prefetch state was unobserved in the live comparison.
 
 The fixture benchmarks below still cover window startup, Home readiness, idle
 and peak PSS, scroll smoothness and CPU, plus local playback and switching.

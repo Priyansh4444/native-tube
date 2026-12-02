@@ -2,7 +2,7 @@
 
 Measured November 24, 2026 (Pacific) on one private Fly `performance-4x` in `sjc`. Four AMD EPYC vCPUs, 8 GiB and Linux 6.12.118-fly. Sway 1.12 used Pixman and one 1280×800, 60 Hz headless output at scale 1. Mesa 26.3.1 supplied llvmpipe EGL and lavapipe Vulkan. GBM initialization failed. No public services or volumes.
 
-The local Arch build used the [laptop NOW binaries](README.md). Fresh profiles replayed fixtures and the same synthetic 1280×720 H.264 clip with autoplay off, muted playback and no MPRIS. Borderless tiling replaced the forced-fullscreen pass, which hid GPUI’s Home and Search.
+The local Arch build used the [laptop NOW binaries](README.md). Fresh profiles replayed fixtures and the same synthetic 1280×720 H.264 clip with autoplay off, muted playback and no MPRIS. Borderless tiling replaced the forced-fullscreen pass, which hid GPUI's Home and Search.
 
 ## Normalized results
 
@@ -28,7 +28,7 @@ Three runs per workload. Map uses Sway IPC matched by PID and geometry. Home and
 | Rune | 176.42 | 103.11 | 4.31 | 65.19 |
 | ntctl play | — | 7.15 | — | — |
 
-Laptop open medians of 95/118/189 ms rose to 191/189/300 ms on Fly for iced/GPUI/Rune. Warm switches rose from 36/43/50 ms. Default peak PSS rose from 248/281/295 MiB. Hardware-surface playback used 9–10% CPU on the laptop and 292–294% with Fly’s CPU-rendered EGL. Forced software rose from 44–45% to 91–159%. Fly renders on the CPU and holds graphics buffers in system memory.
+Laptop open medians of 95/118/189 ms rose to 191/189/300 ms on Fly for iced/GPUI/Rune. Warm switches rose from 36/43/50 ms. Default peak PSS rose from 248/281/295 MiB. Hardware-surface playback used 9–10% CPU on the laptop and 292–294% with Fly's CPU-rendered EGL. Forced software rose from 44–45% to 91–159%. Fly renders on the CPU and holds graphics buffers in system memory.
 
 ## Historical live YouTube
 

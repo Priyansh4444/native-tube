@@ -217,7 +217,7 @@ The software path supports the full scroll clip.
 
 Real input for `rust programming` produced 18 results, appended to 30 at scroll offset 3840,
 and returned from Watch to the same 30 results at offset 3840. The `pronsh` capture showed
-YouTube's “Confirm your age” notice and seven transcript matches. See the run artifacts under
+YouTube's "Confirm your age" notice and seven transcript matches. See the run artifacts under
 `/tmp/nt-iced-round`. A later interactive attempt did not acquire search focus. The latest
 passive replay displayed the notice and seven matches. The Channel replay showed three sharp
 top-row posters after the two missing image fixtures were populated. Core decoded those two

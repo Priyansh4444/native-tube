@@ -9,7 +9,7 @@ also lacks the convenience wrapper.
 
 The [standalone example](../../shells/iced/repros/unfocus-helper) uses
 `iced::advanced::widget::operate` to call the core operation. On NT-ICED,
-clicking “Focus the field,” typing, and pressing Enter logged
+clicking "Focus the field," typing, and pressing Enter logged
 `REPRO_FOCUSED true` followed by `REPRO_FOCUSED false`. NativeTube now uses
 the same public operation on search submission and dismissal.
 

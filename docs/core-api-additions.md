@@ -73,7 +73,7 @@ The existing `images::image(url: &str, max_width: u32) -> Job<Arc<RgbaImage>>`
 takes the drawn width in physical pixels. At 320 px and below, video posters use
 `mqdefault`. From 321 through 480 px, try the 480 px HQ poster and then the 640 px SD
 poster before HD. Crop the 4:3 sources to 16:9 and use Triangle for the small resize.
-Wider requests try the renderer’s signed HD variant and the canonical HD poster first. The result can be smaller
+Wider requests try the renderer's signed HD variant and the canonical HD poster first. The result can be smaller
 than the request when YouTube only offers a smaller poster. Existing image decoding and caching
 run on core workers. On the 125-poster, 384 px fixture replay, mean decode and resize fell
 from 20.48 ms to 5.32 ms and the decoder threads used 0.66 CPU seconds, down from 2.32.
@@ -121,7 +121,7 @@ impl Player {
 
 Render native notices above the results. Use `Corrected::original` and
 `DidYouMean::suggestion` as search links. If the transcript page has matches, label it
-“Matches in video transcripts · search.pronsh.dev”. Render each snippet as plain text.
+"Matches in video transcripts · search.pronsh.dev". Render each snippet as plain text.
 The highlight ranges are UTF-8 byte offsets into `Moment::snippet`.
 Page either result section with `Client::more_videos` and that section's cursor.
 The legacy `Client::search` returns the transcript page when that is the only source with
@@ -405,10 +405,10 @@ pub normalization_supported: bool,
 impl Player { pub fn set_normalize(&self, on: bool); }
 ```
 
-Stable volume is on by default and applies YouTube’s attenuation for the selected audio
+Stable volume is on by default and applies YouTube's attenuation for the selected audio
 format independently of the volume slider. On libmpv before 0.38, gain is skipped.
 Draw the setting where `normalization_supported` is true. Call the setter from an event
-handler. The setting holds across video loads and switches to each dub’s own gain.
+handler. The setting holds across video loads and switches to each dub's own gain.
 
 ```rust
 let state = player.state();
@@ -513,14 +513,14 @@ impl Player {
 ```
 
 On the window-owning thread, request a transparent Wayland window with an alpha-capable swap
-chain. Obtain the toolkit’s live Wayland display and window handles for that same window.
+chain. Obtain the toolkit's live Wayland display and window handles for that same window.
 Use `attach` once the window exists, preferably before loading playback. It returns after
 Wayland setup. The render worker initializes EGL and libmpv OpenGL. `is_ready()` reports
 successful initialization independently of the first presentation. An EGL or GL failure
 appears later in `error()` and falls back to software.
 
 On Linux, each app calls `nt_core::gpu::select_egl_vendor()` before starting its runtime
-or window toolkit. The startup function reads the Wayland compositor’s main DRM device
+or window toolkit. The startup function reads the Wayland compositor's main DRM device
 from linux-dmabuf feedback and selects the matching Mesa or NVIDIA GLVND manifest.
 Explicit EGL or GLX vendor settings take precedence. Missing feedback, an unknown device,
 an inherited Wayland socket, a process with multiple threads, or previously loaded EGL
@@ -537,7 +537,7 @@ destroying the native window or display. X11 handles return an error. On macOS, 
 using the software player.
 
 Set the rectangle relative to the **window**, in logical pixels, then redraw and commit
-the parent. Pass the surface’s fractional scale and update it when the window changes outputs.
+the parent. Pass the surface's fractional scale and update it when the window changes outputs.
 When the video is partially visible, pass the visible intersection to
 `set_clip(Some((offset_x, offset_y, width, height)))`. The offsets are relative to the
 destination's upper-left corner, in logical pixels. Clipping preserves the picture's scale.
@@ -650,8 +650,8 @@ impl Client {
 
 Use `playlist` to open a playlist card and `watch_in_playlist` when playing a row from it.
 The Watch request returns the current panel in the existing `/next` response. Highlight
-its zero-based index. Use the adjacent item helpers for navigation. Fetch with the panel’s
-cursor before reaching the end and append its returned items. Use a mix’s Watch video
+its zero-based index. Use the adjacent item helpers for navigation. Fetch with the panel's
+cursor before reaching the end and append its returned items. Use a mix's Watch video
 context when the mix ID alone does not identify a starting video.
 
 ```rust
@@ -678,8 +678,8 @@ impl Library {
 ```
 
 Queue order is insertion order. An existing video ID stays in place when added again.
-Show the queue from a snapshot and consume its head only when advancing. On “Not interested”
-or “Don’t recommend channel,” set the corresponding flag and use `is_hidden` to update
+Show the queue from a snapshot and consume its head only when advancing. On "Not interested"
+or "Don't recommend channel," set the corresponding flag and use `is_hidden` to update
 the visible list immediately. Fresh Home, Search, and related pages and continuations apply
 the saved preferences. With a nonempty continuation, an empty filtered page can still have
 more results. All updates are local and saved atomically on a worker. Short-lived CLI
