@@ -3,7 +3,7 @@
 The same native YouTube client for Linux, built three times with three Rust GUI frameworks,
 to compare them: **iced**, **GPUI** and **Rune**.
 
-- [Framework comparison](docs/blog/x-article.md)
+- [Framework comparison](docs/blog/x-post.md), the published post
 - [Matched benchmark results](docs/media/fair.md) for the Intel GPU laptop on AC and battery
 - [Verify the article benchmarks](docs/media/verify-benchmarks.md) and regenerate the live YouTube cost card
 - [Review findings](docs/review/) and [known benchmark limitations](docs/media/fair.md)
@@ -21,7 +21,7 @@ Control-click. See [release instructions](docs/releasing.md) for the checksum co
 | Path | What |
 |---|---|
 | `core/` | `nt-core`, the shared backend: YouTube data, image cache, local library, libmpv playback, a port of Chromium's scroll physics, benchmark hooks |
-| `apps/iced/`, `apps/gpui/`, `apps/rune/` | The three frontends, each its own Cargo workspace, each built by one AI agent from the same spec |
+| `apps/iced/`, `apps/gpui/`, `apps/rune/` | The three frontends, each its own Cargo workspace, each first built by an AI agent from the same spec |
 | `docs/frontend-spec.md` | The spec all three were built to |
 | `docs/scroll.md` | How Chromium scrolls, and how the port is wired |
 | `docs/review/` | Independent review findings |
