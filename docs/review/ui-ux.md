@@ -366,7 +366,7 @@ than YouTube's.**
 
 - **Colours:** background `#0f0f0f`, text `#f1f1f1` / `#aaaaaa`, chip `#272727`, selected chip
   `#f1f1f1` all match YouTube exactly.
-- **Home grid at 1280:** three columns of 376 px, 16 px gap, avatar 36 — matches.
+- **Home grid at 1280:** three columns of 376 px, 16 px gap, avatar 36, which matches.
 - **Wheel scrolling:** one notch moves exactly 120 px in all three apps, as in Chrome. The
   overlay scrollbar (about 6 px, rounded, shown while moving) is reasonable
   (`compare-scrollbar.png`).
