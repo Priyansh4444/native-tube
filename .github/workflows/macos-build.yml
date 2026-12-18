@@ -2,11 +2,17 @@ name: macOS builds
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to the same branch or pull request makes the older run's builds pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -21,6 +27,12 @@ jobs:
 
       - name: Install libmpv
         run: brew install mpv
+
+      # Each frontend is its own Cargo workspace with its own target directory.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: apps/${{ matrix.frontend }}
+          key: ${{ matrix.frontend }}
 
       - name: Build release executable
         run: cargo build --locked --release --manifest-path apps/${{ matrix.frontend }}/Cargo.toml
